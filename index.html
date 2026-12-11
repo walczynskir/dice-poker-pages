@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="pl" data-gc-palette="classic" data-theme="classic">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poker kościany – Games Chest</title>
+  <meta name="description" content="Poker kościany z pięcioma kośćmi. Zagraj pojedynczą partię lub Pełną przeciwko 1–3 komputerom.">
+  <meta name="theme-color" content="#eff5ee">
+  <script defer src="https://cloud.umami.is/script.js"
+    data-website-id="a4d24ffd-fa55-44e7-8c3b-dc5a5e42a2f2"
+    data-domains="dice-poker.games-chest.com,dice-poker.walczynskir.chatgpt.site"
+    data-tag="dice-poker" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" href="dice.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/games-chest-ui/shared-palettes.css?v=0.25.1">
+  <link rel="stylesheet" href="vendor/games-chest-ui/dice.css">
+  <link rel="stylesheet" href="game.css?v=0.23.1">
+  <link rel="stylesheet" href="vendor/games-chest-ui/shared-game.css">
+  <link rel="stylesheet" href="vendor/games-chest-ui/shared-theme-components.css?v=0.25.1">
+  <link rel="stylesheet" href="vendor/games-chest-ui/shared-theme-gallery.css">
+  <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=0.26.1">
+  <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=0.25.1">
+  <link rel="stylesheet" href="vendor/games-chest-ui/dialog-buttons.css?v=0.25.1">
+  <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css">
+  <link rel="stylesheet" href="vendor/games-chest-ui/shared-settings.css?v=0.15.1">
+  <link rel="stylesheet" href="vendor/games-chest-ui/shared-undo-redo.css">
+  <link rel="stylesheet" href="vendor/games-chest-ui/shared-victory.css">
+  <link rel="stylesheet" href="vendor/games-chest-ui/contrast-control.css">
+  <link rel="stylesheet" href="vendor/games-chest-ui/classic-control-borders.css">
+  <link rel="stylesheet" href="vendor/games-chest-ui/game-header.css?v=0.25.1">
+  <link rel="stylesheet" href="vendor/games-chest-ui/game-panel.css">
+  <link rel="stylesheet" href="vendor/games-chest-ui/games-chest-menu.css">
+  <link rel="stylesheet" href="vendor/games-chest-ui/shared-footer.css">
+  <link rel="stylesheet" href="vendor/games-chest-ui/progress-bar.css">
+  <link rel="stylesheet" href="vendor/games-chest-ui/shared-welcome.css">
+  <link rel="stylesheet" href="vendor/games-chest-ui/game-update.css">
+  <link rel="stylesheet" href="vendor/games-chest-ui/scorecard.css?v=0.36.1">
+  <link rel="stylesheet" href="vendor/games-chest-ui/player-avatar.css?v=0.26.2">
+  <link rel="stylesheet" href="vendor/games-chest-ui/shared-player-editor.css">
+</head>
+<body>
+<header class="gc-theme-header" id="game-header" data-gc-header-inline>
+  <a id="brand" href="./"><img src="dice.svg" width="40" height="40" alt=""><span data-gc-header-title><span data-text="title">Poker kościany</span></span></a>
+  <button id="contrast" type="button" aria-pressed="false" aria-label="Wysoki kontrast" data-text="contrast">Kontrast</button>
+  <label for="large-text"><input id="large-text" type="checkbox" aria-label="Większy tekst"><span aria-hidden="true">A+</span></label>
+  <select id="language" aria-label="Język">
+    <option value="pl" lang="pl">Polski</option><option value="en" lang="en">English</option>
+    <option value="de" lang="de">Deutsch</option><option value="es" lang="es">Español</option>
+    <option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option>
+    <option value="uk" lang="uk">Українська</option><option value="ar" lang="ar">العربية</option>
+    <option value="hi" lang="hi">हिन्दी</option><option value="zh-Hans" lang="zh-Hans">简体中文</option>
+  </select>
+  <button id="theme" type="button">Klasyczny</button>
+</header>
+
+<main class="gc-card-game-layout" id="game">
+  <button id="my-progress" type="button" aria-haspopup="dialog" aria-controls="progress">
+    <strong data-text="progress">Moje postępy</strong><span class="progress-count"><span aria-hidden="true">🏆</span> <bdi id="progress-wins">0</bdi></span><span class="progress-chevron" aria-hidden="true">›</span>
+  </button>
+  <nav class="game-toolbar" id="toolbar">
+    <div id="new-game-controls"></div>
+    <div class="game-tools">
+      <button id="game-picker-button" data-gc-action="games" type="button" aria-haspopup="dialog" aria-controls="game-picker">
+        <svg data-gc-toolbar-icon width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg>
+        <span class="toolbar-label" data-gc-toolbar-label data-text="games">Inne gry</span>
+      </button>
+      <button id="undo" data-gc-action="undo" type="button" hidden><span data-gc-toolbar-icon aria-hidden="true">↶</span><span data-gc-toolbar-label></span></button>
+      <button id="redo" data-gc-action="redo" type="button" hidden><span data-gc-toolbar-icon aria-hidden="true">↷</span><span data-gc-toolbar-label></span></button>
+      <button id="fullscreen" data-gc-action="fullscreen" type="button" aria-pressed="false"><span data-gc-toolbar-icon aria-hidden="true">⛶</span><span data-gc-toolbar-label></span></button>
+      <button id="help-button" data-gc-action="help" type="button" aria-haspopup="dialog" aria-controls="help"><span data-gc-toolbar-icon aria-hidden="true">?</span><span data-gc-toolbar-label data-text="help">Jak grać?</span></button>
+      <button id="settings-button" class="shared-settings-button" data-gc-action="settings" type="button" aria-haspopup="dialog" aria-controls="settings"><span data-gc-toolbar-label data-text="settings">Ustawienia</span></button>
+    </div>
+  </nav>
+  <div class="play-layout">
+    <section class="table-panel" aria-labelledby="round-name" data-gc-game-panel>
+      <div class="table-heading">
+        <h1 id="round-name">Pojedyncza partia</h1>
+        <p id="round-rule"></p>
+      </div>
+      <div id="table" class="gc-theme-table">
+        <div class="table-play-area">
+          <ul id="table-players" class="table-players" role="list" aria-label="Gracze przy stole"></ul>
+          <div id="turn-heading" class="turn-heading">
+            <p id="turn-counter" aria-live="polite" tabindex="-1"></p>
+            <p id="opponent-result" role="status"></p>
+          </div>
+          <div class="table-dice gc-theme-panel gc-theme-felt">
+            <div class="held-zone">
+              <p id="held-dice-label" data-text="heldDice">Odłożone kości</p>
+              <div id="held-dice" role="group" aria-labelledby="held-dice-label"></div>
+            </div>
+            <div class="roll-zone">
+              <button id="roll" type="button"><span>Rzuć kości</span></button>
+              <div id="dice" class="dice-rack" role="group"></div>
+            </div>
+          </div>
+        </div>
+        <p id="turn-status" role="status"></p>
+      </div>
+      <div id="table-actions" class="table-actions" data-gc-button-frames>
+        <button id="choose-category" class="gc-theme-action" type="button" aria-haspopup="dialog" aria-controls="category-picker" hidden></button>
+        <button id="finish" class="gc-theme-action" type="button" hidden></button>
+        <button id="next-round" class="gc-theme-action" type="button" data-text="next" hidden>Następna partia</button>
+        <button id="new-match" class="gc-theme-action" type="button" data-text="newGame" hidden>Nowa gra</button>
+      </div>
+    </section>
+    <div id="results-column">
+      <div id="landscape-turn" data-gc-game-panel></div>
+      <section id="scores-panel" class="scores-panel" aria-labelledby="scores-title" data-gc-game-panel>
+        <h2 id="scores-title" class="gc-scorecard-heading"><button id="scorecard-toggle" class="gc-scorecard-toggle" type="button" aria-controls="card" aria-expanded="true" data-text="scorecard">Karta wyników</button></h2>
+        <table id="card" aria-labelledby="scores-title"></table>
+      </section>
+      <aside id="series" class="series" data-gc-game-panel hidden aria-labelledby="series-title">
+        <h2 id="series-title" data-text="series">Suma cyklu</h2>
+        <ol id="standings"></ol>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="game-footer" data-gc-footer>
+  <section class="support-causes" aria-labelledby="support-title" translate="no">
+    <h2 id="support-title" data-footer-copy="title">Dobra gra może zrobić coś dobrego.</h2>
+    <p data-footer-copy="intro">Jeśli chcesz, wesprzyj pomoc osobom dotkniętym wojną w Ukrainie lub psom i kotom w Gdyni.</p>
+    <div class="support-links">
+      <a href="https://www.pah.org.pl/gdzie-dzialamy/ukraina/" target="_blank" rel="noopener noreferrer"><b aria-hidden="true">🇺🇦</b> <span data-footer-copy="ukraine">Pomoc Ukrainie · PAH</span> <b aria-hidden="true">↗</b></a>
+      <a href="https://ciapkowo.pl/" target="_blank" rel="noopener noreferrer"><b aria-hidden="true">🐾</b> <span data-footer-copy="shelter">Pomoc psom i kotom · Ciapkowo w Gdyni</span> <b aria-hidden="true">↗</b></a>
+    </div>
+    <p class="support-note" data-footer-copy="note">Linki prowadzą do oficjalnych stron organizacji. Nie zbieramy wpłat ani nie pobieramy prowizji.</p>
+  </section>
+  <div class="footer-navigation">
+    <a href="https://games-chest.com/" data-text="allGames">Wszystkie gry</a>
+    <nav id="recent-games" hidden></nav>
+  </div>
+  <div class="footer-details">
+    <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
+    <span id="footer-version" translate="no">v1.0.1</span>
+    <span id="save-note" role="status" translate="no"></span>
+  </div>
+</footer>
+
+<dialog id="new-game" class="gc-new-game-dialog">
+  <form class="gc-new-game-dialog__layout" id="new-game-form">
+    <div class="gc-new-game-dialog__header"><h2 data-text="newGame">Nowa gra</h2></div>
+    <div class="gc-new-game-dialog__body">
+      <p id="replacement" data-gc-dialog-description data-text="abandon" hidden>Nowa gra zakończy bieżącą rozgrywkę i zapisze ją jako przegraną.</p>
+      <div id="new-game-options" class="new-game-fields">
+        <fieldset id="mode-field">
+          <legend data-text="mode">Tryb</legend>
+          <div class="new-game-choices">
+            <div>
+              <input id="mode-single" type="radio" name="mode" value="single" checked>
+              <label for="mode-single" class="gc-new-game-dialog__option" data-text="single">Pojedyncza partia</label>
+            </div>
+            <div>
+              <input id="mode-full" type="radio" name="mode" value="full" aria-describedby="full-rules">
+              <label for="mode-full" class="gc-new-game-dialog__option" data-text="full">Pełna</label>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset id="declaration-field">
+          <legend data-text="declaration">Deklaracja</legend>
+          <div class="new-game-choices">
+            <div>
+              <input id="declare-none" type="radio" name="declaration" value="none" checked>
+              <label for="declare-none" class="gc-new-game-dialog__option" data-text="none">Bez deklaracji</label>
+            </div>
+            <div>
+              <input id="declare-after-two" type="radio" name="declaration" value="2">
+              <label for="declare-after-two" class="gc-new-game-dialog__option" data-text="afterTwo">Po drugim rzucie</label>
+            </div>
+            <div>
+              <input id="declare-after-one" type="radio" name="declaration" value="1">
+              <label for="declare-after-one" class="gc-new-game-dialog__option" data-text="afterOne">Po pierwszym rzucie</label>
+            </div>
+            <div>
+              <input id="declare-before" type="radio" name="declaration" value="0">
+              <label for="declare-before" class="gc-new-game-dialog__option" data-text="before">Przed pierwszym rzutem</label>
+            </div>
+          </div>
+        </fieldset>
+        <p id="full-rules" data-text="fullHelp" hidden></p>
+        <fieldset>
+          <legend data-text="opponents">Przeciwnicy komputerowi</legend>
+          <div class="new-game-choices new-game-choices--opponents">
+            <div>
+              <input id="opponents-one" type="radio" name="opponents" value="1">
+              <label for="opponents-one" class="gc-new-game-dialog__option" data-number="1">1</label>
+            </div>
+            <div>
+              <input id="opponents-two" type="radio" name="opponents" value="2" checked>
+              <label for="opponents-two" class="gc-new-game-dialog__option" data-number="2">2</label>
+            </div>
+            <div>
+              <input id="opponents-three" type="radio" name="opponents" value="3">
+              <label for="opponents-three" class="gc-new-game-dialog__option" data-number="3">3</label>
+            </div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend data-text="startingPlayer">Rozpoczynający gracz</legend>
+          <div class="new-game-choices">
+            <div>
+              <input id="starter-next" type="radio" name="starterOrder" value="next" checked>
+              <label for="starter-next" class="gc-new-game-dialog__option" data-text="nextStarter">Następny w kolejności</label>
+            </div>
+            <div>
+              <input id="starter-random" type="radio" name="starterOrder" value="random">
+              <label for="starter-random" class="gc-new-game-dialog__option" data-text="randomStarter">Losowany</label>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+    <div class="gc-new-game-dialog__footer"><div class="gc-new-game-dialog__actions">
+      <button type="button" data-gc-dialog-cancel>Anuluj</button>
+      <button type="submit" class="primary" data-text="start">Zagraj</button>
+    </div></div>
+  </form>
+</dialog>
+
+<dialog id="game-picker" aria-labelledby="game-picker-title">
+  <div class="game-picker-header"><h2 id="game-picker-title" data-text="games">Inne gry</h2><form method="dialog"><button id="game-picker-close" class="gc-dialog-button gc-dialog-close" type="submit" aria-label="Zamknij">×</button></form></div>
+  <ul id="game-picker-list" aria-labelledby="game-picker-title"></ul>
+  <a class="all-games game-picker-link" href="https://games-chest.com/" data-text="allGames">Wszystkie gry</a>
+</dialog>
+
+<dialog id="category-picker" class="shared-settings" aria-labelledby="category-title">
+  <form id="category-form" class="settings-shell" method="dialog">
+    <div class="settings-header">
+      <div class="settings-heading">
+        <h2 id="category-title"></h2>
+        <button class="settings-close gc-dialog-button gc-dialog-close" type="button">×</button>
+      </div>
+      <div id="category-dice" role="img" hidden></div>
+    </div>
+    <div class="settings-body">
+      <section id="suggested-category" aria-labelledby="suggested-title" hidden>
+        <h3 id="suggested-title"></h3>
+        <div id="suggested-option" class="category-options"></div>
+      </section>
+      <section id="matching-categories" aria-labelledby="matching-title" hidden>
+        <h3 id="matching-title" data-text="matchingCategories"></h3>
+        <div id="matching-options" class="category-options"></div>
+      </section>
+      <section id="other-categories" aria-labelledby="other-category-title">
+        <h3 id="other-category-title"></h3>
+        <div id="other-options" class="category-options"></div>
+      </section>
+    </div>
+    <div id="category-footer">
+      <p id="category-selection" role="status"></p>
+      <button id="confirm-category" class="gc-dialog-button primary" type="submit" disabled></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="settings" class="shared-settings" aria-labelledby="settings-title">
+  <div class="settings-shell">
+    <div class="settings-header"><div class="settings-heading"><h2 id="settings-title" data-text="settings">Ustawienia</h2><button class="settings-close gc-dialog-button gc-dialog-close" type="button">×</button></div></div>
+    <div class="settings-body">
+      <div class="setting-item">
+        <div class="setting-row">
+          <label for="computer-difficulty"><span class="setting-caption"><span data-text="computerDifficulty">Poziom trudności komputera</span><small class="setting-timing" data-text="appliesAfterScore">Po następnym zapisie wyniku</small></span></label>
+          <button id="computer-difficulty-info" class="setting-info gc-dialog-button" type="button" aria-controls="computer-difficulty-help" aria-expanded="false">ⓘ</button>
+        </div>
+        <div class="setting-select">
+          <select id="computer-difficulty" aria-describedby="computer-difficulty-help">
+            <option value="easy" data-text="easy">Łatwy</option>
+            <option value="medium" data-text="medium" selected>Średni</option>
+            <option value="hard" data-text="hard">Trudny</option>
+          </select>
+        </div>
+        <p id="computer-difficulty-help" class="setting-description" data-text="difficultyHelp" hidden></p>
+      </div>
+      <div class="setting-item">
+        <div class="setting-row">
+          <label for="play-pace"><span class="setting-caption"><span data-text="playPace">Tempo gry</span><small class="setting-timing" data-text="appliesNow">Działa od razu</small></span></label>
+          <button id="play-pace-info" class="setting-info gc-dialog-button" type="button" aria-controls="play-pace-help" aria-expanded="false">ⓘ</button>
+        </div>
+        <div class="setting-select">
+          <select id="play-pace" aria-describedby="play-pace-help">
+            <option value="fast" data-text="paceFast">Szybkie</option>
+            <option value="normal" data-text="paceNormal">Normalne</option>
+            <option value="slow" data-text="paceSlow">Wolne</option>
+          </select>
+        </div>
+        <p id="play-pace-help" class="setting-description" data-text="paceHelp" hidden></p>
+      </div>
+      <div class="setting-item">
+        <div class="setting-row">
+          <label><input id="confirm-opponent-turn" type="checkbox" checked>
+            <span class="setting-caption"><span data-text="confirmOpponentTurn">Czekaj po turze komputera</span><small class="setting-timing" data-text="appliesNow">Działa od razu</small></span>
+          </label>
+          <button id="confirm-opponent-turn-info" class="setting-info gc-dialog-button" type="button" aria-controls="confirm-opponent-turn-help" aria-expanded="false">ⓘ</button>
+        </div>
+        <p id="confirm-opponent-turn-help" class="setting-description" data-text="confirmOpponentTurnHelp" hidden></p>
+      </div>
+      <div class="setting-item">
+        <div class="setting-row">
+          <label><input id="score-total-on-top" type="checkbox" aria-describedby="score-total-help" checked>
+            <span class="setting-caption"><span data-text="scoreTotalOnTop">Suma na górze karty wyników</span><small class="setting-timing" data-text="appliesNow">Działa od razu</small></span>
+          </label>
+          <button id="score-total-info" class="setting-info gc-dialog-button" type="button" aria-controls="score-total-help" aria-expanded="false">ⓘ</button>
+        </div>
+        <p id="score-total-help" class="setting-description" data-text="scoreTotalHelp" hidden></p>
+      </div>
+      <div class="setting-item">
+        <div class="setting-row">
+          <label><input id="scorecard-turn-order" type="checkbox" aria-describedby="scorecard-turn-order-help" checked>
+            <span class="setting-caption"><span data-text="scorecardTurnOrder">Punktacja w kolejności tur</span><small class="setting-timing" data-text="appliesNow">Działa od razu</small></span>
+          </label>
+          <button id="scorecard-turn-order-info" class="setting-info gc-dialog-button" type="button" aria-controls="scorecard-turn-order-help" aria-expanded="false">ⓘ</button>
+        </div>
+        <p id="scorecard-turn-order-help" class="setting-description" data-text="scorecardTurnOrderHelp" hidden></p>
+      </div>
+      <div class="setting-item">
+        <div class="setting-row">
+          <label><input id="suggest-categories" type="checkbox" aria-describedby="suggest-categories-help">
+            <span class="setting-caption"><span data-text="suggestCategories">Pokazuj sugerowaną kategorię</span><small class="setting-timing" data-text="appliesNow">Działa od razu</small></span>
+          </label>
+          <button id="suggest-categories-info" class="setting-info gc-dialog-button" type="button" aria-controls="suggest-categories-help" aria-expanded="false">ⓘ</button>
+        </div>
+        <p id="suggest-categories-help" class="setting-description" data-text="suggestCategoriesHelp" hidden></p>
+      </div>
+      <div class="setting-item" data-gc-settings-undo>
+        <div class="setting-row"><label><input id="undo-enabled" type="checkbox"> <span id="undo-label" data-gc-settings-undo-label></span></label><button class="setting-info gc-dialog-button" type="button" aria-controls="undo-help" aria-expanded="false">ⓘ</button></div>
+        <p id="undo-help" class="setting-description" hidden></p>
+      </div>
+      <div class="setting-item">
+        <div class="setting-row">
+          <label><input id="avatars-locked" type="checkbox">
+            <span class="setting-caption"><span id="avatars-lock-label"></span><small class="setting-timing" data-text="appliesNow">Działa od razu</small></span>
+          </label>
+          <button id="avatars-lock-info" class="setting-info gc-dialog-button" type="button" aria-controls="avatars-lock-help" aria-expanded="false">ⓘ</button>
+        </div>
+        <p id="avatars-lock-help" class="setting-description" hidden></p>
+      </div>
+      <div id="welcome-entry"></div>
+      <section class="settings-section" aria-labelledby="backup-heading" data-gc-settings-backup>
+        <h3 id="backup-heading" data-text="backup" data-gc-settings-backup-title></h3>
+        <p data-text="backupHint"></p>
+        <div class="backup-actions">
+          <button id="backup-export" class="gc-dialog-button" type="button" data-text="backupExport" data-gc-settings-export></button>
+          <button id="backup-import" class="gc-dialog-button" type="button" data-text="backupImport" data-gc-settings-import></button>
+        </div>
+        <input id="backup-file" type="file" accept=".json,application/json" hidden>
+        <p id="backup-status" role="status"></p>
+      </section>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="help" class="shared-settings" aria-labelledby="help-title">
+  <div class="settings-shell">
+    <div class="settings-header"><div class="settings-heading"><h2 id="help-title" data-text="help">Jak grać?</h2><button class="settings-close gc-dialog-button gc-dialog-close" type="button">×</button></div></div>
+    <div class="settings-body">
+      <p data-text="rollHelp"></p><p data-text="scoreHelp"></p><p data-text="straightHelp"></p><p data-text="fullHelp"></p><p data-save-help></p>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="progress" class="shared-settings" aria-labelledby="progress-title">
+  <div class="settings-shell">
+    <div class="settings-header"><div class="settings-heading"><h2 id="progress-title" data-text="progress">Moje postępy</h2><button class="settings-close gc-dialog-button gc-dialog-close" type="button">×</button></div></div>
+    <div class="settings-body">
+      <table id="progress-results" aria-labelledby="progress-title"></table>
+      <section class="progress-trends" aria-labelledby="progress-trends-title">
+        <h3 id="progress-trends-title" data-text="trendTitle">Pokonani przeciwnicy</h3>
+        <p id="trend-help"></p>
+        <p id="trend-empty" class="trend-note" data-text="trendEmpty" hidden></p>
+        <div id="trend-levels"></div>
+      </section>
+    </div>
+  </div>
+</dialog>
+<dialog id="backup-confirm" class="shared-settings" aria-labelledby="backup-confirm-title">
+  <div class="settings-shell">
+    <div class="settings-header"><div class="settings-heading"><h2 id="backup-confirm-title" data-text="backupImport"></h2><button class="settings-close gc-dialog-button gc-dialog-close" type="button">×</button></div></div>
+    <form class="settings-body" method="dialog">
+      <p id="backup-preview"></p>
+      <p id="backup-error" role="alert"></p>
+      <div class="backup-actions">
+        <button class="gc-dialog-button" value="cancel" data-text="cancel" autofocus></button>
+        <button id="backup-restore" class="gc-dialog-button primary" type="button" data-text="backupRestore"></button>
+      </div>
+    </form>
+  </div>
+</dialog>
+<dialog id="theme-gallery"></dialog>
+<script src="vendor/games-chest-ui/shared-preferences.js"></script>
+<script src="vendor/games-chest-ui/shared-progress-backup.js"></script>
+<script src="vendor/games-chest-ui/shared-theme-gallery.js?v=0.31.0"></script>
+<script src="vendor/games-chest-ui/new-game-button.js"></script>
+<script src="vendor/games-chest-ui/game-toolbar.js"></script>
+<script src="vendor/games-chest-ui/new-game-dialog.js"></script>
+<script src="vendor/games-chest-ui/shared-victory.js"></script>
+<script src="vendor/games-chest-ui/games-chest-menu.js" data-game="dice-poker"></script>
+<script src="vendor/games-chest-ui/shared-footer.js"></script>
+<script defer src="vendor/games-chest-ui/game-install.js"></script>
+<script defer src="vendor/games-chest-ui/game-update.js" data-version-url="version.json"></script>
+<script type="module" src="app.mjs?v=1.0.0"></script>
+<script defer src="shared-welcome.js" data-game="dice-poker" data-destination="#welcome-entry"></script>
+</body>
+</html>

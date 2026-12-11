@@ -1,0 +1,10 @@
+.undo-redo-button:disabled { opacity: .58; cursor: default; }
+.undo-redo-icon { display: none; font-size: 1.25rem; line-height: 1; }
+.compact-toolbar .undo-redo-label { display: none; }
+.compact-toolbar .undo-redo-icon { display: inline; }
+
+@media (max-width: 680px) {
+  .undo-redo-label { display: none; }
+  .undo-redo-icon { display: inline; }
+  .undo-redo-button { padding-inline: 0; }
+}

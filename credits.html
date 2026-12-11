@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pl" data-gc-palette="classic">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Poker kościany – Autorzy i licencje</title><link rel="stylesheet" href="vendor/games-chest-ui/shared-palettes.css?v=0.25.1"><link rel="stylesheet" href="game.css"></head>
+<body><main class="credits">
+  <a href="./" data-text="title">Poker kościany</a>
+  <h1 data-text="creditsTitle">Autorzy i licencje</h1>
+  <p data-text="creditsRules">Wariant zasad Roberta Walczyńskiego. Interfejs korzysta z prywatnego pakietu Games Chest UI. Zestaw ikon i ilustracji motywów pochodzi z gier Games Chest.</p>
+  <p><span data-text="creditsFlags">Miniatury flag pochodzą z domeny publicznej.</span> <a href="https://flagpedia.net/download/images">Flagpedia</a></p>
+  <p><span data-text="creditsAvatars">Awatary graczy pochodzą z zestawu Microsoft Fluent Emoji.</span> <a href="vendor/games-chest-ui/avatars/LICENSE.txt" data-text="creditsMit">Licencja MIT</a></p>
+  <p data-text="creditsArtwork">Plansza, kości i znak gry powstały na potrzeby tej aplikacji. Interfejs korzysta z krojów systemowych.</p>
+</main>
+<script type="module">
+  import { languages, translate } from './strings.mjs?v=1.0.0'
+
+  let language = document.documentElement.lang
+  try {
+    const saved = JSON.parse(localStorage.getItem('games-chest.dice-poker.preferences'))?.language
+    if (languages.includes(saved)) language = saved
+  } catch {}
+  document.documentElement.lang = language
+  document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr'
+  document.title = `${translate(language, 'title')} – ${translate(language, 'creditsTitle')}`
+  for (const element of document.querySelectorAll('[data-text]')) {
+    element.textContent = translate(language, element.dataset.text)
+  }
+</script>
+</body>
+</html>

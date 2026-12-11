@@ -1,0 +1,132 @@
+:is(.player-avatar-button, .player-avatar-static) {
+  position: relative;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 48px;
+  block-size: 48px;
+  min-block-size: 0;
+  padding: 0;
+  overflow: visible;
+  border: 1px solid var(--gc-theme-panel-line, #a5c4b4);
+  border-radius: 50%;
+  color: var(--gc-theme-panel-ink, #fff);
+  background: var(--gc-theme-panel, #163b30);
+  font: 750 1.07rem/1 system-ui, sans-serif;
+}
+
+.player-avatar-button > img { border-radius: 50%; }
+.player-avatar-pencil {
+  position: absolute;
+  inset-inline-end: -4px;
+  inset-block-end: -1px;
+  inline-size: 17px;
+  block-size: 17px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 12px/1 system-ui, sans-serif;
+}
+.player-avatar-thumbnail {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--gc-theme-panel, #163b30);
+  color: var(--gc-theme-panel-ink, #fff);
+  font: 750 10px/1 system-ui, sans-serif;
+}
+.player-avatar-thumbnail img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.player-avatar-thumbnail img.player-avatar-portrait { object-fit: contain; }
+.player-avatar-static { inline-size: 48px; block-size: 48px; font: 750 1.07rem/1 system-ui, sans-serif; }
+.player-avatar-static img.player-avatar-portrait { padding: 3px; }
+#avatar-dialog #player-name-input { display: block; inline-size: 100%; margin-block: 4px 10px; }
+
+.avatar-editing-lock {
+  display: flex;
+  align-items: flex-start;
+  gap: .5em;
+  margin-block: 1em;
+}
+.avatar-editing-lock input { margin-block-start: .25em; }
+.avatar-editing-lock small { display: block; margin-block-start: .25em; }
+
+#avatar-preview {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  inline-size: 88px;
+  block-size: 88px;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--gc-theme-panel, #163b30);
+  color: var(--gc-theme-panel-ink, #fff);
+  font-size: 2rem;
+  font-weight: 750;
+}
+#avatar-preview.cropping { inline-size: 132px; block-size: 132px; cursor: grab; touch-action: none; }
+#avatar-crop-controls label { display: grid; grid-template-columns: minmax(5rem, auto) 1fr; gap: 8px; align-items: center; }
+#avatar-file { display: block; max-inline-size: 100%; margin-block: 6px 12px; }
+#avatar-error:empty { display: none; }
+
+#avatar-presets { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-block: 10px; }
+#avatar-presets button { inline-size: 44px; padding: 3px; }
+#avatar-presets button[aria-pressed="true"] { outline: 2px solid var(--accent, #36745a); outline-offset: 1px; }
+#avatar-presets img { display: block; inline-size: 100%; }
+.player-avatar-button img.player-avatar-portrait, #avatar-preview img.player-avatar-portrait { object-fit: contain; padding: 3px; }
+
+
+#avatar-dialog .dialog-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 10px;
+}
+#avatar-title {
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#avatar-close { flex: none; min-inline-size: 44px; }
+
+.avatar-preview-wrap {
+  position: relative;
+  width: max-content;
+  margin: 0 auto 12px;
+}
+#avatar-reset {
+  position: absolute;
+  left: 85%;
+  top: 15%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  min-inline-size: 26px;
+  min-block-size: 26px;
+  padding: 0;
+}
+#avatar-reset svg { inline-size: 15px; block-size: 15px; }
+#avatar-reset::after { content: ""; position: absolute; inset: -9px; }
+#avatar-reset:disabled { visibility: hidden; }
+#avatar-dialog .actions { justify-content: flex-end; }
+
+
+.player-avatar-button img, #avatar-preview :is(img, canvas) { inline-size: 100%; block-size: 100%; object-fit: cover; }
+#avatar-dialog {
+  color: var(--ink, inherit); background: var(--paper, #f4f4eb);
+  border: 1px solid var(--line, #c4d0c7); border-radius: 12px;
+  width: min(400px, calc(100% - 24px)); max-block-size: 88dvh; overflow: auto;
+}
+#avatar-dialog > form { display: block; }
+#avatar-dialog::backdrop { background: #10231ab0; }
+#avatar-dialog .actions { display: flex; gap: 8px; justify-content: flex-end; }
+#avatar-dialog button { color: inherit; }
+#avatar-dialog button.primary { background: var(--accent, #225e3b); color: #fff; }
