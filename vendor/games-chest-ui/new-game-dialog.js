@@ -41,6 +41,8 @@
 
     const dismiss = dialog.querySelector('[data-gc-dialog-cancel]');
     const actions = dialog.querySelector('.gc-new-game-dialog__actions');
+    const body = dialog.querySelector('.gc-new-game-dialog__body');
+    if (body) body.prepend(...body.querySelectorAll(':scope > [data-gc-dialog-warning]'));
     const regions = dialog.querySelectorAll('.gc-new-game-dialog__body [data-gc-dialog-scroll]');
     regions.forEach(mountScrollRegion);
     const close = doc.createElement('button');
@@ -104,7 +106,8 @@
       const [closeLabel, cancelLabel] = labels[doc.documentElement.lang] ?? labels.en;
       close.setAttribute('aria-label', closeLabel);
       if (dismiss) dismiss.textContent = cancelLabel;
-      const descriptions = [...dialog.querySelectorAll('[data-gc-dialog-description]:not([hidden])')]
+      const descriptions = [...dialog.querySelectorAll(
+        ':is([data-gc-dialog-description], [data-gc-dialog-warning]):not([hidden], [hidden] *)')]
         .map(element => element.id).filter(Boolean);
       if (descriptions.length) dialog.setAttribute('aria-describedby', descriptions.join(' '));
       else dialog.removeAttribute('aria-describedby');

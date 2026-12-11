@@ -6,7 +6,7 @@
   --line: var(--palette-line);
   --wash: var(--palette-wash);
   --accent: var(--palette-accent);
-  --gc-game-header-max-width: 1120px;
+  --gc-page-max-width: 1120px;
   font: 100%/1.45 system-ui, sans-serif;
 }
 
@@ -43,8 +43,7 @@ h1, h2, p { margin: 0; }
 h1 { font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.15; }
 h2 { font-size: 1.15rem; }
 
-#game, .game-footer, .credits { max-inline-size: var(--gc-game-header-max-width); margin-inline: auto; }
-#game, .credits { padding: .75rem; }
+.credits { max-inline-size: var(--gc-page-max-width); margin-inline: auto; padding: .75rem; }
 #progress-name, #my-progress strong { flex: 1; }
 #progress-results { --gc-scorecard-category-width: 37%; }
 .progress-trends { margin-block-start: 1.15rem; }
@@ -66,18 +65,6 @@ h2 { font-size: 1.15rem; }
 .trend-gridline { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .trend-line { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .trend-point { fill: var(--accent); }
-#game:is(:fullscreen, .expanded) {
-  overflow: auto;
-  max-inline-size: none;
-  padding-block: max(.75rem, env(safe-area-inset-top)) max(.75rem, env(safe-area-inset-bottom));
-  padding-inline: max(.75rem, env(safe-area-inset-left)) max(.75rem, env(safe-area-inset-right));
-  background: var(--palette-bg);
-}
-#game.expanded { position: fixed; inset: 0; z-index: 25; }
-#game:is(:fullscreen, .expanded) #my-progress { display: none; }
-#game:is(:fullscreen, .expanded) #toolbar { margin-block-end: .75rem; }
-#game:is(:fullscreen, .expanded) > * { max-inline-size: 1120px; margin-inline: auto; }
-
 .play-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
@@ -480,11 +467,10 @@ h2 { font-size: 1.15rem; }
   overflow-wrap: anywhere;
   cursor: pointer;
 }
-#replacement, #full-rules { font-size: .875rem; line-height: 1.25; }
+#full-rules { font-size: .875rem; line-height: 1.25; }
 @media (min-width: 32rem) and (max-height: 480px) {
   .new-game-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 }
-#replacement { padding: .55em; border: 1px solid var(--line); background: var(--wash); }
 .settings-body p + p { margin-block-start: .7em; }
 .credits > * + * { margin-block-start: .85rem; }
 
@@ -527,13 +513,6 @@ h2 { font-size: 1.15rem; }
   .table-panel, .scores-panel, .series { padding: .55rem; }
 }
 
-#game[data-fullscreen-layout] {
-  display: flex;
-  flex-direction: column;
-  padding-block: max(.2rem, env(safe-area-inset-top)) max(.2rem, env(safe-area-inset-bottom));
-}
-#game[data-fullscreen-layout] > :is(#toolbar, .play-layout) { inline-size: 100%; }
-#game[data-fullscreen-layout] #toolbar { margin-block-end: .25rem; }
 #game[data-fullscreen-layout] .play-layout { gap: .3rem; }
 #game[data-fullscreen-layout="portrait"] .play-layout {
   display: flex;
@@ -590,9 +569,6 @@ h2 { font-size: 1.15rem; }
   }
 }
 
-#game[data-fullscreen-layout="landscape"] {
-  padding-inline: max(.4rem, env(safe-area-inset-left)) max(.4rem, env(safe-area-inset-right));
-}
 #game[data-fullscreen-layout="landscape"] .play-layout {
   display: grid;
   flex: 1;
@@ -675,12 +651,6 @@ h2 { font-size: 1.15rem; }
   }
 }
 
-@media (max-width: 350px) {
-  #game { padding-inline: .5rem; }
-  #game[data-fullscreen-layout="portrait"] {
-    padding-inline: max(.5rem, env(safe-area-inset-left)) max(.5rem, env(safe-area-inset-right));
-  }
-}
 #settings .settings-section { border-block-start: 0; }
 .backup-actions { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: .6rem; }
 #recent-games { display: flex; align-items: center; gap: .35rem; }

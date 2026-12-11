@@ -45,6 +45,10 @@
       .slice(0, 4);
   }
 
+  function remember(ids) {
+    try { localStorage.setItem(key, JSON.stringify(ids)); } catch { /* The URL also carries the history. */ }
+  }
+
   function gameLink(game, name) {
     const link = document.createElement('a');
     const url = new URL(game.url);
@@ -63,7 +67,7 @@
     link.append(title);
     link.addEventListener('click', () => {
       order.splice(0, order.length, ...next);
-      try { localStorage.setItem(key, JSON.stringify(ids)); } catch {}
+      remember(next);
       if (picker.open) picker.close();
     });
     return link;
@@ -85,14 +89,18 @@
     allGamesLink.textContent = allGames;
 
     const otherGames = catalog.filter(game => game.id !== current);
-    const recentGames = history(order).map(id => otherGames.find(game => game.id === id)).filter(Boolean);
+    const ids = history(order);
+    if (catalog.length) remember(ids);
+    const recentGames = ids.map(id => otherGames.find(game => game.id === id)).filter(Boolean);
     const name = game => shortTitles.get(game.id) ?? game[locale] ?? game[language] ??
       ({ 'eight-aces': aces, garibaldka: bank })[game.id] ?? game.en;
     const orderedGames = [...recentGames, ...otherGames.filter(game => !recentGames.includes(game))];
     const focusedGame = list.contains(document.activeElement) && document.activeElement.dataset.game;
     list.replaceChildren(...orderedGames.map(game => {
       const item = document.createElement('li');
-      item.append(gameLink(game, name(game)));
+      const link = gameLink(game, name(game));
+      link.toggleAttribute('data-gc-recent-game', recentGames.includes(game));
+      item.append(link);
       return item;
     }));
     if (focusedGame) (list.querySelector(`[data-game="${focusedGame}"]`) ?? close).focus();

@@ -119,7 +119,41 @@
   background: var(--palette-wash);
 }
 
-.gc-scorecard [data-scorecard-action]:focus-visible {
+/* Compact row actions for tables whose rows can be clicked or tapped. */
+.gc-scorecard[data-scorecard-compact-actions] :is([data-scorecard-action], .gc-scorecard__secondary-action) {
+  min-block-size: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.gc-scorecard[data-scorecard-compact-actions] :is([data-scorecard-action], .gc-scorecard__row-actions) {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.gc-scorecard[data-scorecard-compact-actions] [data-scorecard-action] {
+  flex: 1;
+  min-inline-size: 0;
+  color: inherit;
+}
+
+.gc-scorecard[data-scorecard-compact-actions] .gc-scorecard__action-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-decoration: underline;
+}
+
+.gc-scorecard[data-scorecard-compact-actions] .gc-scorecard__secondary-action {
+  flex: none;
+  min-inline-size: 22px;
+  font: inherit;
+  color: var(--palette-accent);
+}
+
+.gc-scorecard :is([data-scorecard-action], .gc-scorecard__secondary-action):focus-visible {
   outline: 2px solid var(--palette-accent);
   outline-offset: 2px;
 }

@@ -129,6 +129,16 @@ dialog.gc-new-game-dialog[open] { display: flex; }
 }
 
 .gc-new-game-dialog__body > p { margin: 0; overflow-wrap: anywhere; }
+.gc-new-game-dialog .gc-new-game-dialog__body > [data-gc-dialog-warning] {
+  margin: 0;
+  padding: .6em .75em;
+  border-inline-start: 3px solid var(--palette-accent, var(--gc-new-dialog-line));
+  border-radius: var(--palette-game-panel-radius, min(var(--gc-new-dialog-radius), 12px));
+  background: var(--palette-wash, var(--gc-new-dialog-bg));
+  color: var(--gc-new-dialog-ink);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
 .gc-new-game-dialog .gc-new-game-dialog__body > [hidden] { display: none; }
 .gc-new-game-dialog .gc-new-game-dialog__body:not(:has(> :not([hidden]))) { padding-block: 0; }
 

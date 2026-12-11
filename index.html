@@ -15,20 +15,21 @@
   <link rel="icon" href="dice.svg" type="image/svg+xml">
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-palettes.css?v=0.25.1">
   <link rel="stylesheet" href="vendor/games-chest-ui/dice.css">
-  <link rel="stylesheet" href="game.css?v=0.23.1">
+  <link rel="stylesheet" href="game.css?v=1.0.1">
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-game.css">
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-theme-components.css?v=0.25.1">
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-theme-gallery.css">
   <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=0.26.1">
   <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=0.25.1">
   <link rel="stylesheet" href="vendor/games-chest-ui/dialog-buttons.css?v=0.25.1">
-  <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css">
+  <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.40.0">
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-settings.css?v=0.15.1">
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-undo-redo.css">
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-victory.css">
   <link rel="stylesheet" href="vendor/games-chest-ui/contrast-control.css">
   <link rel="stylesheet" href="vendor/games-chest-ui/classic-control-borders.css">
   <link rel="stylesheet" href="vendor/games-chest-ui/game-header.css?v=0.25.1">
+  <link rel="stylesheet" href="vendor/games-chest-ui/game-page.css?v=0.40.0">
   <link rel="stylesheet" href="vendor/games-chest-ui/game-panel.css">
   <link rel="stylesheet" href="vendor/games-chest-ui/games-chest-menu.css">
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-footer.css">
@@ -40,6 +41,7 @@
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-player-editor.css">
 </head>
 <body>
+<div id="game-page">
 <header class="gc-theme-header" id="game-header" data-gc-header-inline>
   <a id="brand" href="./"><img src="dice.svg" width="40" height="40" alt=""><span data-gc-header-title><span data-text="title">Poker kościany</span></span></a>
   <button id="contrast" type="button" aria-pressed="false" aria-label="Wysoki kontrast" data-text="contrast">Kontrast</button>
@@ -54,7 +56,7 @@
   <button id="theme" type="button">Klasyczny</button>
 </header>
 
-<main class="gc-card-game-layout" id="game">
+<main id="game">
   <button id="my-progress" type="button" aria-haspopup="dialog" aria-controls="progress">
     <strong data-text="progress">Moje postępy</strong><span class="progress-count"><span aria-hidden="true">🏆</span> <bdi id="progress-wins">0</bdi></span><span class="progress-chevron" aria-hidden="true">›</span>
   </button>
@@ -130,21 +132,22 @@
     <p class="support-note" data-footer-copy="note">Linki prowadzą do oficjalnych stron organizacji. Nie zbieramy wpłat ani nie pobieramy prowizji.</p>
   </section>
   <div class="footer-navigation">
-    <a href="https://games-chest.com/" data-text="allGames">Wszystkie gry</a>
+    <a href="https://games-chest.com/" data-footer-copy="allGames">Wszystkie gry</a>
     <nav id="recent-games" hidden></nav>
   </div>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.0.1</span>
+    <span id="footer-version" translate="no">v1.0.2</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
+</div>
 
 <dialog id="new-game" class="gc-new-game-dialog">
   <form class="gc-new-game-dialog__layout" id="new-game-form">
     <div class="gc-new-game-dialog__header"><h2 data-text="newGame">Nowa gra</h2></div>
     <div class="gc-new-game-dialog__body">
-      <p id="replacement" data-gc-dialog-description data-text="abandon" hidden>Nowa gra zakończy bieżącą rozgrywkę i zapisze ją jako przegraną.</p>
+      <p id="replacement" data-gc-dialog-warning data-text="abandon" hidden>Nowa gra zakończy bieżącą rozgrywkę i zapisze ją jako przegraną.</p>
       <div id="new-game-options" class="new-game-fields">
         <fieldset id="mode-field">
           <legend data-text="mode">Tryb</legend>
@@ -394,13 +397,13 @@
 <script src="vendor/games-chest-ui/shared-theme-gallery.js?v=0.31.0"></script>
 <script src="vendor/games-chest-ui/new-game-button.js"></script>
 <script src="vendor/games-chest-ui/game-toolbar.js"></script>
-<script src="vendor/games-chest-ui/new-game-dialog.js"></script>
+<script src="vendor/games-chest-ui/new-game-dialog.js?v=0.40.0"></script>
 <script src="vendor/games-chest-ui/shared-victory.js"></script>
 <script src="vendor/games-chest-ui/games-chest-menu.js" data-game="dice-poker"></script>
 <script src="vendor/games-chest-ui/shared-footer.js"></script>
 <script defer src="vendor/games-chest-ui/game-install.js"></script>
 <script defer src="vendor/games-chest-ui/game-update.js" data-version-url="version.json"></script>
-<script type="module" src="app.mjs?v=1.0.0"></script>
+<script type="module" src="app.mjs?v=1.0.1"></script>
 <script defer src="shared-welcome.js" data-game="dice-poker" data-destination="#welcome-entry"></script>
 </body>
 </html>

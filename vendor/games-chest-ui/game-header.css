@@ -27,7 +27,7 @@
   min-inline-size: 0;
 }
 
-:root[data-theme] .gc-game-header .gc-game-header__brand {
+:root[data-theme] .gc-game-header .gc-game-header__brand:not(:where([data-gc-back-link])) {
   display: flex;
   flex: 0 1 max-content;
   align-items: center;
@@ -46,6 +46,42 @@
 .gc-game-header .gc-game-header__brand {
   margin: 0;
   padding: 0;
+}
+
+:root[data-theme] a[data-gc-back-link] {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  padding: .35em .8em;
+  border: 1px solid var(--palette-control-line, currentColor);
+  border-radius: var(--palette-control-radius);
+  background-color: var(--palette-preferences-bg, var(--palette-paper));
+  color: var(--palette-ink, inherit);
+  font-family: var(--palette-ui-font-family, inherit);
+  font-size: .9em;
+  font-weight: 650;
+  line-height: 1.3;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+a[data-gc-back-link]::before {
+  content: "←" / "";
+  direction: ltr;
+  flex: none;
+  font-size: 1.15em;
+}
+
+a[data-gc-back-link]:dir(rtl)::before {
+  transform: scaleX(-1);
+}
+
+:root[data-theme] a[data-gc-back-link]:hover {
+  background-color: color-mix(in srgb, currentColor 8%, var(--palette-preferences-bg, var(--palette-paper)));
 }
 
 .gc-game-header [data-gc-header-actions] {
@@ -140,6 +176,11 @@
 .gc-game-header :is(a, select, button, input):focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
+}
+
+:root[data-theme] a[data-gc-back-link]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
 }
 
 .gc-game-header__accessibility [data-gc-contrast]:focus-visible,
