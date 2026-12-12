@@ -8,7 +8,7 @@ import {
 } from './src/match.mjs'
 import { CATEGORIES_BY_RARITY, scoreCategory, scoringDice } from './src/scoring.mjs'
 import { COMPUTER_DIFFICULTIES, DEFAULT_DIFFICULTY } from './src/computer.mjs'
-import { opponentTrends, TREND_WINDOW } from './src/progress.mjs'
+import { earnedThemes, opponentTrends, themeRewardProgress, themeRewards, TREND_WINDOW } from './src/progress.mjs'
 import {
   combineResults, makeBackup, OUTCOMES, PLAYER_NAME_LIMIT, readBackup, RESULT_DIFFICULTIES, welcomePreference,
 } from './backup.mjs'
@@ -40,8 +40,9 @@ const prefsKey = 'games-chest.dice-poker.preferences'
 const scorecardCollapsedKey = 'games-chest.dice-poker.scorecard-collapsed'
 const matchKey = 'games-chest.dice-poker.match.v1'
 const resultKey = 'games-chest.dice-poker.results'
+const unlockKey = 'games-chest.dice-poker.unlocked-themes'
 const { catalogue } = GamesChestThemeGallery
-const themeIds = catalogue.selectableIds ?? catalogue.standardIds
+const themeIds = [...catalogue.selectableIds, ...catalogue.scenicIds]
 const rules = new Map([[null, 'none'], [2, 'afterTwo'], [1, 'afterOne'], [0, 'before']])
 const playPaces = {
   fast: { speed: 1, betweenRolls: 260, reducedMotion: 420, result: 700 },
@@ -76,7 +77,6 @@ const preferences = {
   ...read(prefsKey),
 }
 if (!languages.includes(preferences.language)) preferences.language = 'pl'
-if (!themeIds.includes(preferences.theme)) preferences.theme = 'classic'
 if (!Object.hasOwn(playPaces, preferences.playPace)) preferences.playPace = 'fast'
 if (typeof preferences.confirmOpponentTurn !== 'boolean') preferences.confirmOpponentTurn = true
 if (typeof preferences.scoreTotalOnTop !== 'boolean') preferences.scoreTotalOnTop = true
@@ -94,6 +94,8 @@ const saved = read(matchKey)
 const restored = saved?.id && Array.isArray(saved.match?.players) && saved.match.players[0]?.scores
   && Array.isArray(saved.match.rules) && Array.isArray(saved.match.pastRounds)
 let results = read(resultKey) ?? {}
+let unlockedThemes = earnedThemes(themeRewardProgress(results), savedUnlocks())
+if (!canSelectTheme(preferences.theme, unlockedThemes)) preferences.theme = 'classic'
 let match = restored ? saved.match : createMatch(preferences.options)
 let matchId = restored ? saved.id : createMatchId()
 let started = restored && saved.started
@@ -162,6 +164,33 @@ function accessible(element, name) {
   element.title = name
 }
 
+function savedUnlocks() {
+  const saved = read(unlockKey)
+  return Array.isArray(saved) ? saved : []
+}
+
+function updateThemeUnlocks(progress = themeRewardProgress(results)) {
+  const saved = savedUnlocks()
+  unlockedThemes = earnedThemes(progress, [...unlockedThemes, ...saved])
+  if (unlockedThemes.some(id => !saved.includes(id))) write(unlockKey, unlockedThemes)
+}
+
+function canSelectTheme(id, unlocked) {
+  return themeIds.includes(id) && (!Object.hasOwn(themeRewards, id) || unlocked.includes(id))
+}
+
+function galleryEntries() {
+  const progress = themeRewardProgress(results)
+  updateThemeUnlocks(progress)
+  return themeIds.map(id => {
+    const entry = { id, label: catalogue.name(id, preferences.language), available: canSelectTheme(id, unlockedThemes) }
+    if (!Object.hasOwn(themeRewards, id)) return entry
+    const { metric, goal } = themeRewards[id]
+    const description = metric === 'completed' ? GamesChestThemeGallery.completed : t('wins')
+    return { ...entry, reward: { goal, count: progress[metric], description } }
+  })
+}
+
 const themePreviews = new Map()
 const previewDice = [
   { value: 5, x: .36, y: .16, angle: -22 },
@@ -180,6 +209,11 @@ function themePreview({ id }) {
 
   const scene = make('span', undefined, 'poker-theme-preview gc-theme-table')
   scene.dataset.gcPalette = id
+  if (Object.hasOwn(catalogue.pictures, id)) {
+    const picture = new URL(`./vendor/games-chest-ui/${catalogue.pictures[id]}`, import.meta.url)
+    scene.dataset.illustrated = ''
+    scene.style.setProperty('--gc-theme-surface', `url("${picture.href}") center / cover no-repeat`)
+  }
   const felt = make('span', undefined, 'poker-theme-preview__felt gc-theme-panel gc-theme-felt')
   const rack = make('span', undefined, 'poker-theme-preview__dice')
   const dice = previewDice.map(({ value, ...pose }) => {
@@ -206,10 +240,9 @@ const undoButtons = { undo: $('undo'), redo: $('redo') }
 const updateTheme = GamesChestThemeGallery.mountTrigger($('theme'), {
   dialog: $('theme-gallery'),
   open: () => GamesChestThemeGallery.open($('theme-gallery'), {
-    entries: themeIds.map(id => ({ id, label: catalogue.name(id, preferences.language) })),
+    entries: galleryEntries(),
     current: preferences.theme,
     trigger: $('theme'),
-    illustratedRewards: false,
     preview: themePreview,
     choose: theme => setPreference('theme', theme),
   }),
@@ -255,6 +288,10 @@ function refreshAppearance() {
   root.dir = preferences.language === 'ar' ? 'rtl' : 'ltr'
   root.dataset.gcPalette = preferences.contrast ? 'contrast' : preferences.theme
   root.dataset.theme = root.dataset.gcPalette
+  const illustrated = Object.hasOwn(themeRewards, root.dataset.theme)
+  if (illustrated) root.dataset.scenicReward = root.dataset.theme
+  else delete root.dataset.scenicReward
+  $('table').classList.toggle('gc-theme-scene-table', illustrated)
   root.toggleAttribute('data-high-contrast', preferences.contrast)
   root.toggleAttribute('data-large-text', preferences.large)
   $('language').value = preferences.language
@@ -357,10 +394,12 @@ function commit() {
 }
 
 function record(outcome, totals) {
+  results = combineResults(read(resultKey) ?? {}, results)
   if (Object.hasOwn(results, matchId)) return
   const difficulty = (match.statsDifficulty === null ? match.difficulty : match.statsDifficulty) ?? 'unknownDifficulty'
   results[matchId] = totals ? { outcome, difficulty, totals, completedAt: Date.now() } : { outcome, difficulty }
   write(resultKey, results)
+  updateThemeUnlocks()
   renderProgress()
 }
 
@@ -917,7 +956,8 @@ function downloadBackup() {
   const status = $('backup-status')
   status.textContent = ''
   try {
-    const data = makeBackup(preferences, results, read(welcomePreference) === true)
+    updateThemeUnlocks()
+    const data = makeBackup(preferences, results, read(welcomePreference) === true, unlockedThemes)
     const url = URL.createObjectURL(new Blob([data], { type: 'application/json' }))
     const link = make('a')
     link.href = url
@@ -949,9 +989,13 @@ async function prepareBackup(file) {
 function applyBackup() {
   const imported = pendingBackup
   if (!imported) return
+  const nextResults = combineResults(combineResults(read(resultKey) ?? {}, results), imported.results)
+  const nextUnlocked = earnedThemes(themeRewardProgress(nextResults), [
+    ...unlockedThemes, ...savedUnlocks(), ...imported.unlockedThemes,
+  ])
   const nextPreferences = {
     ...imported.preferences,
-    theme: themeIds.includes(imported.preferences.theme) ? imported.preferences.theme : preferences.theme,
+    theme: canSelectTheme(imported.preferences.theme, nextUnlocked) ? imported.preferences.theme : preferences.theme,
     playPace: imported.preferences.playPace ?? preferences.playPace,
     confirmOpponentTurn: imported.preferences.confirmOpponentTurn ?? preferences.confirmOpponentTurn,
     scoreTotalOnTop: imported.preferences.scoreTotalOnTop ?? preferences.scoreTotalOnTop,
@@ -965,8 +1009,7 @@ function applyBackup() {
       starterOrder: imported.preferences.options.starterOrder ?? preferences.options.starterOrder,
     },
   }
-  const nextResults = combineResults(results, imported.results)
-  const updates = [[prefsKey, nextPreferences], [resultKey, nextResults], [welcomePreference, imported.hideWelcome]]
+  const updates = [[prefsKey, nextPreferences], [resultKey, nextResults], [unlockKey, nextUnlocked], [welcomePreference, imported.hideWelcome]]
   const attempted = []
   try {
     for (const [key, value] of updates) {
@@ -986,6 +1029,7 @@ function applyBackup() {
   }
   Object.assign(preferences, nextPreferences)
   results = nextResults
+  unlockedThemes = nextUnlocked
   refreshAppearance()
   render()
   $('backup-confirm').close()
@@ -1129,6 +1173,7 @@ document.addEventListener('keydown', event => {
   }
 })
 
+updateThemeUnlocks()
 refreshAppearance()
 recordOutcome()
 render()

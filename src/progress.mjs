@@ -2,6 +2,14 @@ import { COMPUTER_DIFFICULTIES } from './computer.mjs'
 import { MAX_OPPONENTS } from './match.mjs'
 
 export const TREND_WINDOW = 20
+export const themeRewards = Object.freeze({
+  garden: { metric: 'completed', goal: 1 },
+  tropics: { metric: 'wins', goal: 1 },
+  beach: { metric: 'completed', goal: 3 },
+  'orange-grove': { metric: 'wins', goal: 3 },
+  copper: { metric: 'wins', goal: 5 },
+  'starry-sky': { metric: 'wins', goal: 10 },
+})
 
 export function hasFinalScores(result) {
   const { completedAt, totals } = result ?? {}
@@ -9,6 +17,25 @@ export function hasFinalScores(result) {
   return Number.isSafeInteger(completedAt) && completedAt > 0
     && Array.isArray(totals) && totals.length >= 2 && totals.length <= MAX_OPPONENTS + 2
     && totals.every(score => Number.isSafeInteger(score) && score >= 0)
+}
+
+export function themeRewardProgress(results) {
+  let completed = 0
+  let wins = 0
+  for (const result of Object.values(results)) {
+    const outcome = typeof result === 'string' ? result : result?.outcome
+    if (outcome === 'wins') wins++
+    // Only a loss with a final score can be distinguished from an abandoned game.
+    if (outcome === 'wins' || outcome === 'ties' || (outcome === 'losses' && hasFinalScores(result))) completed++
+  }
+  return { completed, wins }
+}
+
+export function earnedThemes({ completed, wins }, unlockedThemes) {
+  const counts = { completed, wins }
+  const saved = new Set(unlockedThemes)
+  return Object.entries(themeRewards).filter(([id, { metric, goal }]) =>
+    saved.has(id) || counts[metric] >= goal).map(([id]) => id)
 }
 
 function shareBeaten([human, ...opponents]) {

@@ -99,6 +99,20 @@ h2 { font-size: 1.15rem; }
   text-align: center;
 }
 #table:has(#roll:not(:disabled, [hidden])) { cursor: pointer; }
+:root[data-scenic-reward] #table {
+  position: relative;
+  isolation: isolate;
+  color: #fff;
+}
+:root[data-scenic-reward] #table::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgb(0 0 0 / .62);
+  pointer-events: none;
+}
 #table:has(#roll[data-continue]) .die-button:disabled { pointer-events: none; }
 .turn-heading {
   grid-area: 2 / 1 / 3 / -1;
@@ -483,6 +497,7 @@ h2 { font-size: 1.15rem; }
 }
 .poker-theme-preview[data-gc-palette="classic"] { --gc-theme-surface: var(--palette-felt); }
 .poker-theme-preview[data-gc-palette="ukraine"] { --gc-theme-panel-line: var(--palette-accent); }
+.poker-theme-preview[data-illustrated] { padding: 8% 12%; }
 .poker-theme-preview .poker-theme-preview__felt { border-radius: 49% / 36%; }
 .poker-theme-preview__felt::before { inset: 4px; }
 .poker-theme-preview__dice {
@@ -500,6 +515,7 @@ h2 { font-size: 1.15rem; }
   --die-size: clamp(16px, 17cqw, 39px);
   --die-depth: calc(var(--die-size) * .4);
 }
+.poker-theme-preview[data-illustrated] .die-button { --die-size: clamp(14px, 15cqw, 35px); }
 .poker-theme-preview .die-cube { inset: 10%; }
 .poker-theme-preview .die-render { inline-size: calc(2 * var(--die-size)); }
 .poker-theme-preview .die-shadow { inset: -20%; }

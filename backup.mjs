@@ -1,7 +1,7 @@
 import { DECLARATION_ORDER } from './src/engine.mjs'
 import { COMPUTER_DIFFICULTIES } from './src/computer.mjs'
 import { MAX_OPPONENTS, STARTER_ORDERS, validOpponentCount } from './src/match.mjs'
-import { hasFinalScores } from './src/progress.mjs'
+import { hasFinalScores, themeRewards } from './src/progress.mjs'
 import { languages } from './strings.mjs'
 
 export const welcomePreference = 'games-chest-dice-poker-hide-welcome'
@@ -30,11 +30,20 @@ function validResults(value) {
   ))
 }
 
+function validUnlocks(value) {
+  return Array.isArray(value) && value.length <= Object.keys(themeRewards).length
+    && new Set(value).size === value.length
+    && value.every(id => typeof id === 'string' && Object.hasOwn(themeRewards, id))
+}
+
 const legacySchema = {
   game: 'dice-poker',
   languages,
   options: { undo: isBoolean, hideWelcome: isBoolean, options: validOptions },
-  validProgress: value => isObject(value) && Object.keys(value).length === 1 && validResults(value.results),
+  validProgress: value => isObject(value) && validResults(value.results)
+    && (Object.hasOwn(value, 'unlockedThemes')
+      ? Object.keys(value).length === 2 && validUnlocks(value.unlockedThemes)
+      : Object.keys(value).length === 1),
 }
 const paceSchema = {
   ...legacySchema,
@@ -65,8 +74,8 @@ const schema = {
   options: { ...suggestionSchema.options, scorecardTurnOrder: isBoolean },
 }
 
-export function makeBackup(preferences, results, hideWelcome) {
-  return GamesChestBackup.stringify({ ...preferences, hideWelcome }, { results }, schema)
+export function makeBackup(preferences, results, hideWelcome, unlockedThemes) {
+  return GamesChestBackup.stringify({ ...preferences, hideWelcome }, { results, unlockedThemes }, schema)
 }
 
 export function readBackup(source) {
@@ -74,7 +83,7 @@ export function readBackup(source) {
     try {
       const { preferences: { hideWelcome, ...preferences }, progress } = GamesChestBackup.parse(source, candidate)
       if (preferences.options.opponents === 4) preferences.options.opponents = MAX_OPPONENTS
-      return { preferences, hideWelcome, results: progress.results }
+      return { preferences, hideWelcome, results: progress.results, unlockedThemes: progress.unlockedThemes ?? [] }
     } catch (error) {
       if (error.code !== 'invalid' || candidate === legacySchema) throw error
     }
