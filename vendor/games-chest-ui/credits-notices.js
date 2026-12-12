@@ -1,4 +1,6 @@
 export const flagSource = 'https://flagpedia.net/download/images';
+export const avatarSource = 'https://github.com/microsoft/fluentui-emoji';
+export const avatarLicensePath = 'avatars/LICENSE.txt';
 
 const copy = {
   pl: ['Zasoby wspólne', 'Miniatury flag w wyborze języka pochodzą z Flagpedii i powstały na podstawie materiałów z Wikimedia Commons. Są dostępne w domenie publicznej.', 'Źródło i warunki użycia'],
@@ -13,10 +15,24 @@ const copy = {
   'zh-Hans': ['共享资源', '语言选择器中的旗帜图片来自 Flagpedia，以维基共享资源中的素材为基础。这些图片属于公有领域。', '来源及使用条款'],
 };
 
+const avatarCopy = {
+  pl: ['Wbudowane awatary graczy', 'Licencja MIT'],
+  en: ['Built-in player avatars', 'MIT License'],
+  de: ['Mitgelieferte Spieleravatare', 'MIT-Lizenz'],
+  es: ['Avatares de jugador incluidos', 'Licencia MIT'],
+  fr: ['Avatars de joueur intégrés', 'Licence MIT'],
+  it: ['Avatar dei giocatori inclusi', 'Licenza MIT'],
+  uk: ['Вбудовані аватари гравців', 'Ліцензія MIT'],
+  ar: ['الصور الرمزية المضمّنة للاعبين', 'ترخيص MIT'],
+  hi: ['खिलाड़ियों के लिए उपलब्ध अवतार', 'MIT लाइसेंस'],
+  'zh-Hans': ['内置玩家头像', 'MIT 许可证'],
+};
+
 export function creditsNotice(language) {
   const lang = Object.hasOwn(copy, language) ? language : 'pl';
   const [title, description, source] = copy[lang];
-  return { lang, title, description, source };
+  const [avatars, avatarLicense] = avatarCopy[lang];
+  return { lang, title, description, source, avatars, avatarLicense };
 }
 
 if (typeof document !== 'undefined') {
@@ -24,14 +40,22 @@ if (typeof document !== 'undefined') {
   if (section) {
     const root = document.documentElement;
     const heading = section.querySelector('h2');
-    const description = section.querySelector('p');
-    const source = section.querySelector('a');
+    const source = section.querySelector(`a[href="${flagSource}"]`);
+    const description = source?.parentElement.previousElementSibling;
+    const avatars = section.querySelector('[data-gc-credits-avatars] span');
+    const license = section.querySelector('[data-gc-credits-avatar-license]');
     function render() {
       const notice = creditsNotice(root.lang);
       section.lang = notice.lang;
       heading.textContent = notice.title;
-      description.textContent = notice.description;
-      source.textContent = notice.source;
+      if (source && description) {
+        description.textContent = notice.description;
+        source.textContent = notice.source;
+      }
+      if (avatars && license) {
+        avatars.textContent = notice.avatars;
+        license.textContent = notice.avatarLicense;
+      }
     }
     new MutationObserver(render).observe(root, { attributes: true, attributeFilter: ['lang'] });
     render();
