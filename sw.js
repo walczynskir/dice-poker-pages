@@ -1,5 +1,5 @@
-const release = "1.1.5"
-const revision = "cd7ec7027c9767e0"
+const release = "1.1.6"
+const revision = "45c7fedab0408e0d"
 const files = [
   "app.mjs",
   "backup.mjs",
@@ -10,7 +10,6 @@ const files = [
   "icon-512.png",
   "index.html",
   "manifest.webmanifest",
-  "shared-welcome.js",
   "src/computer.mjs",
   "src/engine.mjs",
   "src/match.mjs",

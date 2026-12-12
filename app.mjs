@@ -1159,6 +1159,14 @@ refreshAppearance()
 recordOutcome()
 render()
 
+document.addEventListener('DOMContentLoaded', () => {
+  GamesChestWelcome.mount({
+    game: 'dice-poker',
+    destination: $('welcome-entry'),
+    getContent: language => translate(language, 'welcome'),
+  })
+})
+
 if (window === window.top && 'serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(() => undefined)
 }

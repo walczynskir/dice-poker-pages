@@ -352,8 +352,8 @@ a[data-gc-back-link]:dir(rtl)::before {
 
   [data-gc-header-inline] [data-gc-header-title] > span {
     display: block;
-    font-size: .8em;
-    font-weight: 550;
+    font-size: .68em;
+    font-weight: 500;
   }
 
   [data-gc-header-inline] [data-gc-header-title] > span::first-line {

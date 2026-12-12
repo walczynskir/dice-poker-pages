@@ -1,7 +1,6 @@
 /* Games Chest introduction. Each entry follows the language order below. */
 (() => {
   const script = document.currentScript;
-  const game = script.dataset.game;
   const languages = ['pl', 'en', 'de', 'es', 'fr', 'it', 'uk', 'ar', 'hi', 'zh-Hans'];
   const labels = [
     'Wprowadzenie do gry|Nie wyświetlaj więcej|Zamknij|Nie udało się zapisać ustawienia.|W Ustawieniach znajdziesz opcje gry i możesz ponownie otworzyć to wprowadzenie. Pełne zasady są pod „?”.',
@@ -118,10 +117,9 @@
     ]
   };
 
-  document.addEventListener('DOMContentLoaded', () => {
+  function mount({ game, destination, getContent, getTitle, onOpen, onClose, showTips = game !== 'poker' }) {
     if (new URLSearchParams(location.search).has('miniatura')) return;
-    const destination = document.querySelector(script.dataset.destination ?? 'dialog.shared-settings .settings-body');
-    if (!destination || !instructions[game]) return;
+    if (!game || !destination || document.getElementById('gc-welcome')) return;
 
     const { documentElement: root } = document;
     const section = document.createElement('section');
@@ -145,7 +143,7 @@
         <h2 id="gc-welcome-title"></h2>
         <button class="gc-dialog-button gc-dialog-close" type="submit"></button>
       </div>
-      <p class="gc-welcome-rules"></p>
+      <div class="gc-welcome-rules"></div>
       <p class="gc-welcome-tips"></p>
       <label class="gc-welcome-opt-out"><input type="checkbox"><span></span></label>
       <p class="gc-welcome-status" role="status"></p>
@@ -154,6 +152,7 @@
     document.body.append(dialog);
 
     const checkbox = dialog.querySelector('input');
+    const rules = dialog.querySelector('.gc-welcome-rules');
     const status = dialog.querySelector('.gc-welcome-status');
     const key = `games-chest-${game}-hide-welcome`;
     const sessionKey = `games-chest-${game}-welcome-shown`;
@@ -164,11 +163,18 @@
     function copy() {
       const language = Math.max(0, languages.indexOf(root.lang));
       const [title, skip, close, error, tips] = labels[language].split('|');
-      trigger.textContent = title;
-      dialog.querySelector('h2').textContent = title;
-      const rules = instructions[game];
-      dialog.querySelector('.gc-welcome-rules').textContent = rules[language] ?? rules[1];
-      dialog.querySelector('.gc-welcome-tips').textContent = game === 'poker' ? '' : tips.trim();
+      const heading = getTitle?.(languages[language]) ?? title;
+      trigger.textContent = heading;
+      dialog.querySelector('h2').textContent = heading;
+      const content = getContent(languages[language]);
+      if (typeof content === 'string') {
+        const paragraph = document.createElement('p');
+        paragraph.textContent = content;
+        rules.replaceChildren(paragraph);
+      } else {
+        rules.replaceChildren(content);
+      }
+      dialog.querySelector('.gc-welcome-tips').textContent = showTips ? tips.trim() : '';
       dialog.querySelector('label span').textContent = skip;
       dialog.querySelector('.gc-dialog-close').setAttribute('aria-label', close);
       dialog.querySelector('.gc-welcome-actions button').textContent = close;
@@ -186,6 +192,7 @@
       checkbox.checked = readPreference();
       copy();
       dialog.showModal();
+      onOpen?.();
       document.dispatchEvent(new Event('gc-welcome-open'));
     }
 
@@ -201,17 +208,35 @@
       status.textContent = failed ? errorLabel : '';
     };
     dialog.addEventListener('close', () => {
+      onClose?.();
       opener?.focus();
+      opener = undefined;
       document.dispatchEvent(new Event('gc-welcome-close'));
     });
 
     copy();
     new MutationObserver(copy).observe(root, { attributes: true, attributeFilter: ['lang'] });
-    if (readPreference() || document.querySelector('dialog[open]')) return;
+    if (readPreference() || document.querySelector('dialog[open]')) return dialog;
     try {
-      if (sessionStorage.getItem(sessionKey)) return;
+      if (sessionStorage.getItem(sessionKey)) return dialog;
       sessionStorage.setItem(sessionKey, '1');
     } catch {}
     show();
-  });
+    return dialog;
+  }
+
+  window.GamesChestWelcome = { mount };
+
+  if (script?.dataset.game) {
+    document.addEventListener('DOMContentLoaded', () => {
+      const { game, destination = 'dialog.shared-settings .settings-body' } = script.dataset;
+      const legacyContent = instructions[game];
+      if (!legacyContent) return;
+      mount({
+        game,
+        destination: document.querySelector(destination),
+        getContent: language => legacyContent[languages.indexOf(language)] ?? legacyContent[1],
+      });
+    });
+  }
 })();

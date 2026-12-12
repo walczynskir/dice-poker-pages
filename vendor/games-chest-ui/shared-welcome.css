@@ -36,6 +36,8 @@ dialog.gc-welcome { padding-block-start: 0; }
 }
 :is(.gc-welcome, #gc-welcome) p { margin: 0 0 .8em; line-height: 1.5; }
 :is(.gc-welcome, #gc-welcome) p:empty { display: none; }
+.gc-welcome-rules ul { margin-block: 8px 12px; padding-inline-start: 1.25em; }
+.gc-welcome-rules li + li { margin-block-start: 6px; }
 .gc-welcome-opt-out {
   display: flex;
   align-items: center;

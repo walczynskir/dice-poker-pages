@@ -4,6 +4,8 @@ dialog.shared-settings {
   inline-size: min(560px, calc(100% - 24px));
   max-block-size: min(90dvh, 820px);
   padding: 0;
+  border: 1px solid var(--line, var(--palette-line, #bec8bf));
+  border-radius: var(--palette-game-panel-radius, 12px);
   overflow: hidden;
   text-align: start;
   background-color: var(--paper, var(--palette-paper));
@@ -22,6 +24,7 @@ dialog.shared-settings[open] { display: flex; }
   overflow: hidden;
 }
 .shared-settings .settings-header {
+  box-sizing: border-box;
   display: block;
   flex: none;
   inline-size: 100%;
@@ -33,12 +36,14 @@ dialog.shared-settings[open] { display: flex; }
 }
 .shared-settings .settings-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .shared-settings .settings-heading h2 {
+  min-inline-size: 0;
   margin: 0;
   color: var(--ink);
   font-family: inherit;
   font-size: 1.35em;
   font-weight: 750;
   line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 .shared-settings .settings-heading button {
   display: inline-grid;
