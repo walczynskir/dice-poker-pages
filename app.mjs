@@ -267,7 +267,6 @@ const updateNewGame = GamesChestNewGame.mount($('new-game-controls'), {
 })
 const updateToolbar = GamesChestToolbar.mount($('toolbar'))
 $('game-picker').addEventListener('close', () => GamesChestToolbar.focus($('game-picker-button')))
-new MutationObserver(renderRecentGames).observe($('game-picker-list'), { childList: true })
 
 const gameSettings = mountSettingsDialog($('settings'), {
   opener: $('settings-button'),
@@ -351,24 +350,6 @@ function refreshAppearance() {
   Array.from($('table-players').children).forEach((seat, index) => seat.firstElementChild.replaceWith(seatAvatar(index)))
   setupCard()
   renderProgress()
-  renderRecentGames()
-}
-
-function renderRecentGames() {
-  const nav = $('recent-games')
-  const recent = read('games-chest-recent')
-  const menuLinks = Array.from($('game-picker-list').querySelectorAll('a[data-game]'))
-  const links = Array.isArray(recent) ? recent.filter(id => id !== 'dice-poker')
-    .map(id => menuLinks.find(link => link.dataset.game === id)).filter(Boolean).slice(0, 3) : []
-  nav.setAttribute('aria-label', t('games'))
-  nav.hidden = !links.length
-  nav.replaceChildren(...links.map(source => {
-    const link = make('a')
-    link.href = source.href
-    accessible(link, source.textContent.trim())
-    link.append(source.querySelector('img').cloneNode())
-    return link
-  }))
 }
 
 function setPreference(key, value) {

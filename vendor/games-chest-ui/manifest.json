@@ -1,13 +1,14 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "0.40.0",
-  "revision": "91f921072fdf96674f2de94d005cc1bc56c345d0",
+  "version": "0.42.0",
+  "revision": "7a32d926b4481c320c323615b7e0e3726ff653de",
   "game": "dice-poker",
   "modules": [
     "backup",
     "catalog",
     "contrast-control",
+    "credits-page",
     "dialog-buttons",
     "dice",
     "footer",
@@ -61,7 +62,7 @@
     "progress-bar.css": "a3e7b8b3bc2cdac383ff826434163e161622b1f2277f01990cced03440745fb8",
     "progress-summary.css": "f8d8cdcc32512586134c865b274f338f27735fbf53c85ffd630b7d08417c2918",
     "settings-gear.svg": "3d143cd55853d451d905fff3751587536d20ad084d524b77fed8d4d7952e442d",
-    "shared-footer.css": "0dc631cea473139f4d8c414908c543fd0578bb66c205697ea7e7cf72e6180855",
+    "shared-footer.css": "9a3c50a82346204d5a3b72b7e2600549c37180e4dd9eba7d1757c86e1230aa5a",
     "shared-footer.js": "78e41e48b59190cb166fa64f88fe6e6469cc4c59da79a67a8b3f869353e9da9d",
     "shared-game.css": "4fce238789c07968802885a4f8a5182c307d95e7e0412bd89193c4d281c7702c",
     "classic-control-borders.css": "f5f974938624ef25d3cf49ab500fd168e61b898b52b46e8a45c26daaf2e83427",
@@ -105,6 +106,8 @@
     "player-avatar.js": "9d20ea03750e522916d99e716a183337a19387b491ea446db1297c15533f6a26",
     "player-avatar.css": "eb0e70302197f386aab33fca2dc38964a46c3da13749dc536114907477e2be4b",
     "game-page.js": "0c26c697e75c4138fc7b124a741b3557c2bbbcda61cb054fa5a8323e33037a8a",
-    "game-page.css": "6281021f4d50870ce93cf174ecf52424e57e36ba7c756388a78350636c87c40d"
+    "game-page.css": "7d99c759850b11947c7c1e1512768f7da119d95a2a17e497b1cbc0d800458433",
+    "credits-page.css": "300412cdeddbe7b9b0b2d2673ee03fb36cb72109440da554e495eab9c620a585",
+    "credits-page.js": "d855758d7f5bf3110e238cb927876c675bb994c886f37a16eb044aca7a6971f9"
   }
 }

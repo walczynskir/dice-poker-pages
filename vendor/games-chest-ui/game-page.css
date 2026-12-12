@@ -18,12 +18,13 @@
   box-sizing: border-box;
   display: grid;
   align-content: start;
+  grid-template-columns: minmax(0, 1fr);
   flex: 1;
   gap: var(--gc-page-section-gap);
   inline-size: min(var(--gc-page-max-width, 760px), 100%);
   max-inline-size: none;
   min-inline-size: 0;
-  margin-inline: auto;
+  margin: 0 auto;
   padding-block: 0;
   padding-inline: var(--gc-page-gutter);
 }
@@ -32,7 +33,7 @@
   min-inline-size: 0;
 }
 
-.gc-game-page[data-gc-page-scroll="document"] > .gc-game-page__main > [data-gc-page-part="board"] {
+.gc-game-page__main > :is([data-gc-page-part="board"], [data-gc-page-part="toolbar"]) {
   inline-size: 100%;
 }
 
@@ -52,9 +53,10 @@
   padding-inline: var(--gc-page-gutter);
 }
 
-:root:has(.gc-game-page[data-gc-page-fullscreen]:not([data-gc-page-scroll="document"])) { overflow: hidden; }
+:root:has(.gc-game-page[data-gc-page-fullscreen]:not([data-gc-page-scroll="document"])),
+body.gc-game-page[data-gc-page-fullscreen][data-gc-page-scroll="main"] { overflow: hidden; }
 
-.gc-game-page[data-gc-page-fullscreen]:not([data-gc-page-scroll="document"]) {
+.gc-game-page[data-gc-page-fullscreen]:not([data-gc-page-scroll="document"], [data-gc-page-scroll="main"]) {
   position: fixed;
   z-index: 1;
   inset: 0;
@@ -63,7 +65,7 @@
   background: var(--palette-bg);
 }
 
-.gc-game-page[data-gc-page-fullscreen] > [data-gc-footer],
+.gc-game-page[data-gc-page-fullscreen] > :is([data-gc-footer], .game-install),
 .gc-game-page[data-gc-page-fullscreen] :is([data-gc-page-part="header"], [data-gc-page-part="progress"], [data-gc-page-part="footer"], [data-gc-page-normal-only]) {
   display: none !important;
 }
@@ -71,19 +73,30 @@
 .gc-game-page[data-gc-page-fullscreen] > .gc-game-page__main {
   grid-template-rows: auto minmax(0, 1fr);
   min-block-size: 100%;
-  gap: 8px;
-  padding-block: max(var(--gc-page-fullscreen-inset, 6px), env(safe-area-inset-top))
+  gap: var(--gc-page-fullscreen-gap, 8px);
+  padding-block: max(var(--gc-page-fullscreen-inset-start, var(--gc-page-fullscreen-inset, 6px)), env(safe-area-inset-top))
     max(var(--gc-page-fullscreen-inset, 6px), env(safe-area-inset-bottom));
 }
 
-.gc-game-page[data-gc-page-fullscreen][data-gc-page-scroll="document"] {
-  --gc-page-gutter: max(8px, env(safe-area-inset-left), env(safe-area-inset-right));
+.gc-game-page[data-gc-page-fullscreen]:is([data-gc-page-scroll="document"], [data-gc-page-scroll="main"]) {
+  --gc-page-gutter: max(var(--gc-page-fullscreen-inline-inset, 8px), env(safe-area-inset-left), env(safe-area-inset-right));
 }
 
-.gc-game-page[data-gc-page-fullscreen][data-gc-page-scroll="document"] > .gc-game-page__main {
-  grid-template-rows: none;
+.gc-game-page[data-gc-page-fullscreen]:is([data-gc-page-scroll="document"], [data-gc-page-scroll="main"]) > .gc-game-page__main {
+  grid-template-rows: var(--gc-page-fullscreen-rows, none);
   min-block-size: 0;
-  inline-size: 100%;
+  inline-size: min(100%, var(--gc-page-fullscreen-max-width, 100%));
+}
+
+/* Games that make <main> fullscreen keep its existing content and scroll position. */
+.gc-game-page[data-gc-page-fullscreen][data-gc-page-scroll="main"] > .gc-game-page__main {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  max-inline-size: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background-color: var(--palette-bg);
 }
 
 .gc-game-page[data-gc-page-fullscreen][data-gc-page-toolbar="rail"] [data-gc-page-rail] {
@@ -109,15 +122,15 @@
 
 @media (max-height: 640px) {
   .gc-game-page[data-gc-page-fullscreen] > .gc-game-page__main {
-    gap: 4px;
-    padding-block: max(var(--gc-page-fullscreen-inset, 4px), env(safe-area-inset-top))
+    gap: var(--gc-page-fullscreen-gap, 4px);
+    padding-block: max(var(--gc-page-fullscreen-inset-start, var(--gc-page-fullscreen-inset, 4px)), env(safe-area-inset-top))
       max(var(--gc-page-fullscreen-inset, 4px), env(safe-area-inset-bottom));
   }
 }
 
 @media (orientation: landscape) and (max-height: 380px) {
   .gc-game-page[data-gc-page-fullscreen] {
-    --gc-page-gutter: max(8px, env(safe-area-inset-left), env(safe-area-inset-right));
+    --gc-page-gutter: max(var(--gc-page-fullscreen-inline-inset, 8px), env(safe-area-inset-left), env(safe-area-inset-right));
   }
 
   .gc-game-page[data-gc-page-fullscreen][data-gc-page-toolbar="side"] > .gc-game-page__main {
