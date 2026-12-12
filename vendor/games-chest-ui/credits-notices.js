@@ -1,6 +1,7 @@
 export const flagSource = 'https://flagpedia.net/download/images';
 export const avatarSource = 'https://github.com/microsoft/fluentui-emoji';
 export const avatarLicensePath = 'avatars/LICENSE.txt';
+export const projectAuthor = 'Robert Walczyński';
 
 const copy = {
   pl: ['Zasoby wspólne', 'Miniatury flag w wyborze języka pochodzą z Flagpedii i powstały na podstawie materiałów z Wikimedia Commons. Są dostępne w domenie publicznej.', 'Źródło i warunki użycia'],
@@ -28,6 +29,19 @@ const avatarCopy = {
   'zh-Hans': ['内置玩家头像', 'MIT 许可证'],
 };
 
+const projectCopy = {
+  pl: ['Autor projektu', 'Pomysł, rozwój i kierunek projektu.', 'Wsparcie przy tworzeniu', 'Aplikacja rozwijana z pomocą OpenAI Codex.'],
+  en: ['Project author', 'Concept, development and project direction.', 'Development assistance', 'Developed with assistance from OpenAI Codex.'],
+  de: ['Projektautor', 'Idee, Entwicklung und Ausrichtung des Projekts.', 'Unterstützung bei der Entwicklung', 'Die Anwendung wird mit Unterstützung von OpenAI Codex entwickelt.'],
+  es: ['Autor del proyecto', 'Idea, desarrollo y dirección del proyecto.', 'Apoyo al desarrollo', 'Aplicación desarrollada con ayuda de OpenAI Codex.'],
+  fr: ['Auteur du projet', 'Idée, développement et orientation du projet.', 'Aide au développement', 'Application développée avec l’aide d’OpenAI Codex.'],
+  it: ['Autore del progetto', 'Idea, sviluppo e direzione del progetto.', 'Supporto allo sviluppo', 'Applicazione sviluppata con l’aiuto di OpenAI Codex.'],
+  uk: ['Автор проєкту', 'Ідея, розвиток і напрям проєкту.', 'Допомога у створенні', 'Застосунок розробляється за допомогою OpenAI Codex.'],
+  ar: ['صاحب المشروع', 'الفكرة والتطوير وتوجيه المشروع.', 'المساعدة في التطوير', 'طُوّر التطبيق بمساعدة OpenAI Codex.'],
+  hi: ['परियोजना के लेखक', 'परिकल्पना, विकास और परियोजना की दिशा।', 'विकास में सहायता', 'यह ऐप OpenAI Codex की सहायता से विकसित किया गया है।'],
+  'zh-Hans': ['项目作者', '构思、开发与项目方向。', '开发协助', '本应用在 OpenAI Codex 的协助下开发。'],
+};
+
 export function creditsNotice(language) {
   const lang = Object.hasOwn(copy, language) ? language : 'pl';
   const [title, description, source] = copy[lang];
@@ -35,16 +49,35 @@ export function creditsNotice(language) {
   return { lang, title, description, source, avatars, avatarLicense };
 }
 
+export function projectCredits(language) {
+  const lang = Object.hasOwn(projectCopy, language) ? language : 'pl';
+  const [authorHeading, authorDescription, supportHeading, supportDescription] = projectCopy[lang];
+  return { lang, authorHeading, authorDescription, supportHeading, supportDescription };
+}
+
 if (typeof document !== 'undefined') {
+  const root = document.documentElement;
+  const localize = render => {
+    new MutationObserver(render).observe(root, { attributes: true, attributeFilter: ['lang'] });
+    render();
+  };
+  const project = document.querySelector('[data-gc-project-credits]');
+  if (project) {
+    const fields = project.querySelectorAll('[data-gc-project-credits-copy]');
+    localize(() => {
+      const copy = projectCredits(root.lang);
+      project.lang = copy.lang;
+      for (const field of fields) field.textContent = copy[field.dataset.gcProjectCreditsCopy];
+    });
+  }
   const section = document.querySelector('[data-gc-credits-notices]');
   if (section) {
-    const root = document.documentElement;
     const heading = section.querySelector('h2');
     const source = section.querySelector(`a[href="${flagSource}"]`);
     const description = source?.parentElement.previousElementSibling;
     const avatars = section.querySelector('[data-gc-credits-avatars] span');
     const license = section.querySelector('[data-gc-credits-avatar-license]');
-    function render() {
+    localize(() => {
       const notice = creditsNotice(root.lang);
       section.lang = notice.lang;
       heading.textContent = notice.title;
@@ -56,8 +89,6 @@ if (typeof document !== 'undefined') {
         avatars.textContent = notice.avatars;
         license.textContent = notice.avatarLicense;
       }
-    }
-    new MutationObserver(render).observe(root, { attributes: true, attributeFilter: ['lang'] });
-    render();
+    });
   }
 }

@@ -1,34 +1,46 @@
 <!doctype html>
-<html lang="pl" data-gc-palette="classic">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Poker kościany – Autorzy i licencje</title><link rel="stylesheet" href="vendor/games-chest-ui/shared-palettes.css?v=0.42.0">
-<link rel="stylesheet" href="vendor/games-chest-ui/game-header.css?v=0.42.0">
-<script src="vendor/games-chest-ui/credits-page.js?v=0.42.0" data-gc-credits-preferences="games-chest.dice-poker.preferences"></script>
-<link rel="stylesheet" href="vendor/games-chest-ui/credits-page.css?v=0.42.0">
+<html lang="pl" data-gc-credits-page>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autorzy i licencje · Poker kościany</title>
+  <link rel="stylesheet" href="vendor/games-chest-ui/shared-palettes.css">
+  <link rel="stylesheet" href="vendor/games-chest-ui/game-header.css">
+  <link rel="stylesheet" href="vendor/games-chest-ui/credits-page.css">
+  <script src="vendor/games-chest-ui/credits-page.js" data-gc-credits-preferences="games-chest.dice-poker.preferences"></script>
+
 </head>
-<body class="gc-credits-page"><main class="gc-credits-page__main">
-<p class="gc-credits-page__return"><a href="./" data-gc-back-link>Wróć do gry</a></p>
-
-  <h1 data-text="creditsTitle">Autorzy i licencje</h1>
-  <p data-text="creditsRules">Wariant zasad Roberta Walczyńskiego. Interfejs korzysta z prywatnego pakietu Games Chest UI. Zestaw ikon i ilustracji motywów pochodzi z gier Games Chest.</p>
+<body class="gc-credits-page">
+  <main class="gc-credits-page__main">
+    <p class="gc-credits-page__return"><a href="./" data-gc-back-link translate="no">Wróć do gry</a></p>
+    <h1 data-gc-credits-heading="Poker kościany" translate="no">Autorzy i licencje</h1>
+    <section data-gc-project-credits lang="pl" translate="no" aria-labelledby="gc-project-credits-title">
+      <h2 data-gc-project-credits-copy="authorHeading" id="gc-project-credits-title">Autor projektu</h2>
+      <p><strong dir="auto">Robert Walczyński</strong></p>
+      <p data-gc-project-credits-copy="authorDescription">Pomysł, rozwój i kierunek projektu.</p>
+      <h2 data-gc-project-credits-copy="supportHeading">Wsparcie przy tworzeniu</h2>
+      <p data-gc-project-credits-copy="supportDescription">Aplikacja rozwijana z pomocą OpenAI Codex.</p>
+    </section>
+    <div data-gc-credits-content>
+<p data-text="creditsRules">Wariant zasad Roberta Walczyńskiego. Interfejs korzysta z prywatnego pakietu Games Chest UI. Zestaw ikon i ilustracji motywów pochodzi z gier Games Chest.</p>
   <p data-text="creditsArtwork">Plansza, kości i znak gry powstały na potrzeby tej aplikacji. Interfejs korzysta z krojów systemowych.</p>
-
-<section data-gc-credits-notices lang="pl" translate="no" aria-labelledby="gc-credits-notices-title">
-  <h2 id="gc-credits-notices-title">Zasoby wspólne</h2>
-  <p>Miniatury flag w wyborze języka pochodzą z Flagpedii i powstały na podstawie materiałów z Wikimedia Commons. Są dostępne w domenie publicznej.</p>
-  <p><a href="https://flagpedia.net/download/images">Źródło i warunki użycia</a></p>
-  <p data-gc-credits-avatars><span>Wbudowane awatary graczy</span> · <a href="https://github.com/microsoft/fluentui-emoji">Microsoft Fluent Emoji</a> · <a data-gc-credits-avatar-license href="vendor/games-chest-ui/avatars/LICENSE.txt">Licencja MIT</a></p>
-  <script type="module" src="vendor/games-chest-ui/credits-notices.js"></script>
-</section>
-<p class="gc-credits-page__return"><a href="./" data-gc-back-link>Wróć do gry</a></p>
-</main>
+    </div>
+    <section data-gc-credits-notices lang="pl" translate="no" aria-labelledby="gc-credits-notices-title">
+      <h2 id="gc-credits-notices-title">Zasoby wspólne</h2>
+      <p>Miniatury flag w wyborze języka pochodzą z Flagpedii i powstały na podstawie materiałów z Wikimedia Commons. Są dostępne w domenie publicznej.</p>
+      <p><a href="https://flagpedia.net/download/images">Źródło i warunki użycia</a></p>
+      <p data-gc-credits-avatars><span>Wbudowane awatary graczy</span> · <a href="https://github.com/microsoft/fluentui-emoji">Microsoft Fluent Emoji</a> · <a data-gc-credits-avatar-license href="vendor/games-chest-ui/avatars/LICENSE.txt">Licencja MIT</a></p>
+    </section>
+    <p class="gc-credits-page__return"><a href="./" data-gc-back-link translate="no">Wróć do gry</a></p>
+  </main>
 <script type="module">
   import { translate } from './strings.mjs?v=1.0.0'
 
   const language = document.documentElement.lang
-  document.title = `${translate(language, 'title')} – ${translate(language, 'creditsTitle')}`
-  for (const element of document.querySelectorAll('[data-text]')) {
+  for (const element of document.querySelectorAll('[data-gc-credits-content] [data-text]')) {
     element.textContent = translate(language, element.dataset.text)
   }
 </script>
+  <script type="module" src="vendor/games-chest-ui/credits-notices.js"></script>
 </body>
 </html>
