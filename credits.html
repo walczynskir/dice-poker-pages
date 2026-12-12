@@ -22,19 +22,33 @@
       <p data-gc-project-credits-copy="supportDescription">Aplikacja rozwijana z pomocą OpenAI Codex.</p>
     </section>
     <div data-gc-credits-content>
-<p data-text="creditsRules">Wariant zasad Roberta Walczyńskiego. Interfejs korzysta z prywatnego pakietu Games Chest UI. Zestaw ikon i ilustracji motywów pochodzi z gier Games Chest.</p>
-  <p data-text="creditsArtwork">Plansza, kości i znak gry powstały na potrzeby tej aplikacji. Interfejs korzysta z krojów systemowych.</p>
+      <section data-gc-credits-section="rules" aria-labelledby="gc-credit-rules">
+        <h2 id="gc-credit-rules" data-gc-credits-section-heading translate="no">Źródła reguł</h2>
+        <p data-text="creditsRules">Wariant zasad Roberta Walczyńskiego.</p>
+      </section>
+      <section data-gc-credits-section="artwork" aria-labelledby="gc-credit-artwork">
+        <h2 id="gc-credit-artwork" data-gc-credits-section-heading translate="no">Grafika gry</h2>
+        <p data-text="creditsArtwork">Stół, kości i znak gry powstały na potrzeby tej aplikacji.</p>
+      </section>
+      <section data-gc-credits-section="dependencies" aria-labelledby="gc-credit-dependencies">
+        <h2 id="gc-credit-dependencies" data-gc-credits-section-heading translate="no">Biblioteki i fonty</h2>
+        <p data-text="creditsFonts">Interfejs korzysta z krojów systemowych.</p>
+      </section>
+      <section data-gc-credits-notices data-gc-credits-section="shared" lang="pl" translate="no" aria-labelledby="gc-credits-notices-title">
+        <h2 id="gc-credits-notices-title" data-gc-credits-section-heading>Zasoby wspólne Games Chest</h2>
+        <p>Games Chest UI · <span data-gc-shared-credit="ui">Biblioteka interfejsu</span></p>
+        <p><span data-gc-shared-credit="themes">Wspólne ilustracje motywów z Ośmiu Asów utworzono w OpenAI ImageGen.</span> <a href="https://eightaces.games-chest.com/credits.html" data-gc-shared-credit="artworkSource">Pochodzenie ilustracji</a></p>
+        <p>Miniatury flag w wyborze języka pochodzą z Flagpedii i powstały na podstawie materiałów z Wikimedia Commons. Są dostępne w domenie publicznej.</p>
+        <p><a href="https://flagpedia.net/download/images">Źródło i warunki użycia</a></p>
+        <p data-gc-credits-avatars><span>Wbudowane awatary graczy</span> · <a href="https://github.com/microsoft/fluentui-emoji">Microsoft Fluent Emoji</a> · <a data-gc-credits-avatar-license href="vendor/games-chest-ui/avatars/LICENSE.txt">Licencja MIT</a></p>
+        <p data-text="creditsShared">Interfejs korzysta z prywatnego pakietu Games Chest UI. Ikony pochodzą z gier Games Chest.</p>
+      </section>
     </div>
-    <section data-gc-credits-notices lang="pl" translate="no" aria-labelledby="gc-credits-notices-title">
-      <h2 id="gc-credits-notices-title">Zasoby wspólne</h2>
-      <p>Miniatury flag w wyborze języka pochodzą z Flagpedii i powstały na podstawie materiałów z Wikimedia Commons. Są dostępne w domenie publicznej.</p>
-      <p><a href="https://flagpedia.net/download/images">Źródło i warunki użycia</a></p>
-      <p data-gc-credits-avatars><span>Wbudowane awatary graczy</span> · <a href="https://github.com/microsoft/fluentui-emoji">Microsoft Fluent Emoji</a> · <a data-gc-credits-avatar-license href="vendor/games-chest-ui/avatars/LICENSE.txt">Licencja MIT</a></p>
-    </section>
+
     <p class="gc-credits-page__return"><a href="./" data-gc-back-link translate="no">Wróć do gry</a></p>
   </main>
 <script type="module">
-  import { translate } from './strings.mjs?v=1.0.0'
+  import { translate } from './strings.mjs?v=1.1.7'
 
   const language = document.documentElement.lang
   for (const element of document.querySelectorAll('[data-gc-credits-content] [data-text]')) {

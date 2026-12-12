@@ -1,8 +1,8 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "0.49.0",
-  "revision": "fbd59235caf3eda163704fb1e195ee448aa6fa1f",
+  "version": "0.50.0",
+  "revision": "8fc53a9a522787c904f0b83bc97751c19bc5278b",
   "game": "dice-poker",
   "modules": [
     "backup",
@@ -108,8 +108,8 @@
     "player-avatar.css": "eb0e70302197f386aab33fca2dc38964a46c3da13749dc536114907477e2be4b",
     "game-page.js": "0c26c697e75c4138fc7b124a741b3557c2bbbcda61cb054fa5a8323e33037a8a",
     "game-page.css": "7d99c759850b11947c7c1e1512768f7da119d95a2a17e497b1cbc0d800458433",
-    "credits-page.css": "300412cdeddbe7b9b0b2d2673ee03fb36cb72109440da554e495eab9c620a585",
+    "credits-page.css": "40f8f1f890a5214e6a453f1dee3959021299f763a48298b0dbc4faf92abb1ff0",
     "credits-page.js": "386c801d7fd105d685ae877f070cdc79d503d2e2359d0ec8c13e585d23e2a7f4",
-    "credits-notices.js": "a754614fd0660609747952f120a6a8ebf57e648fccae935846529d2567518af8"
+    "credits-notices.js": "1daba4840f5dc08c7f53eac3e27e8e38dedf3b865d6f28a63103cf7043b10545"
   }
 }

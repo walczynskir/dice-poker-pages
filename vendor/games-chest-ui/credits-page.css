@@ -41,6 +41,11 @@ body.gc-credits-page .gc-credits-page__main {
 }
 
 .gc-credits-page .gc-credits-page__main section > :last-child { margin-block-end: 0; }
+.gc-credits-page [data-gc-credits-section] h3 {
+  margin-block: 1em .3em;
+  font: 700 1.0625em/1.35 system-ui, sans-serif;
+}
+.gc-credits-page [data-gc-credits-section] [data-gc-credits-lang][hidden] { display: none; }
 .gc-credits-page a:not([data-gc-back-link]) { color: inherit; }
 .gc-credits-page ul { padding-inline-start: 1.4em; }
 .gc-credits-page li { margin-block: .375em; }
