@@ -29,7 +29,7 @@ html .game-footer .support-causes h2 {
   font: 650 1em/1.4 system-ui, sans-serif;
   letter-spacing: normal;
 }
-html .game-footer :where(.support-causes p, .support-links, .footer-details, .footer-navigation) {
+html .game-footer :where(.support-causes p, .support-links, .footer-details) {
   font-size: var(--gc-footer-text-size);
 }
 
@@ -46,7 +46,7 @@ html .game-footer[data-gc-footer] .support-links {
   justify-content: flex-start;
   text-align: start;
 }
-html .game-footer :is(.support-links a, .footer-details a, .footer-navigation a) {
+html .game-footer :is(.support-links a, .footer-details a) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -78,23 +78,6 @@ html .game-footer .support-causes .support-note {
 .game-footer .footer-details > #save-note { grid-column: 1 / -1; }
 html[dir="rtl"] .game-footer .footer-details > :is(a, #save-note) { direction: rtl; }
 .game-footer #save-note:empty { display: none; }
-.game-footer .footer-navigation {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 16px;
-}
-.game-footer .footer-navigation nav:not([hidden]) {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.game-footer .footer-navigation nav img {
-  inline-size: 32px;
-  block-size: 32px;
-  object-fit: contain;
-}
-.game-footer .footer-navigation nav a { min-inline-size: 44px; justify-content: center; }
 html:is(.larger, [data-text-size="large"], [data-large-text]) .game-footer, html .large .game-footer { --gc-footer-text-size: 1em; }
 html:is(.larger, [data-text-size="large"], [data-large-text]) .game-footer .support-causes h2, html .large .game-footer .support-causes h2 { font-size: 1.15em; }
 html:is(.larger, [data-text-size="large"], [data-large-text]) .game-footer .support-causes .support-note, html .large .game-footer .support-causes .support-note { font-size: .9em; }

@@ -13,43 +13,8 @@
     "zh-Hans": ["好游戏也能传递善意。","你可以帮助受乌克兰战争影响的人们，或帮助格丁尼亚的猫狗。","援助乌克兰 · PAH","帮助猫狗 · 格丁尼亚 Ciapkowo","链接指向机构官方网站。我们不代收捐款，也不收取佣金。","制作人员与许可","当前对局会自动保存。你可以在同一设备上重新打开游戏后继续。"]
   };
   const keys = ["title","intro","ukraine","shelter","note","credits"];
-  const allGames = {
-    pl: 'Wszystkie gry', en: 'All games', de: 'Alle Spiele', es: 'Todos los juegos',
-    fr: 'Tous les jeux', it: 'Tutti i giochi', uk: 'Усі ігри', ar: 'كل الألعاب',
-    hi: 'सभी खेल', 'zh-Hans': '所有游戏',
-  };
   const fields = document.querySelectorAll('.game-footer [data-footer-copy]');
   const root = document.documentElement;
-  const allGamesLabel = () => allGames[root.lang] ?? allGames.en;
-
-  function mountRecentGames(nav, list) {
-    function refresh() {
-      const shortcuts = Array.from(list.querySelectorAll('a[data-gc-recent-game]'))
-        .filter(link => link.querySelector('img'))
-        .slice(0, 3);
-
-      const focusedGame = nav.contains(document.activeElement) && document.activeElement.dataset.game;
-      nav.hidden = !shortcuts.length;
-      nav.setAttribute('aria-label', allGamesLabel());
-      nav.replaceChildren(...shortcuts.map(source => {
-        const link = nav.ownerDocument.createElement('a');
-        const label = source.textContent.trim();
-        link.href = source.href;
-        link.dataset.game = source.dataset.game;
-        link.setAttribute('aria-label', label);
-        link.title = label;
-        link.append(source.querySelector('img').cloneNode());
-        return link;
-      }));
-      if (focusedGame) {
-        (Array.from(nav.children).find(link => link.dataset.game === focusedGame)
-          ?? nav.parentElement.querySelector('[data-footer-copy="allGames"]'))?.focus({ preventScroll: true });
-      }
-    }
-
-    new MutationObserver(refresh).observe(list, { childList: true });
-    refresh();
-  }
 
   function renderSaveHelp(container) {
     const text = (copy[root.lang] ?? copy.en).at(-1);
@@ -62,11 +27,10 @@
     renderSaveHelp(document);
     for (const field of fields) {
       const key = field.dataset.footerCopy;
-      const text = key === 'allGames' ? allGamesLabel() : row[keys.indexOf(key)];
+      const text = row[keys.indexOf(key)];
       if (field.textContent !== text) field.textContent = text;
     }
   }
-  window.GamesChestFooter = Object.freeze({ mountRecentGames });
   window.renderGameSaveHelp = renderSaveHelp;
   new MutationObserver(render).observe(root, { attributes: true, attributeFilter: ['lang'] });
   render();
