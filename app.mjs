@@ -211,8 +211,8 @@ function themePreview({ id }) {
   scene.dataset.gcPalette = id
   if (Object.hasOwn(catalogue.pictures, id)) {
     const picture = new URL(`./vendor/games-chest-ui/${catalogue.pictures[id]}`, import.meta.url)
-    scene.dataset.illustrated = ''
-    scene.style.setProperty('--gc-theme-surface', `url("${picture.href}") center / cover no-repeat`)
+    scene.classList.add('gc-theme-scene-table')
+    scene.style.setProperty('--gc-scene-display', `url("${picture.href}")`)
   }
   const felt = make('span', undefined, 'poker-theme-preview__felt gc-theme-panel gc-theme-felt')
   const rack = make('span', undefined, 'poker-theme-preview__dice')

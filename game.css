@@ -98,19 +98,19 @@ h2 { font-size: 1.15rem; }
   text-align: center;
 }
 #table:has(#roll:not(:disabled, [hidden])) { cursor: pointer; }
-:root[data-scenic-reward] #table {
-  position: relative;
-  isolation: isolate;
+#table.gc-theme-scene-table {
   color: #fff;
 }
-:root[data-scenic-reward] #table::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: rgb(0 0 0 / .62);
-  pointer-events: none;
+#table.gc-theme-scene-table :is(.turn-heading, #turn-status:not(:empty)) {
+  background-color: color-mix(in srgb, var(--palette-panel) 88%, transparent);
+  border-radius: 6px;
+}
+#table.gc-theme-scene-table .table-players {
+  text-shadow: 0 1px 2px #000, 0 1px 5px #000;
+}
+#table.gc-theme-scene-table .turn-heading {
+  justify-self: center;
+  padding: .2em .5em;
 }
 #table:has(#roll[data-continue]) .die-button:disabled { pointer-events: none; }
 .turn-heading {
@@ -284,8 +284,9 @@ h2 { font-size: 1.15rem; }
   block-size: var(--felt-height);
   min-inline-size: 0;
   padding: .3rem calc(var(--seat-width) / 2 + .25rem);
-  border-radius: 49% / 36%;
 }
+.table-dice.gc-theme-felt,
+.poker-theme-preview .poker-theme-preview__felt { border-radius: 49% / 36%; }
 .table-dice .die-button {
   --die-size: clamp(32px, calc(13cqw + 4px), 51px);
   min-inline-size: 44px;
@@ -491,17 +492,20 @@ h2 { font-size: 1.15rem; }
   --gc-theme-surface: var(--palette-wash);
   --gc-theme-panel: var(--palette-panel);
   --gc-theme-panel-line: color-mix(in srgb, var(--gc-theme-panel) 45%, white);
+  --poker-die-paper: var(--palette-paper);
+  --poker-die-ink: var(--palette-ink);
   display: grid;
-  padding: 5% 6%;
+  padding: 8% 13%;
 }
 .poker-theme-preview[data-gc-palette="classic"] { --gc-theme-surface: var(--palette-felt); }
-.poker-theme-preview[data-gc-palette="ukraine"] { --gc-theme-panel-line: var(--palette-accent); }
-.poker-theme-preview[data-illustrated] { padding: 8% 12%; }
-.poker-theme-preview .poker-theme-preview__felt { border-radius: 49% / 36%; }
+.poker-theme-preview[data-gc-palette="ukraine"] {
+  --gc-theme-panel: var(--palette-ink);
+  --gc-theme-panel-line: var(--palette-accent);
+}
 .poker-theme-preview__felt::before { inset: 4px; }
 .poker-theme-preview__dice {
   position: absolute;
-  inset: 17% 13% 14%;
+  inset: 18% 14% 12%;
 }
 .poker-theme-preview__dice::before {
   content: "";
@@ -511,13 +515,25 @@ h2 { font-size: 1.15rem; }
   opacity: .8;
 }
 .poker-theme-preview .die-button {
-  --die-size: clamp(16px, 17cqw, 39px);
+  --die-size: clamp(14px, 15cqw, 35px);
   --die-depth: calc(var(--die-size) * .4);
 }
-.poker-theme-preview[data-illustrated] .die-button { --die-size: clamp(14px, 15cqw, 35px); }
 .poker-theme-preview .die-cube { inset: 10%; }
 .poker-theme-preview .die-render { inline-size: calc(2 * var(--die-size)); }
 .poker-theme-preview .die-shadow { inset: -20%; }
+
+:is(:root, .poker-theme-preview):is([data-gc-palette="navy"], [data-gc-palette="starry-sky"]) {
+  --poker-die-paper: color-mix(in srgb, var(--palette-primary-bg) 40%, white);
+  --poker-die-ink: var(--palette-primary-ink);
+}
+:is(#table, #category-dice, .poker-theme-preview) .die-face {
+  color: var(--poker-die-ink, var(--palette-ink));
+  background-color: var(--poker-die-paper, var(--palette-paper));
+}
+:is(#table, .poker-theme-preview) .die-cube {
+  --die-body: color-mix(in srgb, var(--poker-die-paper, var(--palette-paper)) 93%, white);
+  --die-edge-light: color-mix(in srgb, var(--poker-die-paper, var(--palette-paper)) 50%, white);
+}
 
 @media (max-width: 46rem) {
   .play-layout {
