@@ -1,0 +1,55 @@
+/* Shared chrome for a native dialog. The caller supplies its content and actions. */
+(() => {
+  function mount(dialog, { accentHeader = false, showHeading = true, restoreFocus } = {}) {
+    const doc = dialog.ownerDocument;
+    const header = doc.createElement('div');
+    header.className = 'gc-dialog-window__header';
+    header.toggleAttribute('data-gc-dialog-accent', accentHeader);
+    header.translate = false;
+
+    const title = doc.createElement('h2');
+    title.id = dialog.id + '-title';
+    title.hidden = !showHeading;
+    const close = doc.createElement('button');
+    close.className = 'gc-dialog-button gc-dialog-close';
+    close.type = 'button';
+    close.autofocus = true;
+    header.append(title, close);
+
+    const footer = dialog.querySelector(':scope > [data-gc-dialog-footer]');
+    footer?.remove();
+    const body = doc.createElement('div');
+    body.className = 'gc-dialog-window__body';
+    body.tabIndex = 0;
+    body.setAttribute('role', 'region');
+    body.append(...dialog.childNodes);
+    dialog.replaceChildren(header, body);
+    if (footer) dialog.append(footer);
+    dialog.classList.add('gc-dialog-window');
+
+    close.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      if (!dialog.open) restoreFocus?.();
+    });
+
+    return {
+      open() {
+        dialog.showModal();
+        body.scrollTop = 0;
+      },
+      render({ heading, closeLabel }) {
+        title.textContent = heading;
+        close.setAttribute('aria-label', closeLabel);
+        for (const element of [dialog, body]) {
+          if (showHeading) element.setAttribute('aria-labelledby', title.id);
+          else {
+            element.removeAttribute('aria-labelledby');
+            element.setAttribute('aria-label', heading);
+          }
+        }
+      },
+    };
+  }
+
+  globalThis.GamesChestDialogWindow = Object.freeze({ mount });
+})();
