@@ -102,6 +102,47 @@ body.gc-game-page[data-gc-page-fullscreen][data-gc-page-scroll="main"] { overflo
   background-color: var(--palette-bg);
 }
 
+.gc-game-page[data-gc-page-theme],
+.gc-game-page[data-gc-page-theme][data-gc-page-fullscreen][data-gc-page-scroll="main"] > .gc-game-page__main {
+  isolation: isolate;
+  background: var(--palette-bg, var(--bg, #eeeee6));
+  color: var(--palette-ink, var(--ink));
+}
+
+:root:where([data-scenic-reward]:not([data-scenic-reward=""])):not([data-gc-palette="contrast"], [data-theme="contrast"], [data-high-contrast])
+  :is(
+    .gc-game-page[data-gc-page-theme]:not([data-gc-page-fullscreen][data-gc-page-scroll="main"]),
+    .gc-game-page[data-gc-page-theme][data-gc-page-fullscreen][data-gc-page-scroll="main"] > .gc-game-page__main
+  )::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--gc-page-scene-shade, none),
+    var(--gc-page-scene-image, var(--gc-scene-image, none)) var(--gc-page-scene-position, center) / cover no-repeat;
+}
+
+:root[data-scenic-reward="garden"] { --gc-page-scene-shade: linear-gradient(#17251738, #17251738); }
+:root[data-scenic-reward="tropics"] { --gc-page-scene-shade: linear-gradient(#12304b30, #0d354230); }
+:root[data-scenic-reward="beach"] { --gc-page-scene-shade: linear-gradient(#123c451a, #123c4538); }
+:root[data-scenic-reward="orange-grove"] { --gc-page-scene-shade: linear-gradient(90deg, transparent, #14220c38 28% 72%, transparent); }
+:root[data-scenic-reward="copper"] { --gc-page-scene-portrait-position: center top; }
+:root[data-scenic-reward="starry-sky"] { --gc-page-scene-portrait-position: center 27%; }
+
+@media (orientation: portrait) {
+  .gc-game-page[data-gc-page-theme]:not([data-gc-page-orientation]) {
+    --gc-page-scene-image: var(--gc-scene-portrait, var(--gc-scene-image, none));
+    --gc-page-scene-position: var(--gc-page-scene-portrait-position, center);
+  }
+}
+
+/* Mounted pages keep the scene in sync with viewport changes in WebKit. */
+.gc-game-page[data-gc-page-theme][data-gc-page-orientation="portrait"] {
+  --gc-page-scene-image: var(--gc-scene-portrait, var(--gc-scene-image, none));
+  --gc-page-scene-position: var(--gc-page-scene-portrait-position, center);
+}
+
 .gc-game-page[data-gc-page-fullscreen][data-gc-page-toolbar="rail"] [data-gc-page-rail] {
   position: relative;
   display: grid;

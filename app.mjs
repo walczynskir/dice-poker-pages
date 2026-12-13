@@ -14,7 +14,7 @@ import {
 } from './backup.mjs'
 import { languages, translate } from './strings.mjs?v=1.0.0'
 import { mountGameHeader } from './vendor/games-chest-ui/game-header.js'
-import { mountGamePage } from './vendor/games-chest-ui/game-page.js?v=0.40.0'
+import { mountGamePage } from './vendor/games-chest-ui/game-page.js?v=0.56.2'
 import { getInitialDiceLayout, placeDie, scatterDice } from './vendor/games-chest-ui/dice-motion.mjs'
 import { dieFace, mountDiceView } from './vendor/games-chest-ui/dice-view.mjs'
 import { mountDiceRenderer } from './vendor/games-chest-ui/die-renderer.mjs'

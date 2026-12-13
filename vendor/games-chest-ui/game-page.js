@@ -11,6 +11,16 @@ export function mountGamePage(root, {
   root.classList.add('gc-game-page');
   root.replaceChildren(...[part(header, 'header'), main, part(footer, 'footer')].filter(Boolean));
 
+  const view = root.ownerDocument.defaultView;
+  if (root.hasAttribute('data-gc-page-theme') && view) {
+    const updateOrientation = () => {
+      const orientation = view.innerWidth <= view.innerHeight ? 'portrait' : 'landscape';
+      if (root.dataset.gcPageOrientation !== orientation) root.dataset.gcPageOrientation = orientation;
+    };
+    view.addEventListener('resize', updateOrientation);
+    updateOrientation();
+  }
+
   return {
     setFullscreen(active) {
       root.toggleAttribute('data-gc-page-fullscreen', active);
