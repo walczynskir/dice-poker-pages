@@ -44,7 +44,6 @@ h1 { font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.15; }
 h2 { font-size: 1.15rem; }
 
 .credits { max-inline-size: var(--gc-page-max-width); margin-inline: auto; padding: .75rem; }
-#progress-name, #my-progress strong { flex: 1; }
 #progress-results { --gc-scorecard-category-width: 37%; }
 .progress-trends { margin-block-start: 1.15rem; }
 .progress-trends h3 { margin: 0 0 .25rem; font-size: 1rem; }

@@ -272,7 +272,10 @@ const gameSettings = mountSettingsDialog($('settings'), {
   opener: $('settings-button'),
   restoreFocus: () => GamesChestToolbar.focus($('settings-button')),
 });
-for (const [dialogId, buttonId] of [['help', 'help-button'], ['progress', 'my-progress']]) {
+const paintProgressOverview = GamesChestProgressOverview.mount({
+  trigger: $('my-progress'), dialog: $('progress'),
+})
+for (const [dialogId, buttonId] of [['help', 'help-button']]) {
   const dialog = $(dialogId)
   const button = $(buttonId)
   bindSettingsDialog(dialog, button)
@@ -316,7 +319,7 @@ function refreshAppearance() {
   updateLanguageFlag?.()
   accessible($('large-text'), t('large'))
   accessible($('contrast'), t('highContrast'))
-  for (const id of ['help', 'settings', 'progress', 'backup-confirm', 'category-picker']) {
+  for (const id of ['help', 'settings', 'backup-confirm', 'category-picker']) {
     accessible($(id).querySelector('.settings-close'), t('close'))
   }
   gameSettings.render(preferences.language)
@@ -874,7 +877,22 @@ function renderProgress() {
     })),
     totals: OUTCOMES.map(outcome => formatNumber(totals[outcome])),
   })
-  $('progress-wins').textContent = formatNumber(totals.wins)
+  const progress = themeRewardProgress(results)
+  const rewards = Object.keys(themeRewards)
+  const next = rewards.find(id => !canSelectTheme(id, unlockedThemes))
+  const rule = themeRewards[next]
+  paintProgressOverview({
+    language: preferences.language,
+    primary: { kind: 'wins', count: totals.wins },
+    rewards: {
+      unlocked: rewards.filter(id => canSelectTheme(id, unlockedThemes)).length,
+      total: rewards.length,
+      next: rule && {
+        name: catalogue.name(next, preferences.language), count: progress[rule.metric], goal: rule.goal,
+        detail: rule.metric === 'completed' ? GamesChestThemeGallery.completed : t('wins'),
+      },
+    },
+  })
   renderProgressTrends()
 }
 

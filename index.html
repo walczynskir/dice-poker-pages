@@ -33,12 +33,13 @@
   <link rel="stylesheet" href="vendor/games-chest-ui/game-panel.css">
   <link rel="stylesheet" href="vendor/games-chest-ui/games-chest-menu.css">
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-footer.css">
-  <link rel="stylesheet" href="vendor/games-chest-ui/progress-bar.css">
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-welcome.css">
   <link rel="stylesheet" href="vendor/games-chest-ui/game-update.css">
   <link rel="stylesheet" href="vendor/games-chest-ui/scorecard.css?v=0.36.1">
   <link rel="stylesheet" href="vendor/games-chest-ui/player-avatar.css?v=0.26.2">
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-player-editor.css">
+<link rel="stylesheet" href="vendor/games-chest-ui/progress-overview.css">
+<script src="vendor/games-chest-ui/progress-overview.js"></script>
 </head>
 <body>
 <div id="game-page">
@@ -57,9 +58,7 @@
 </header>
 
 <main id="game">
-  <button id="my-progress" type="button" aria-haspopup="dialog" aria-controls="progress">
-    <strong data-text="progress">Moje postępy</strong><span class="progress-count"><span aria-hidden="true">🏆</span> <bdi id="progress-wins">0</bdi></span><span class="progress-chevron" aria-hidden="true">›</span>
-  </button>
+  <button id="my-progress" data-gc-page-part="progress" type="button" aria-haspopup="dialog" aria-controls="progress"></button>
   <nav class="game-toolbar" id="toolbar">
     <div id="new-game-controls"></div>
     <div class="game-tools">
@@ -133,7 +132,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.1.7</span>
+    <span id="footer-version" translate="no">v1.2.0</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
@@ -360,10 +359,7 @@
   </div>
 </dialog>
 
-<dialog id="progress" class="shared-settings" aria-labelledby="progress-title">
-  <div class="settings-shell">
-    <div class="settings-header"><div class="settings-heading"><h2 id="progress-title" data-text="progress">Moje postępy</h2><button class="settings-close gc-dialog-button gc-dialog-close" type="button">×</button></div></div>
-    <div class="settings-body">
+<dialog id="progress" aria-labelledby="progress-title">
       <table id="progress-results" aria-labelledby="progress-title"></table>
       <section class="progress-trends" aria-labelledby="progress-trends-title">
         <h3 id="progress-trends-title" data-text="trendTitle">Pokonani przeciwnicy</h3>
@@ -371,9 +367,7 @@
         <p id="trend-empty" class="trend-note" data-text="trendEmpty" hidden></p>
         <div id="trend-levels"></div>
       </section>
-    </div>
-  </div>
-</dialog>
+    </dialog>
 <dialog id="backup-confirm" class="shared-settings" aria-labelledby="backup-confirm-title">
   <div class="settings-shell">
     <div class="settings-header"><div class="settings-heading"><h2 id="backup-confirm-title" data-text="backupImport"></h2><button class="settings-close gc-dialog-button gc-dialog-close" type="button">×</button></div></div>
