@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=0.25.1">
   <link rel="stylesheet" href="vendor/games-chest-ui/dialog-buttons.css?v=0.25.1">
   <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.40.0">
+<link rel="stylesheet" href="vendor/games-chest-ui/help-dialog.css">
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-settings.css?v=0.15.1">
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-undo-redo.css">
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-victory.css">
@@ -132,7 +133,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.2.1</span>
+    <span id="footer-version" translate="no">v1.2.2</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
@@ -350,13 +351,12 @@
   </div>
 </dialog>
 
-<dialog id="help" class="shared-settings" aria-labelledby="help-title">
-  <div class="settings-shell">
-    <div class="settings-header"><div class="settings-heading"><h2 id="help-title" data-text="help">Jak grać?</h2><button class="settings-close gc-dialog-button gc-dialog-close" type="button">×</button></div></div>
-    <div class="settings-body">
-      <p data-text="rollHelp"></p><p data-text="scoreHelp"></p><p data-text="straightHelp"></p><p data-text="fullHelp"></p><p data-save-help></p>
-    </div>
-  </div>
+<dialog id="help">
+  <p data-text="rollHelp"></p>
+  <p data-text="scoreHelp"></p>
+  <p data-text="straightHelp"></p>
+  <p data-text="fullHelp"></p>
+  <p data-save-help></p>
 </dialog>
 
 <dialog id="progress" aria-labelledby="progress-title">
@@ -388,6 +388,7 @@
 <script src="vendor/games-chest-ui/new-game-button.js"></script>
 <script src="vendor/games-chest-ui/game-toolbar.js"></script>
 <script src="vendor/games-chest-ui/new-game-dialog.js?v=0.40.0"></script>
+<script src="vendor/games-chest-ui/help-dialog.js"></script>
 <script src="vendor/games-chest-ui/shared-victory.js"></script>
 <script src="vendor/games-chest-ui/games-chest-menu.js" data-game="dice-poker"></script>
 <script src="vendor/games-chest-ui/shared-footer.js"></script>

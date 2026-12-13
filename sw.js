@@ -1,5 +1,5 @@
-const release = "1.2.1"
-const revision = "65238eb59b494827"
+const release = "1.2.2"
+const revision = "d53207cf2c7250f6"
 const files = [
   "app.mjs",
   "backup.mjs",
@@ -60,6 +60,8 @@ const files = [
   "vendor/games-chest-ui/games-chest/sudoku-logo.svg",
   "vendor/games-chest-ui/games-chest/tysiac-icon.svg",
   "vendor/games-chest-ui/garden.webp",
+  "vendor/games-chest-ui/help-dialog.css",
+  "vendor/games-chest-ui/help-dialog.js",
   "vendor/games-chest-ui/language-flags.png",
   "vendor/games-chest-ui/language-menu.js",
   "vendor/games-chest-ui/manifest.json",

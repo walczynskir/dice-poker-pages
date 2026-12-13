@@ -1,0 +1,57 @@
+dialog.gc-help-dialog {
+  box-sizing: border-box;
+  inline-size: min(680px, calc(100% - 24px));
+  max-inline-size: none;
+  max-block-size: min(820px, calc(100vh - 24px));
+  max-block-size: min(820px, calc(100dvh - 24px));
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--gc-dialog-button-line);
+  border-radius: var(--palette-game-panel-radius, 12px);
+  background: var(--gc-dialog-button-paper);
+  color: var(--gc-dialog-button-ink);
+  text-align: start;
+  font-family: var(--palette-ui-font-family, system-ui, sans-serif);
+  font-size: var(--palette-ui-dialog-size, 16px);
+  line-height: 1.5;
+}
+dialog.gc-help-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.gc-help-dialog__header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75em;
+  padding: .75em 1em;
+  border-block-end: 1px solid var(--gc-dialog-button-line);
+}
+.gc-help-dialog__header h2 {
+  min-inline-size: 0;
+  margin: 0;
+  font-family: inherit;
+  font-size: 1.35em;
+  font-weight: 750;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.gc-help-dialog__body {
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  padding: 1em;
+}
+.gc-help-dialog__body:focus-visible {
+  outline: 2px solid var(--gc-dialog-button-accent);
+  outline-offset: -2px;
+}
+.gc-help-dialog__body :where(p) { margin-block: 0 .75em; }
+.gc-help-dialog__body :where(h3) {
+  margin-block: 1em .3em;
+  font-size: 1.1em;
+}
+.gc-help-dialog__body :where(section:first-child > h3:first-child) { margin-block-start: 0; }
+.gc-help-dialog__body :where(summary) { cursor: pointer; }

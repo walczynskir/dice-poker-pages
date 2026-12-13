@@ -275,13 +275,10 @@ const gameSettings = mountSettingsDialog($('settings'), {
 const paintProgressOverview = GamesChestProgressOverview.mount({
   trigger: $('my-progress'), dialog: $('progress'),
 })
-for (const [dialogId, buttonId] of [['help', 'help-button']]) {
-  const dialog = $(dialogId)
-  const button = $(buttonId)
-  bindSettingsDialog(dialog, button)
-  button.addEventListener('click', () => dialog.showModal())
-  dialog.addEventListener('close', () => GamesChestToolbar.focus(button))
-}
+const renderHelp = GamesChestHelpDialog.mount($('help'), {
+  opener: $('help-button'),
+  restoreFocus: () => GamesChestToolbar.focus($('help-button')),
+})
 bindSettingsDialog($('backup-confirm'), $('backup-import'))
 bindSettingsDialog($('category-picker'), $('choose-category'))
 
@@ -319,7 +316,8 @@ function refreshAppearance() {
   updateLanguageFlag?.()
   accessible($('large-text'), t('large'))
   accessible($('contrast'), t('highContrast'))
-  for (const id of ['help', 'settings', 'backup-confirm', 'category-picker']) {
+  renderHelp({ heading: t('help'), closeLabel: t('close') })
+  for (const id of ['settings', 'backup-confirm', 'category-picker']) {
     accessible($(id).querySelector('.settings-close'), t('close'))
   }
   gameSettings.render(preferences.language)
