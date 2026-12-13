@@ -1,20 +1,31 @@
 /* Shared chrome for a native dialog. The caller supplies its content and actions. */
 (() => {
+  function bind(dialog, { header, accentHeader = false, closeValue = '', restoreFocus }) {
+    const close = dialog.ownerDocument.createElement('button');
+    close.className = 'gc-dialog-button gc-dialog-close';
+    close.type = 'button';
+    close.translate = false;
+    dialog.classList.add('gc-dialog-window');
+    header.classList.add('gc-dialog-window__header');
+    header.toggleAttribute('data-gc-dialog-accent', accentHeader);
+    header.append(close);
+    close.addEventListener('click', () => dialog.close(closeValue));
+    dialog.addEventListener('close', () => {
+      if (!dialog.open) restoreFocus?.();
+    });
+    return close;
+  }
+
   function mount(dialog, { accentHeader = false, showHeading = true, restoreFocus } = {}) {
     const doc = dialog.ownerDocument;
     const header = doc.createElement('div');
-    header.className = 'gc-dialog-window__header';
-    header.toggleAttribute('data-gc-dialog-accent', accentHeader);
     header.translate = false;
-
     const title = doc.createElement('h2');
     title.id = dialog.id + '-title';
     title.hidden = !showHeading;
-    const close = doc.createElement('button');
-    close.className = 'gc-dialog-button gc-dialog-close';
-    close.type = 'button';
+    header.append(title);
+    const close = bind(dialog, { header, accentHeader, restoreFocus });
     close.autofocus = true;
-    header.append(title, close);
 
     const footer = dialog.querySelector(':scope > [data-gc-dialog-footer]');
     footer?.remove();
@@ -24,13 +35,10 @@
     body.setAttribute('role', 'region');
     body.append(...dialog.childNodes);
     dialog.replaceChildren(header, body);
-    if (footer) dialog.append(footer);
-    dialog.classList.add('gc-dialog-window');
-
-    close.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('close', () => {
-      if (!dialog.open) restoreFocus?.();
-    });
+    if (footer) {
+      footer.classList.add('gc-dialog-window__footer');
+      dialog.append(footer);
+    }
 
     return {
       open() {
@@ -51,5 +59,5 @@
     };
   }
 
-  globalThis.GamesChestDialogWindow = Object.freeze({ mount });
+  globalThis.GamesChestDialogWindow = Object.freeze({ bind, mount });
 })();

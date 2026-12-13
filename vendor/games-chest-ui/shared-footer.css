@@ -14,12 +14,37 @@ html .game-footer {
   --gc-footer-text-size: .85em;
   text-align: start;
 }
+
+html .game-footer[data-gc-footer] {
+  --gc-footer-inset: clamp(12px, 3vw, 24px);
+  --gc-footer-line: var(--palette-line, var(--line, #b9c8bc));
+  inline-size: 100%;
+  max-inline-size: 1080px;
+  padding-left: max(var(--gc-footer-inset), env(safe-area-inset-left));
+  padding-right: max(var(--gc-footer-inset), env(safe-area-inset-right));
+  border-block-start-color: var(--gc-footer-line);
+  background: var(--palette-bg, var(--bg, #eeeee6));
+  color: var(--palette-ink, var(--ink, #253b30));
+}
+
+html:where(
+  .garden-theme, .tangerine-grove-theme,
+  [data-theme="garden"], [data-theme="tropics"], [data-theme="beach"],
+  [data-scenic-reward]:not([data-scenic-reward=""]),
+  [data-scenery="garden"], [data-scenery="tropics"], [data-scenery="beach"],
+  [data-scenery="orange-grove"], [data-scenery="copper"], [data-scenery="starry-sky"],
+  [data-scenery="night-sky"][data-theme="night-sky"],
+  [data-illustration="orange-grove"], [data-illustration="copper"], [data-illustration="night-sky"]
+):not([data-theme="contrast"], [data-gc-palette="contrast"]) .game-footer[data-gc-footer] {
+  background: var(--palette-paper, var(--paper, #fff));
+}
+
 html .game-footer .support-causes {
   box-sizing: border-box;
   inline-size: 100%;
   margin: 0;
   padding: 0 0 12px;
-  border-block-end: 1px solid var(--line, #b9c8bc);
+  border-block-end: 1px solid var(--gc-footer-line, var(--line, #b9c8bc));
   color: inherit;
   font: inherit;
   text-align: start;
@@ -63,6 +88,9 @@ html .game-footer .support-causes .support-note {
   color: var(--muted, var(--palette-muted, #4a5b53));
   font-size: .8em;
 }
+html .game-footer[data-gc-footer] .support-note {
+  color: var(--palette-muted, var(--muted, #4a5b53));
+}
 .game-footer .footer-details {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -78,9 +106,9 @@ html .game-footer .support-causes .support-note {
 .game-footer .footer-details > #save-note { grid-column: 1 / -1; }
 html[dir="rtl"] .game-footer .footer-details > :is(a, #save-note) { direction: rtl; }
 .game-footer #save-note:empty { display: none; }
-html:is(.larger, [data-text-size="large"], [data-large-text]) .game-footer, html .large .game-footer { --gc-footer-text-size: 1em; }
-html:is(.larger, [data-text-size="large"], [data-large-text]) .game-footer .support-causes h2, html .large .game-footer .support-causes h2 { font-size: 1.15em; }
-html:is(.larger, [data-text-size="large"], [data-large-text]) .game-footer .support-causes .support-note, html .large .game-footer .support-causes .support-note { font-size: .9em; }
+html:is(.large, .larger, [data-text-size="large"], [data-large-text]) .game-footer, html .large .game-footer { --gc-footer-text-size: 1em; }
+html:is(.large, .larger, [data-text-size="large"], [data-large-text]) .game-footer .support-causes h2, html .large .game-footer .support-causes h2 { font-size: 1.15em; }
+html:is(.large, .larger, [data-text-size="large"], [data-large-text]) .game-footer .support-causes .support-note, html .large .game-footer .support-causes .support-note { font-size: .9em; }
 
 @media (max-width: 540px) {
   html .game-footer .support-links { gap: 8px 16px; }
@@ -94,7 +122,7 @@ html:is(.larger, [data-text-size="large"], [data-large-text]) .game-footer .supp
   .game-footer .footer-details > :is(a, [id$="-version"]) {
     white-space: nowrap;
   }
-  html:is(.larger, [data-text-size="large"], [data-large-text]) .game-footer .footer-details, html .large .game-footer .footer-details {
+  html:is(.large, .larger, [data-text-size="large"], [data-large-text]) .game-footer .footer-details, html .large .game-footer .footer-details {
     font-size: min(.82em, 3.75vw);
   }
 }

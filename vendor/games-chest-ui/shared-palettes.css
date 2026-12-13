@@ -7,6 +7,7 @@
   --palette-ui-font-family: system-ui, sans-serif;
   --palette-ui-control-size: 14px;
   --palette-ui-dialog-size: 16px;
+  --palette-dialog-backdrop: rgb(15 23 32 / 56%);
   --palette-control-radius: 12px;
   --palette-toolbar-radius: initial;
   --palette-progress-radius: var(--palette-control-radius);

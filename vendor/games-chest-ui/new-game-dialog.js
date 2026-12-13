@@ -32,7 +32,7 @@
     new MutationObserver(updateHint).observe(region, { subtree: true, childList: true, characterData: true });
   }
 
-  function mount(dialog) {
+  function mount(dialog, { sharedWindow = false } = {}) {
     const doc = dialog.ownerDocument;
     const header = dialog.querySelector('.gc-new-game-dialog__header');
     const title = header.querySelector('h2');
@@ -45,13 +45,33 @@
     if (body) body.prepend(...body.querySelectorAll(':scope > [data-gc-dialog-warning]'));
     const regions = dialog.querySelectorAll('.gc-new-game-dialog__body [data-gc-dialog-scroll]');
     regions.forEach(mountScrollRegion);
-    const close = doc.createElement('button');
-    close.type = 'button';
-    close.className = 'gc-dialog-button gc-dialog-close gc-new-game-dialog__close';
-    close.translate = false;
-    header.append(close);
+    let trigger;
+    function restoreFocus() {
+      const previous = trigger;
+      trigger = undefined;
+      previous?.focus({ preventScroll: true });
+    }
+
     const cancel = () => dialog.close('cancel');
-    close.addEventListener('click', cancel);
+    let close;
+    if (sharedWindow) {
+      close = GamesChestDialogWindow.bind(dialog, {
+        header, accentHeader: true, closeValue: 'cancel', restoreFocus,
+      });
+      body?.classList.add('gc-dialog-window__body');
+      dialog.querySelector('.gc-new-game-dialog__footer')?.classList.add('gc-dialog-window__footer');
+    } else {
+      close = doc.createElement('button');
+      close.type = 'button';
+      close.className = 'gc-dialog-button gc-dialog-close';
+      close.translate = false;
+      header.append(close);
+      close.addEventListener('click', cancel);
+      dialog.addEventListener('close', () => {
+        if (!dialog.open) restoreFocus();
+      });
+    }
+    close.classList.add('gc-new-game-dialog__close');
     dismiss?.addEventListener('click', cancel);
     if (dismiss) dismiss.translate = false;
 
@@ -90,14 +110,6 @@
         subtree: true, childList: true, characterData: true, attributeFilter: ['hidden']
       });
     }
-
-    let trigger;
-    dialog.addEventListener('close', () => {
-      if (dialog.open) return;
-      const previous = trigger;
-      trigger = undefined;
-      previous?.focus({ preventScroll: true });
-    });
 
     return function open({ opener = doc.activeElement, initialFocus = dismiss ?? close } = {}) {
       if (dialog.open) return;

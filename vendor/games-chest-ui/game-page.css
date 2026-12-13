@@ -47,9 +47,12 @@
 }
 
 .gc-game-page > .game-footer:is([data-gc-footer], [data-gc-page-part="footer"]) {
+  margin-block-start: 0;
+}
+
+.gc-game-page > .game-footer[data-gc-page-part="footer"]:not([data-gc-footer]) {
   max-inline-size: var(--gc-page-max-width, 760px);
   inline-size: 100%;
-  margin-block-start: 0;
   padding-inline: var(--gc-page-gutter);
 }
 

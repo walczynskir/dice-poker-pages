@@ -89,11 +89,11 @@
   background: color-mix(in srgb, var(--paper) 83%, transparent);
 }
 
-:root:is(.garden-theme, [data-theme="garden"], [data-scenery="garden"], [data-scenic-reward="garden"]):not([data-theme="contrast"]) .game-footer {
+:root:is(.garden-theme, [data-theme="garden"], [data-scenery="garden"], [data-scenic-reward="garden"]):not([data-theme="contrast"]) .game-footer:not([data-gc-footer]) {
   background: var(--palette-paper);
   color: var(--palette-ink);
 }
-:root:is(.garden-theme, [data-theme="garden"], [data-scenery="garden"], [data-scenic-reward="garden"]):not([data-theme="contrast"]) .game-footer .support-note {
+:root:is(.garden-theme, [data-theme="garden"], [data-scenery="garden"], [data-scenic-reward="garden"]):not([data-theme="contrast"]) .game-footer:not([data-gc-footer]) .support-note {
   color: var(--palette-muted);
 }
 
