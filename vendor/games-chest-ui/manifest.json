@@ -1,8 +1,8 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "0.52.0",
-  "revision": "2645ebf361eed681efe6b6e599d0a527f6013293",
+  "version": "0.52.1",
+  "revision": "53520374f9e62dd24679fec37186f59532ce750c",
   "game": "dice-poker",
   "modules": [
     "backup",
@@ -61,8 +61,8 @@
     "games-chest/tysiac-icon.svg": "05c6c559b0176272c13b601444dd6b8880a9f1151630fabad7f5347e9917eff4",
     "garden.webp": "ab8054dc6ce251f6faa46d7988d969493fdf5199d19be291b6a0f7e9f01abdd7",
     "orange-grove.webp": "2c6a514f00f3115d4cb44735ab49c962cb64660ffc90eb92c21a56a6cd6f69bb",
-    "progress-overview.css": "042174db9463c22b9a3bd5097da25e11be659d0d09ed8ef7637c0280e58367da",
-    "progress-overview.js": "bc840a7d387e8ed4e973b95951901927a029461e882127453953e6f909194a88",
+    "progress-overview.css": "82409fb476bbba35a7506c73718b5575e05b5691dc8528e71fc9dc24afe8e8c4",
+    "progress-overview.js": "40bf85b2588bf2d6b5ed9dd23bbe97670516c50d34440c9ac05b3ab0c4a4e3d5",
     "progress-bar.css": "a3e7b8b3bc2cdac383ff826434163e161622b1f2277f01990cced03440745fb8",
     "progress-summary.css": "f8d8cdcc32512586134c865b274f338f27735fbf53c85ffd630b7d08417c2918",
     "settings-gear.svg": "3d143cd55853d451d905fff3751587536d20ad084d524b77fed8d4d7952e442d",

@@ -27,7 +27,7 @@ button.gc-progress-overview__trigger {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.gc-progress-overview__next[hidden],
+.gc-progress-overview__reward-status[hidden],
 .gc-progress-overview__counter[hidden] { display: none; }
 .gc-progress-overview__chevron { font-size: 1.4em; line-height: 1; }
 
@@ -75,7 +75,7 @@ dialog.gc-progress-overview[open] {
   overscroll-behavior: contain;
   padding: 1em;
 }
-.gc-progress-overview__next {
+.gc-progress-overview__reward-status {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -87,7 +87,12 @@ dialog.gc-progress-overview[open] {
   background: var(--palette-wash);
   color: var(--palette-ink);
 }
-.gc-progress-overview__next > span { flex-basis: 100%; }
+.gc-progress-overview__reward-status > strong { flex: 1; min-inline-size: 0; }
+.gc-progress-overview__reward-status > bdi {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.gc-progress-overview__reward-status > span { flex-basis: 100%; }
 
 .gc-progress-overview__metrics { margin: 0; }
 .gc-progress-overview__metrics > div {
