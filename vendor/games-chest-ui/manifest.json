@@ -1,8 +1,8 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "0.56.2",
-  "revision": "97a0e5927115b11d801addcc0ca8f57f1bca8694",
+  "version": "0.57.0",
+  "revision": "d461b623eeac502a5c0c10355e258ed4d1137e3d",
   "game": "dice-poker",
   "modules": [
     "backup",

@@ -257,7 +257,7 @@ const updateLanguageFlag = mountGameHeader($('game-header'), {
 
 const newGameForm = $('new-game-form')
 const newGameFields = newGameForm.elements
-const openNewGame = GamesChestNewGameDialog.mount($('new-game'))
+const openNewGame = GamesChestNewGameDialog.mount($('new-game'), { sharedWindow: true })
 const updateNewGame = GamesChestNewGame.mount($('new-game-controls'), {
   startId: 'new-start',
   optionsId: 'new-options',
