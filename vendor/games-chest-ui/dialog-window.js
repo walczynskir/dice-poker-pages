@@ -44,6 +44,7 @@
 
     return {
       body,
+      close,
       open() {
         dialog.showModal();
         body.scrollTop = 0;

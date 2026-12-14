@@ -266,7 +266,6 @@ const updateNewGame = GamesChestNewGame.mount($('new-game-controls'), {
   onOptions: opener => { if (!rolling) showNewGame(opener, true) },
 })
 const updateToolbar = GamesChestToolbar.mount($('toolbar'))
-$('game-picker').addEventListener('close', () => GamesChestToolbar.focus($('game-picker-button')))
 
 const gameSettings = mountSettingsDialog($('settings'), {
   sharedWindow: true,

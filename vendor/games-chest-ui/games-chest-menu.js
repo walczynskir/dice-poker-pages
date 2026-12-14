@@ -2,9 +2,31 @@
   const current = document.currentScript.dataset.game;
   const picker = document.querySelector('#game-picker');
   const button = document.querySelector('#game-picker-button');
-  const close = document.querySelector('#game-picker-close');
-  const list = picker.querySelector('#game-picker-list');
-  const allGamesLink = picker.querySelector('.all-games');
+  const headingId = picker.getAttribute('aria-labelledby') || 'game-picker-title';
+  const list = picker.querySelector('#game-picker-list') ?? document.createElement('ul');
+  const allGamesLink = picker.querySelector('.all-games') ?? document.createElement('a');
+  const footer = document.createElement('div');
+  footer.setAttribute('data-gc-dialog-footer', '');
+  list.id = 'game-picker-list';
+  list.setAttribute('aria-labelledby', headingId);
+  allGamesLink.classList.add('all-games', 'game-picker-link');
+  allGamesLink.href = 'https://games-chest.com/';
+  footer.append(allGamesLink);
+  picker.querySelector(':scope > .game-picker-header')?.remove();
+  if (!list.parentElement) picker.append(list);
+  picker.append(footer);
+  picker.classList.add('gc-game-picker');
+  const { close, open, render: renderDialog } = GamesChestDialogWindow.mount(picker, {
+    accentHeader: true,
+    headingId,
+    restoreFocus: () => {
+      if (globalThis.GamesChestToolbar) GamesChestToolbar.focus(button);
+      else button.focus({ preventScroll: true });
+    },
+  });
+  close.id = 'game-picker-close';
+  button.setAttribute('aria-haspopup', 'dialog');
+  button.setAttribute('aria-controls', picker.id);
   const labels = {
     pl: ['Inne gry', 'Zamknij', 'Wszystkie gry', 'Osiem Asów', 'Garibaldka'],
     en: ['Other games', 'Close', 'All games', 'Eight Aces', 'Russian Bank'],
@@ -79,13 +101,12 @@
     const [title, dismiss, allGames, aces, bank] = labels[language] ?? labels.en;
     button.setAttribute('aria-label', title);
     button.title = title;
-    const buttonLabel = button.querySelector('.toolbar-label');
-    if (buttonLabel.textContent !== title) {
+    const buttonLabel = button.querySelector('[data-gc-toolbar-label], .toolbar-label');
+    if (buttonLabel && buttonLabel.textContent !== title) {
       buttonLabel.textContent = title;
       button.dispatchEvent(new Event('game-picker-label-change'));
     }
-    close.setAttribute('aria-label', dismiss);
-    picker.querySelector('h2').textContent = title;
+    renderDialog({ heading: title, closeLabel: dismiss });
     allGamesLink.textContent = allGames;
 
     const otherGames = catalog.filter(game => game.id !== current);
@@ -103,7 +124,7 @@
       item.append(link);
       return item;
     }));
-    if (focusedGame) (list.querySelector(`[data-game="${focusedGame}"]`) ?? close).focus();
+    if (focusedGame) (list.querySelector(`[data-game="${focusedGame}"]`) ?? close).focus({ preventScroll: true });
   }
 
   function readCatalog(games) {
@@ -209,10 +230,9 @@
 
   button.addEventListener('click', () => {
     render();
-    picker.showModal();
+    open();
     ready.then(() => refresh());
   });
-  picker.addEventListener('close', () => button.focus());
   new MutationObserver(render).observe(document.documentElement, {
     attributes: true, attributeFilter: ['lang']
   });
