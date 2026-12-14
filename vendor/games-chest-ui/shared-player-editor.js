@@ -29,9 +29,8 @@ export function avatarEditingText(key, language) {
   return editingCopy[key]?.[avatarLanguages.indexOf(language.split('-')[0]) + 1];
 }
 
-const editorMarkup = `<dialog id="avatar-dialog" aria-labelledby="avatar-title">
+const editorMarkup = `<dialog id="avatar-dialog">
   <form id="avatar-form">
-    <div class="dialog-heading"><h2 id="avatar-title"></h2><button type="button" id="avatar-close" data-avatar-label="Zamknij">×</button></div>
     <div class="avatar-preview-wrap">
       <div id="avatar-preview" aria-hidden="true"></div>
       <button type="button" id="avatar-reset">
@@ -51,11 +50,11 @@ const editorMarkup = `<dialog id="avatar-dialog" aria-labelledby="avatar-title">
     <p id="avatar-error" role="status"></p>
     <label for="player-name-input" data-avatar-copy="Imię gracza"></label>
     <input id="player-name-input" type="text" dir="auto" autocomplete="off">
-    <div class="actions">
-      <button type="button" id="avatar-cancel" data-avatar-copy="Anuluj"></button>
-      <button class="primary" type="submit" data-avatar-copy="Zapisz"></button>
-    </div>
   </form>
+  <div data-gc-dialog-footer>
+    <button class="gc-dialog-button" type="button" id="avatar-cancel" data-avatar-copy="Anuluj"></button>
+    <button class="gc-dialog-button primary" type="submit" form="avatar-form" data-avatar-copy="Zapisz"></button>
+  </div>
 </dialog>`;
 
 export function createAvatarEditor({
@@ -82,10 +81,27 @@ export function createAvatarEditor({
   let photoRequest = 0;
   let draftPhoto = '';
   const dialog = $('avatar-dialog');
-  const submit = $('avatar-form').querySelector('[type=submit]');
+  const form = $('avatar-form');
+  const submit = dialog.querySelector('[type=submit]');
   const isLocked = () => editing?.isLocked() === true;
+  const windowView = globalThis.GamesChestDialogWindow.mount(dialog, {
+    accentHeader: true,
+    headingId: 'avatar-title',
+    restoreFocus() {
+      photoRequest++;
+      cropImage = cropDrag = null;
+      const target = isLocked() ? editing.focusWhenLocked : returnFocus;
+      requestAnimationFrame(() => {
+        if (dialog.open) return;
+        onClose?.();
+        if (target) document.querySelector(target)?.focus({ preventScroll: true });
+      });
+    }
+  });
+  windowView.close.id = 'avatar-close';
+  windowView.close.autofocus = false;
   if (editing) {
-    submit.closest('.actions').insertAdjacentHTML('beforebegin', `
+    form.insertAdjacentHTML('beforeend', `
       <label class="avatar-editing-lock">
         <input id="avatar-editing-lock" type="checkbox" aria-describedby="avatar-editing-detail">
         <span><span id="avatar-editing-label"></span><small id="avatar-editing-detail"></small></span>
@@ -201,9 +217,9 @@ export function createAvatarEditor({
     choice.onclick = () => resetDraft(preset);
     return choice;
   }));
-  $('avatar-close').onclick = $('avatar-cancel').onclick = () => dialog.close();
+  $('avatar-cancel').onclick = () => dialog.close();
   $('avatar-reset').onclick = () => resetDraft('');
-  $('avatar-form').onsubmit = event => {
+  form.onsubmit = event => {
     event.preventDefault();
     try {
       const photo = cropImage ? cropPreview.firstElementChild.toDataURL('image/webp', .82) : draftPhoto;
@@ -224,28 +240,19 @@ export function createAvatarEditor({
       onSave();
     } catch { $('avatar-error').textContent = t('Nie udało się zapisać ustawień.'); }
   };
-  dialog.addEventListener('close', () => {
-    photoRequest++;
-    cropImage = cropDrag = null;
-    onClose?.();
-    const target = isLocked() ? editing.focusWhenLocked : returnFocus;
-    if (target) document.querySelector(target)?.focus({ preventScroll: true });
-  });
-
   const label = player => t('Edytuj gracza') + ' · ' + playerName(player);
 
   function open(player, focusSelector) {
     if (isLocked()) return;
     avatarPlayer = player;
     returnFocus = focusSelector;
-    $('avatar-title').textContent = label(player);
+    windowView.render({ heading: label(player), closeLabel: t('Zamknij') });
     const name = $('player-name-input');
     name.maxLength = maxNameLength;
     name.value = getName(player);
     name.placeholder = defaultName(player);
     for (const node of dialog.querySelectorAll('[data-avatar-copy]')) node.textContent = t(node.dataset.avatarCopy);
     $('avatar-presets').setAttribute('aria-label', t('Gotowe awatary'));
-    $('avatar-close').setAttribute('aria-label', t('Zamknij'));
     $('avatar-reset').setAttribute('aria-label', t('Przywróć inicjał'));
     $('avatar-reset').title = t('Przywróć inicjał');
     if (lock) {
@@ -259,7 +266,7 @@ export function createAvatarEditor({
     const initialChoice = presets.querySelector('[aria-pressed="true"]') ?? presets.firstElementChild;
     initialChoice.setAttribute('autofocus', '');
     onOpen?.();
-    dialog.showModal();
+    windowView.open();
   }
 
   const editor = {

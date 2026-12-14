@@ -25,6 +25,8 @@ dialog.gc-dialog-window[open] {
   display: flex;
   flex-direction: column;
 }
+/* Use the settings shell's content as its flex basis in auto-height dialogs in WebKit. */
+.shared-settings.gc-dialog-window > .settings-shell { flex: 0 1 auto; }
 .gc-dialog-window__header {
   display: grid;
   flex: none;
