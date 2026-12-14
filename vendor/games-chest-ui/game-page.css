@@ -42,6 +42,11 @@
   margin-block: 0;
 }
 
+/* A grid rail can also become a block on narrow screens. Space its toolbar with margins in both layouts. */
+.gc-game-page:not([data-gc-page-fullscreen]) [data-gc-page-rail="rows"] {
+  row-gap: 0;
+}
+
 .gc-game-page:not([data-gc-page-fullscreen]) [data-gc-page-rail] > :is([data-gc-page-part="progress"], [data-gc-page-part="toolbar"]) {
   margin-block-end: var(--gc-page-section-gap);
 }
