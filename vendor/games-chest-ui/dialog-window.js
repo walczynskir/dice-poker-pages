@@ -16,12 +16,14 @@
     return close;
   }
 
-  function mount(dialog, { accentHeader = false, showHeading = true, restoreFocus } = {}) {
+  function mount(dialog, {
+    accentHeader = false, showHeading = true, headingId = dialog.id + '-title', restoreFocus,
+  } = {}) {
     const doc = dialog.ownerDocument;
     const header = doc.createElement('div');
     header.translate = false;
     const title = doc.createElement('h2');
-    title.id = dialog.id + '-title';
+    title.id = headingId;
     title.hidden = !showHeading;
     header.append(title);
     const close = bind(dialog, { header, accentHeader, restoreFocus });
@@ -41,6 +43,7 @@
     }
 
     return {
+      body,
       open() {
         dialog.showModal();
         body.scrollTop = 0;

@@ -47,44 +47,30 @@
     trigger.prepend(row);
 
     dialog.classList.add('gc-progress-overview');
-    const header = element('div', 'gc-progress-overview__header');
-    header.translate = false;
-    const heading = element('h2');
-    heading.id = dialog.getAttribute('aria-labelledby') || dialog.id + '-title';
-    dialog.setAttribute('aria-labelledby', heading.id);
-    const form = element('form');
-    form.method = 'dialog';
-    const close = element('button', 'gc-dialog-button gc-dialog-close', '×');
-    close.type = 'submit';
-    close.autofocus = true;
-    form.append(close);
-    header.append(heading, form);
-
-    const body = element('div', 'gc-progress-overview__body');
-    body.tabIndex = 0;
+    const dialogWindow = GamesChestDialogWindow.mount(dialog, {
+      accentHeader: true,
+      headingId: dialog.getAttribute('aria-labelledby') || undefined,
+      restoreFocus: () => {
+        trigger.focus({ preventScroll: true });
+        onClose?.();
+      },
+    });
+    dialogWindow.body.classList.add('gc-progress-overview__body');
     const rewardStatus = element('p', 'gc-progress-overview__reward-status');
     rewardStatus.translate = false;
     const statusTitle = element('strong');
     const statusCount = element('bdi');
     const statusDetail = element('span');
     rewardStatus.append(statusTitle, statusCount, statusDetail);
-    body.append(rewardStatus, ...dialog.childNodes);
-    dialog.replaceChildren(header, body);
+    dialogWindow.body.prepend(rewardStatus);
 
     let paintMetrics = () => {};
     metricsList?.classList.add('gc-progress-overview__metrics');
     trigger.addEventListener('click', () => {
       beforeOpen?.();
       paintMetrics();
-      body.scrollTop = 0;
-      dialog.showModal();
+      dialogWindow.open();
       onOpen?.();
-    });
-    dialog.addEventListener('close', () => {
-      if (!dialog.open) {
-        trigger.focus();
-        onClose?.();
-      }
     });
 
     return function render({ language, primary, rewards, metrics, description = [] }) {
@@ -103,8 +89,8 @@
         if (dialog.open) paintMetrics();
       }
 
-      title.textContent = heading.textContent = name;
-      close.setAttribute('aria-label', closeLabel);
+      title.textContent = name;
+      dialogWindow.render({ heading: name, closeLabel });
       primaryCounter.icon.textContent = icons[primary.kind];
       primaryCounter.value.textContent = primaryValue;
       const accessible = [name, kindLabels[primary.kind] + ': ' + primaryValue];

@@ -31,50 +31,6 @@ button.gc-progress-overview__trigger {
 .gc-progress-overview__counter[hidden] { display: none; }
 .gc-progress-overview__chevron { font-size: 1.4em; line-height: 1; }
 
-dialog.gc-progress-overview {
-  box-sizing: border-box;
-  inline-size: min(560px, calc(100% - 24px));
-  max-block-size: min(90vh, calc(100dvh - 24px), 820px);
-  padding: 0;
-  overflow: hidden;
-  border: 1px solid var(--palette-line);
-  border-radius: var(--palette-game-panel-radius, 12px);
-  background: var(--palette-paper);
-  color: var(--palette-ink);
-  text-align: start;
-  font-family: var(--palette-ui-font-family, system-ui, sans-serif);
-  font-size: var(--palette-ui-dialog-size, 16px);
-  line-height: 1.45;
-}
-dialog.gc-progress-overview[open] {
-  display: flex;
-  flex-direction: column;
-}
-.gc-progress-overview__header {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: .75em;
-  padding: .75em 1em;
-  border-block-end: 1px solid var(--palette-line);
-}
-.gc-progress-overview__header h2 {
-  min-inline-size: 0;
-  margin: 0;
-  font-family: inherit;
-  font-size: 1.35em;
-  font-weight: 750;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-}
-.gc-progress-overview__header form { flex: none; margin: 0; }
-.gc-progress-overview__body {
-  min-block-size: 0;
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding: 1em;
-}
 .gc-progress-overview__reward-status {
   display: flex;
   flex-wrap: wrap;
