@@ -1,0 +1,118 @@
+/* The games supply their own row heights and content for each place. */
+[data-gc-dice-table] {
+  display: grid;
+  grid-template-columns:
+    [table-start] var(--gc-table-side, minmax(0, 1fr))
+    [table-center-start] repeat(2, minmax(0, 1fr))
+    [table-middle] repeat(2, minmax(0, 1fr))
+    [table-center-end] var(--gc-table-side, minmax(0, 1fr))
+    [table-end];
+  grid-template-rows: var(--gc-table-rows, [table-top] auto [table-top-end table-play] auto [table-bottom] auto [table-end]);
+}
+
+[data-gc-dice-table] > [data-gc-table-seats] {
+  grid-area: table-top / table-start / table-end / table-end;
+  display: grid;
+  grid-template: subgrid / subgrid;
+  gap: inherit;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+[data-gc-table-seats] > li {
+  align-self: center;
+  justify-self: center;
+  min-inline-size: 0;
+}
+
+[data-gc-table-seats] > :where(li:first-child) {
+  grid-area: table-bottom / table-start / table-end / table-end;
+}
+
+[data-gc-table-seats] > :where(li:nth-child(2)) {
+  grid-area: table-play / table-start / table-bottom / table-center-start;
+}
+
+[data-gc-table-seats] > :where(li:nth-child(3)) {
+  grid-area: table-play / table-center-end / table-bottom / table-end;
+}
+
+[data-gc-table-seats] > :where(li:nth-child(4)) {
+  grid-area: table-top / table-start / table-top-end / table-end;
+}
+
+:where([data-player-count="2"]) > [data-gc-table-seats] > :where(li:nth-child(2)) {
+  grid-area: table-top / table-start / table-top-end / table-end;
+}
+
+/* Preserve the positions in saved tables with four computer opponents. */
+:where([data-player-count="5"]) > [data-gc-table-seats] > :where(li:nth-child(4)) {
+  grid-column: table-start / table-middle;
+}
+
+[data-gc-table-seats] > :where(li:nth-child(5)) {
+  grid-area: table-top / table-middle / table-top-end / table-end;
+}
+
+[data-gc-dice-table] > [data-gc-table-center] {
+  grid-area: table-play / table-center-start / table-bottom / table-center-end;
+}
+
+[data-gc-dice-table]:where([data-player-count="2"]) > [data-gc-table-center] {
+  grid-column: table-start / table-end;
+}
+
+@container gc-dice-table (width < 36rem) {
+  [data-gc-dice-table][data-gc-table-responsive] {
+    --gc-table-side: minmax(0, 1fr);
+  }
+
+  [data-gc-dice-table][data-gc-table-responsive] > [data-gc-table-center] {
+    grid-column: table-start / table-end;
+  }
+
+  [data-gc-dice-table][data-gc-table-responsive] > [data-gc-table-seats] > :where(li:not(:first-child)) {
+    grid-row: table-top / table-top-end;
+  }
+
+  [data-gc-dice-table][data-gc-table-responsive] > [data-gc-table-seats] > :where(li:nth-child(2)) { grid-column: 1 / 3; }
+  [data-gc-dice-table][data-gc-table-responsive] > [data-gc-table-seats] > :where(li:nth-child(3)) { grid-column: 3 / 5; }
+  [data-gc-dice-table][data-gc-table-responsive] > [data-gc-table-seats] > :where(li:nth-child(4)) { grid-column: 5 / 7; }
+
+  :where([data-player-count="2"])[data-gc-dice-table][data-gc-table-responsive] > [data-gc-table-seats] > :where(li:nth-child(2)) {
+    grid-column: 2 / 6;
+  }
+
+  :where([data-player-count="3"])[data-gc-dice-table][data-gc-table-responsive] > [data-gc-table-seats] > :where(li:nth-child(2)) {
+    grid-column: 1 / 4;
+    justify-self: end;
+  }
+
+  :where([data-player-count="3"])[data-gc-dice-table][data-gc-table-responsive] > [data-gc-table-seats] > :where(li:nth-child(3)) {
+    grid-column: 4 / 7;
+    justify-self: start;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 480px) {
+  :where([data-gc-page-fullscreen]) [data-gc-dice-table][data-gc-table-responsive] {
+    grid-template: auto / minmax(6.6rem, .27fr) minmax(0, 1fr);
+  }
+
+  :where([data-gc-page-fullscreen]) [data-gc-dice-table][data-gc-table-responsive] > [data-gc-table-seats] {
+    grid-area: 1 / 1;
+    grid-template: none / minmax(0, 1fr);
+    align-content: center;
+  }
+
+  :where([data-gc-page-fullscreen]) [data-gc-dice-table][data-gc-table-responsive] > [data-gc-table-seats] > li {
+    grid-area: auto;
+    justify-self: center;
+  }
+
+  :where([data-gc-page-fullscreen]) [data-gc-dice-table][data-gc-table-responsive] > [data-gc-table-center] {
+    grid-area: 1 / 2;
+  }
+}

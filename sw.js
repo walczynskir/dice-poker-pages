@@ -1,5 +1,5 @@
-const release = "1.2.18"
-const revision = "375a063eb348f15c"
+const release = "1.2.19"
+const revision = "d674277f470f82f1"
 const files = [
   "app.mjs",
   "backup.mjs",
@@ -36,6 +36,7 @@ const files = [
   "vendor/games-chest-ui/dialog-window.css",
   "vendor/games-chest-ui/dialog-window.js",
   "vendor/games-chest-ui/dice-motion.mjs",
+  "vendor/games-chest-ui/dice-table.css",
   "vendor/games-chest-ui/dice-view.mjs",
   "vendor/games-chest-ui/dice.css",
   "vendor/games-chest-ui/die-renderer.mjs",

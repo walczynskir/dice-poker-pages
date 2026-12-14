@@ -88,3 +88,18 @@ dialog.gc-dialog-window > [data-gc-dialog-footer] {
   justify-content: end;
   gap: .5em;
 }
+
+.gc-dialog-window__actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: inherit;
+  inline-size: max-content;
+  max-inline-size: 100%;
+}
+
+dialog.gc-dialog-window[data-gc-confirmation] {
+  --gc-dialog-window-width: 440px;
+}
+[data-gc-confirmation] > .gc-dialog-window__body > p:first-child { margin-block-start: 0; }
+[data-gc-confirmation] > .gc-dialog-window__body > p:last-child { margin-block-end: 0; }

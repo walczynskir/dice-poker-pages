@@ -768,6 +768,7 @@ function lastHumanMove() {
 function renderSeats(players, moves, active) {
   const list = $('table-players')
   if (list.childElementCount !== players.length) {
+    list.parentElement.dataset.playerCount = players.length
     list.replaceChildren(...players.map((_, index) => {
       const seat = make('li')
       const name = make('strong')

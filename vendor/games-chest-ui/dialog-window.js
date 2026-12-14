@@ -39,6 +39,14 @@
     dialog.replaceChildren(header, body);
     if (footer) {
       footer.classList.add('gc-dialog-window__footer');
+      const actions = [...footer.children];
+      if (actions.length > 1 && actions.every(element => element.matches('button')) &&
+          !footer.hasAttribute('data-gc-dialog-custom-actions')) {
+        const group = doc.createElement('div');
+        group.className = 'gc-dialog-window__actions';
+        group.append(...actions);
+        footer.append(group);
+      }
       dialog.append(footer);
     }
 
@@ -63,5 +71,41 @@
     };
   }
 
-  globalThis.GamesChestDialogWindow = Object.freeze({ bind, mount });
+  function mountConfirmation(dialog, {
+    restoreFocus = opener => opener?.focus({ preventScroll: true }),
+    beforeConfirm,
+  } = {}) {
+    const description = dialog.querySelector('[data-gc-confirmation-description]');
+    const cancel = dialog.querySelector('[data-gc-confirmation-cancel]');
+    const accept = dialog.querySelector('[data-gc-confirmation-accept]');
+    let opener;
+    const view = mount(dialog, {
+      accentHeader: true,
+      restoreFocus() {
+        const source = opener;
+        opener = undefined;
+        requestAnimationFrame(() => {
+          if (!dialog.open) restoreFocus(source);
+        });
+      },
+    });
+    dialog.setAttribute('data-gc-confirmation', '');
+    dialog.setAttribute('aria-describedby', description.id);
+    view.close.autofocus = false;
+    cancel.autofocus = true;
+    cancel.addEventListener('click', () => dialog.close());
+    accept.addEventListener('click', () => {
+      if (beforeConfirm?.() !== false) dialog.close('confirm');
+    });
+
+    return ({ opener: source, heading, closeLabel }) => {
+      if (dialog.open) return;
+      opener = source;
+      dialog.returnValue = '';
+      view.render({ heading, closeLabel });
+      view.open();
+    };
+  }
+
+  globalThis.GamesChestDialogWindow = Object.freeze({ bind, mount, mountConfirmation });
 })();
