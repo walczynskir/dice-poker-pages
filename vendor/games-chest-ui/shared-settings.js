@@ -165,14 +165,15 @@ export function mountSettingsDialog(dialog, {
   }
 
   const refreshSelects = fitSettingsSelects(dialog, body);
-  const heading = dialog.querySelector(sharedWindow ? '.settings-header > h2' : '.settings-heading h2');
+  const header = dialog.querySelector('.settings-header');
+  const heading = sharedWindow ? header.querySelector(':scope > h2') : dialog.querySelector('.settings-heading h2');
   let closeButton;
   if (sharedWindow) {
-    closeButton = GamesChestDialogWindow.bind(dialog, {
-      header: dialog.querySelector('.settings-header'), accentHeader: true, restoreFocus
-    });
+    closeButton = GamesChestDialogWindow.bind(dialog, { header, accentHeader: true, restoreFocus });
     closeButton.autofocus = true;
     body.classList.add('gc-dialog-window__body');
+    const summary = header.querySelector(':scope > .settings-summary') ?? body.querySelector(':scope > .settings-summary');
+    if (summary) body.prepend(summary);
     if (bindInfo) bindSettingsInfo(dialog);
   } else {
     closeButton = dialog.querySelector('.settings-close');

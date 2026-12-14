@@ -56,8 +56,14 @@ dialog.shared-settings:not(.gc-dialog-window)[open] { display: flex; }
 }
 .shared-settings .settings-heading button:not(.gc-dialog-close) { font-size: 24px; }
 .shared-settings .settings-summary { margin: 6px 0 0; color: var(--muted); font-size: .9em; }
-.shared-settings .gc-dialog-window__header:has(> .settings-summary) { row-gap: 0; }
-.shared-settings .gc-dialog-window__header > .settings-summary { grid-column: 1 / -1; color: inherit; }
+.shared-settings .gc-dialog-window__body > .settings-summary {
+  margin: 0 0 .85em;
+  padding: .5em .7em;
+  border-inline-start: 2px solid var(--gc-dialog-button-accent);
+  border-radius: var(--palette-game-panel-radius, 12px);
+  background: var(--gc-dialog-button-wash);
+  color: var(--gc-dialog-button-ink);
+}
 .shared-settings:not(.gc-dialog-window) .settings-body { min-block-size: 0; padding: 18px 22px; overflow: auto; overscroll-behavior: contain; }
 .shared-settings .settings-section { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
 .shared-settings .settings-section + .settings-section { margin-block-start: 20px; }

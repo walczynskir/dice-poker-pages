@@ -57,6 +57,7 @@ dialog.gc-dialog-window[open] {
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
+dialog.gc-dialog-window .gc-dialog-window__header[data-gc-dialog-accent] > h2 { color: inherit; }
 .gc-dialog-window__header h2[hidden] { display: none; }
 .gc-dialog-window__header .gc-dialog-close { grid-column: 2; grid-row: 1; }
 dialog.gc-dialog-window .gc-dialog-window__header[data-gc-dialog-accent] .gc-dialog-close:focus-visible {
