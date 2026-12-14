@@ -238,24 +238,11 @@ h2 { font-size: 1.15rem; }
   inset-inline: 0;
 }
 #table-players .table-player-avatar {
-  inline-size: var(--avatar-size);
-  max-inline-size: 100%;
-  block-size: auto;
-  aspect-ratio: 1;
-  color: var(--ink);
-  background: var(--paper);
+  --gc-player-avatar-size: var(--avatar-size);
+  --gc-player-avatar-paper: var(--paper);
+  --gc-player-avatar-ink: var(--ink);
 }
 #table-players .player-avatar-button { pointer-events: auto; }
-#table-players .player-avatar-button::before {
-  content: '';
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  transform: translate(-50%, -50%);
-  inline-size: max(100%, 44px);
-  block-size: max(100%, 44px);
-}
-[dir="rtl"] #table-players .player-avatar-button::before { transform: translate(50%, -50%); }
 .table-players strong { min-inline-size: 0; max-inline-size: 100%; }
 .table-player-name-short { display: none; }
 @container dice-table (inline-size < 30rem) {
@@ -637,6 +624,8 @@ h2 { font-size: 1.15rem; }
   #game[data-fullscreen-layout="landscape"] #table { --avatar-size: 38px; }
   #game[data-fullscreen-layout="landscape"] .table-players > li { padding-block: .12em; }
   #game[data-fullscreen-layout="landscape"] :is(.table-panel, #table) { padding-block: .15rem; }
+  /* The table forwards taps outside the roll button, including these margins. */
+  #game[data-fullscreen-layout="landscape"] #roll { margin-block: 10px; }
 }
 
 @media (max-height: 340px) {

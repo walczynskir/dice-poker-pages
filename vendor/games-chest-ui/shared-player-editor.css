@@ -16,6 +16,14 @@
   font: 750 1.07rem/1 system-ui, sans-serif;
 }
 
+.player-avatar-button::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  inline-size: max(100%, 44px);
+  block-size: max(100%, 44px);
+}
 .player-avatar-button > img { border-radius: 50%; }
 .player-avatar-pencil {
   position: absolute;
@@ -47,6 +55,42 @@
 .player-avatar-thumbnail img.player-avatar-portrait { object-fit: contain; }
 .player-avatar-static { inline-size: 48px; block-size: 48px; font: 750 1.07rem/1 system-ui, sans-serif; }
 .player-avatar-static img.player-avatar-portrait { padding: 3px; }
+
+/* Keep the actual button large enough for touch while the frame sets the visible size. */
+.gc-player-turn-avatar[data-gc-player-touch-target] {
+  inline-size: var(--gc-player-avatar-size, 48px);
+  aspect-ratio: 1;
+}
+[data-gc-player-touch-target] > .player-avatar-static {
+  inline-size: 100%;
+  block-size: 100%;
+}
+[data-gc-player-touch-target] > .player-avatar-button {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  inline-size: max(100%, 44px);
+  block-size: max(100%, 44px);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+[data-gc-player-touch-target] > .player-avatar-button::before { content: none; }
+[data-gc-player-touch-target] :is(.gc-player-avatar-face, .player-avatar-static) {
+  background: var(--gc-player-avatar-paper, var(--gc-theme-panel, #163b30));
+  color: var(--gc-player-avatar-ink, var(--gc-theme-panel-ink, #fff));
+}
+.gc-player-avatar-face {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: min(100%, var(--gc-player-avatar-size, 48px));
+  aspect-ratio: 1;
+  border: 1px solid var(--gc-theme-panel-line, #a5c4b4);
+  border-radius: 50%;
+}
+.gc-player-avatar-face > img { border-radius: inherit; }
+
 #avatar-dialog { --gc-dialog-window-width: 400px; }
 #avatar-dialog #player-name-input {
   box-sizing: border-box;

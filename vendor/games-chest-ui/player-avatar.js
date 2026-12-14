@@ -18,9 +18,18 @@ export function createAvatarFace({ portraitOrPhoto, name, language = 'pl' }) {
   return element;
 }
 
-export function withPlayerTurnIndicator(avatar) {
+export function withPlayerTurnIndicator(avatar, { minTouchTarget = false } = {}) {
   const frame = avatar.ownerDocument.createElement('span');
   frame.className = 'gc-player-turn-avatar';
+  if (minTouchTarget) {
+    frame.setAttribute('data-gc-player-touch-target', '');
+    if (avatar.matches('.player-avatar-button')) {
+      const face = avatar.ownerDocument.createElement('span');
+      face.className = 'gc-player-avatar-face';
+      face.append(...avatar.childNodes);
+      avatar.append(face);
+    }
+  }
   frame.append(avatar);
   return frame;
 }

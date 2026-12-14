@@ -745,9 +745,9 @@ function renderDice(turn, layout) {
 }
 
 function seatAvatar(index) {
-  const avatar = avatars.avatar(index)
+  const avatar = withPlayerTurnIndicator(avatars.avatar(index), { minTouchTarget: true })
   avatar.classList.add('table-player-avatar')
-  return withPlayerTurnIndicator(avatar)
+  return avatar
 }
 
 function lastHumanMove() {
