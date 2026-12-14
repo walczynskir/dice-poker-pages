@@ -114,7 +114,6 @@ header .gc-preference-fields > .gc-theme-trigger {
   background-image: linear-gradient(135deg, #111 50%, #fff 50%);
 }
 :root dialog.gc-theme-gallery {
-  box-sizing: border-box;
   --gc-gallery-surface: #f5f6f7;
   --gc-gallery-card: #fff;
   --gc-gallery-ink: #202832;
@@ -123,20 +122,16 @@ header .gc-preference-fields > .gc-theme-trigger {
   --gc-gallery-hover: #edf0f3;
   --gc-gallery-selected: #475569;
   --gc-gallery-focus: #293747;
-  --gc-gallery-padding: clamp(12px, 3vw, 20px);
+  --gc-dialog-window-inline-padding: clamp(12px, 3vw, 20px);
+  --gc-dialog-window-width: 636px;
+  --gc-dialog-window-max-height: min(88dvh, 760px);
+  --gc-dialog-window-radius: 8px;
+  --gc-dialog-button-paper: var(--gc-gallery-surface);
+  --gc-dialog-button-ink: var(--gc-gallery-ink);
+  --gc-dialog-button-line: var(--gc-gallery-line);
+  --gc-dialog-button-accent: var(--gc-gallery-focus);
   color-scheme: light;
-  inline-size: min(636px, calc(100% - 24px));
-  max-inline-size: none;
-  max-block-size: min(88dvh, 760px);
-  overflow: hidden;
-  padding: 0;
-  border: 1px solid var(--gc-gallery-line);
-  border-radius: 8px;
-  box-shadow: 0 16px 48px rgb(15 23 32 / 20%);
-  background: var(--gc-gallery-surface);
-  color: var(--gc-gallery-ink);
   font-family: system-ui, sans-serif;
-  text-align: start;
 }
 :root:is([data-theme="contrast"], [data-high-contrast]) dialog.gc-theme-gallery {
   --gc-gallery-surface: #fff;
@@ -147,76 +142,29 @@ header .gc-preference-fields > .gc-theme-trigger {
   --gc-gallery-selected: #111;
   --gc-gallery-focus: #111;
 }
-:root dialog.gc-theme-gallery[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
 :root dialog.gc-theme-gallery:not([open]) { display: none; }
 :root dialog.gc-theme-gallery::backdrop { background: rgb(15 23 32 / 56%); }
-.gc-theme-gallery > .gc-gallery-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  padding: 6px var(--gc-gallery-padding);
-  border-block-end: 1px solid var(--gc-gallery-line);
+:root dialog.gc-theme-gallery .gc-dialog-window__header > h2 { color: inherit; }
+.gc-theme-gallery > .gc-dialog-window__body {
+  scroll-padding: var(--gc-dialog-window-inline-padding);
 }
-.gc-gallery-body {
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding: var(--gc-gallery-padding);
-  scroll-padding: var(--gc-gallery-padding);
-}
-:root dialog.gc-theme-gallery :is(h2, h3) {
+:root dialog.gc-theme-gallery h3 {
   margin: 0;
   color: var(--gc-gallery-ink);
   font-family: inherit;
   font-weight: 700;
   line-height: 1.25;
 }
-:root dialog.gc-theme-gallery h2 { font-size: 1.2em; }
 :root dialog.gc-theme-gallery h3 { margin-block: 20px 10px; font-size: 1em; }
 :root dialog.gc-theme-gallery .gc-gallery-standard-heading { margin-block-start: 0; }
-dialog.gc-theme-gallery > .gc-gallery-header > .gc-gallery-close {
-  display: grid;
-  place-items: center;
-  flex: 0 0 44px;
-  box-sizing: border-box;
-  inline-size: 44px;
-  block-size: 44px;
-  min-inline-size: 44px;
-  min-block-size: 44px;
-  margin: 0;
-  padding: 0;
-  border: 1px solid var(--gc-gallery-line);
-  border-radius: 50%;
-  background: var(--gc-gallery-card);
-  color: var(--gc-gallery-ink);
-  cursor: pointer;
+.gc-theme-gallery > .gc-dialog-window__header > .gc-dialog-close {
+  --gc-dialog-button-paper: var(--gc-gallery-card);
 }
 @media (hover: hover) {
-  dialog.gc-theme-gallery > .gc-gallery-header > .gc-gallery-close:hover {
-    background: var(--gc-gallery-hover);
+  .gc-theme-gallery > .gc-dialog-window__header > .gc-dialog-close:hover {
+    --gc-dialog-button-paper: var(--gc-gallery-hover);
   }
 }
-dialog.gc-theme-gallery > .gc-gallery-header > .gc-gallery-close:focus-visible {
-  outline: 2px solid var(--gc-gallery-focus);
-  outline-offset: 2px;
-}
-.gc-gallery-close-icon {
-  display: grid;
-  place-items: center;
-  inline-size: 20px;
-  block-size: 20px;
-}
-.gc-gallery-close-icon::before,
-.gc-gallery-close-icon::after {
-  content: "";
-  grid-area: 1 / 1;
-  inline-size: 18px;
-  border-block-start: 2px solid currentColor;
-  border-radius: 1px;
-}
-.gc-gallery-close-icon::before { transform: rotate(45deg); }
-.gc-gallery-close-icon::after { transform: rotate(-45deg); }
 .gc-gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(129px, 100%), 1fr));

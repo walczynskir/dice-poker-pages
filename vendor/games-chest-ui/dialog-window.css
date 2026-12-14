@@ -9,7 +9,7 @@
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--gc-dialog-button-line);
-  border-radius: var(--palette-game-panel-radius, 12px);
+  border-radius: var(--gc-dialog-window-radius, var(--palette-game-panel-radius, 12px));
   background: var(--gc-dialog-button-paper);
   box-shadow: 0 16px 48px rgb(15 23 32 / 22%);
   color: var(--gc-dialog-button-ink);

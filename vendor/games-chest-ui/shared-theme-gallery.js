@@ -94,18 +94,6 @@
   function mount(dialog) {
     dialog.classList.add('gc-theme-gallery');
     dialog.translate = false;
-    const title = text('h2');
-    title.id = dialog.id + '-title';
-    dialog.setAttribute('aria-labelledby', title.id);
-    const close = text('button', '', 'gc-gallery-close');
-    close.type = 'button';
-    const closeIcon = text('span', '', 'gc-gallery-close-icon');
-    closeIcon.setAttribute('aria-hidden', 'true');
-    close.append(closeIcon);
-    close.autofocus = true;
-    close.addEventListener('click', () => dialog.close());
-    const header = text('div', '', 'gc-gallery-header');
-    header.append(title, close);
     const standardHeading = text('h3', '', 'gc-gallery-standard-heading');
     standardHeading.id = dialog.id + '-standard-title';
     const ordinary = text('ul', '', 'gc-gallery-grid');
@@ -121,17 +109,17 @@
     const legacy = text('ul', '', 'gc-gallery-grid');
     legacy.setAttribute('aria-labelledby', legacyHeading.id);
     legacySection.append(legacyHeading, legacy);
-    const body = text('div', '', 'gc-gallery-body');
-    body.append(standardHeading, ordinary, heading, rewards, legacySection);
-    dialog.replaceChildren(header, body);
-    const view = { title, close, body, standardHeading, ordinary, heading, rewards, legacySection, legacyHeading, legacy };
+    dialog.replaceChildren(standardHeading, ordinary, heading, rewards, legacySection);
+    const view = { standardHeading, ordinary, heading, rewards, legacySection, legacyHeading, legacy };
+    Object.assign(view, GamesChestDialogWindow.mount(dialog, {
+      restoreFocus: () => view.trigger?.focus({ preventScroll: true }),
+    }));
     dialog.addEventListener('close', () => {
       if (dialog.open) return;
       view.previewObserver?.disconnect();
       view.ordinary.replaceChildren();
       view.rewards.replaceChildren();
       view.legacy.replaceChildren();
-      view.trigger?.focus({ preventScroll: true });
       view.onClose?.();
     });
     mounted.set(dialog, view);
@@ -143,13 +131,12 @@
     const view = mounted.get(dialog) ?? mount(dialog);
     view.previewObserver?.disconnect();
     Object.assign(view, { trigger, onClose });
-    const [title, , rewardTitle, close, active, locked, unlocked] = labels();
+    const [title, , rewardTitle, closeLabel, active, locked, unlocked] = labels();
     const number = new Intl.NumberFormat(document.documentElement.lang || 'en');
-    view.title.textContent = title;
+    view.render({ heading: title, closeLabel });
     view.heading.textContent = rewardTitle;
     view.standardHeading.textContent = standardTitles[localeIndex()];
     view.legacyHeading.textContent = legacyTitles[localeIndex()];
-    view.close.setAttribute('aria-label', close);
     const ordinary = new Map(entries.filter(entry => !entry.reward).map(entry => [entry.id, entry]));
     const standard = new Map([...ordinary.values()].map(entry => [catalogueSlot(entry, entries), entry]));
     const rewardEntries = entries.filter(entry => entry.reward &&
@@ -230,8 +217,7 @@
     view.heading.hidden = view.rewards.hidden = !rewards.length;
     view.legacy.replaceChildren(...(showStudio ? [tile(studio)] : []));
     view.legacySection.hidden = !showStudio;
-    dialog.showModal();
-    view.body.scrollTop = 0;
+    view.open();
   }
 
   function frame(src, title, sandbox = false) {
