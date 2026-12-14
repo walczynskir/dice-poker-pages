@@ -23,6 +23,8 @@ dialog.shared-settings:not(.gc-dialog-window)[open] { display: flex; }
   min-block-size: 0;
   overflow: hidden;
 }
+/* Use the shell's content as its flex basis inside an auto-height dialog in WebKit. */
+.shared-settings.gc-dialog-window > .settings-shell { flex: 0 1 auto; }
 .shared-settings:not(.gc-dialog-window) .settings-header {
   box-sizing: border-box;
   display: block;

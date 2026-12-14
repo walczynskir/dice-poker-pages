@@ -137,35 +137,42 @@
     dialog.id = 'gc-welcome';
     dialog.className = 'gc-welcome';
     dialog.translate = false;
-    dialog.setAttribute('aria-labelledby', 'gc-welcome-title');
-    dialog.innerHTML = `<form method="dialog">
-      <div class="gc-welcome-heading">
-        <h2 id="gc-welcome-title"></h2>
-        <button class="gc-dialog-button gc-dialog-close" type="submit"></button>
-      </div>
+    dialog.innerHTML = `
       <div class="gc-welcome-rules"></div>
       <p class="gc-welcome-tips"></p>
       <label class="gc-welcome-opt-out"><input type="checkbox"><span></span></label>
       <p class="gc-welcome-status" role="status"></p>
-      <div class="gc-welcome-actions"><button class="primary gc-dialog-button" type="submit" autofocus></button></div>
-    </form>`;
+      <div class="gc-welcome-actions" data-gc-dialog-footer>
+        <button class="primary gc-dialog-button" type="button"></button>
+      </div>`;
     document.body.append(dialog);
 
     const checkbox = dialog.querySelector('input');
     const rules = dialog.querySelector('.gc-welcome-rules');
     const status = dialog.querySelector('.gc-welcome-status');
+    const action = dialog.querySelector('.gc-welcome-actions button');
     const key = `games-chest-${game}-hide-welcome`;
     const sessionKey = `games-chest-${game}-welcome-shown`;
     let errorLabel;
     let failed = false;
     let opener;
+    const welcomeWindow = GamesChestDialogWindow.mount(dialog, {
+      accentHeader: true,
+      restoreFocus: () => {
+        const source = opener;
+        opener = undefined;
+        onClose?.();
+        source?.focus({ preventScroll: true });
+        document.dispatchEvent(new Event('gc-welcome-close'));
+      },
+    });
 
     function copy() {
       const language = Math.max(0, languages.indexOf(root.lang));
       const [title, skip, close, error, tips] = labels[language].split('|');
       const heading = getTitle?.(languages[language]) ?? title;
       trigger.textContent = heading;
-      dialog.querySelector('h2').textContent = heading;
+      welcomeWindow.render({ heading, closeLabel: close });
       const content = getContent(languages[language]);
       if (typeof content === 'string') {
         const paragraph = document.createElement('p');
@@ -176,8 +183,7 @@
       }
       dialog.querySelector('.gc-welcome-tips').textContent = showTips ? tips.trim() : '';
       dialog.querySelector('label span').textContent = skip;
-      dialog.querySelector('.gc-dialog-close').setAttribute('aria-label', close);
-      dialog.querySelector('.gc-welcome-actions button').textContent = close;
+      action.textContent = close;
       errorLabel = error;
       status.textContent = failed ? errorLabel : '';
     }
@@ -191,12 +197,13 @@
       failed = false;
       checkbox.checked = readPreference();
       copy();
-      dialog.showModal();
+      welcomeWindow.open();
       onOpen?.();
       document.dispatchEvent(new Event('gc-welcome-open'));
     }
 
     trigger.onclick = () => show(trigger);
+    action.onclick = () => dialog.close();
     checkbox.onchange = () => {
       try {
         localStorage.setItem(key, String(checkbox.checked));
@@ -207,13 +214,6 @@
       }
       status.textContent = failed ? errorLabel : '';
     };
-    dialog.addEventListener('close', () => {
-      onClose?.();
-      opener?.focus();
-      opener = undefined;
-      document.dispatchEvent(new Event('gc-welcome-close'));
-    });
-
     copy();
     new MutationObserver(copy).observe(root, { attributes: true, attributeFilter: ['lang'] });
     if (readPreference() || document.querySelector('dialog[open]')) return dialog;
