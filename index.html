@@ -15,7 +15,7 @@
   <link rel="icon" href="dice.svg" type="image/svg+xml">
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-palettes.css?v=0.25.1">
   <link rel="stylesheet" href="vendor/games-chest-ui/dice.css">
-  <link rel="stylesheet" href="game.css?v=1.2.4">
+  <link rel="stylesheet" href="game.css?v=1.2.12">
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-game.css">
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-theme-components.css?v=0.56.1">
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-theme-gallery.css">
@@ -134,7 +134,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.2.11</span>
+    <span id="footer-version" translate="no">v1.2.12</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
@@ -226,34 +226,26 @@
   <a class="all-games game-picker-link" href="https://games-chest.com/" data-text="allGames">Wszystkie gry</a>
 </dialog>
 
-<dialog id="category-picker" class="shared-settings" aria-labelledby="category-title">
-  <form id="category-form" class="settings-shell" method="dialog">
-    <div class="settings-header">
-      <div class="settings-heading">
-        <h2 id="category-title"></h2>
-        <button class="settings-close gc-dialog-button gc-dialog-close" type="button">×</button>
-      </div>
-      <div id="category-dice" role="img" hidden></div>
-    </div>
-    <div class="settings-body">
-      <section id="suggested-category" aria-labelledby="suggested-title" hidden>
-        <h3 id="suggested-title"></h3>
-        <div id="suggested-option" class="category-options"></div>
-      </section>
-      <section id="matching-categories" aria-labelledby="matching-title" hidden>
-        <h3 id="matching-title" data-text="matchingCategories"></h3>
-        <div id="matching-options" class="category-options"></div>
-      </section>
-      <section id="other-categories" aria-labelledby="other-category-title">
-        <h3 id="other-category-title"></h3>
-        <div id="other-options" class="category-options"></div>
-      </section>
-    </div>
-    <div id="category-footer">
-      <p id="category-selection" role="status"></p>
-      <button id="confirm-category" class="gc-dialog-button primary" type="submit" disabled></button>
-    </div>
+<dialog id="category-picker">
+  <form id="category-form" method="dialog">
+    <div id="category-dice" role="img" hidden></div>
+    <section id="suggested-category" aria-labelledby="suggested-title" hidden>
+      <h3 id="suggested-title"></h3>
+      <div id="suggested-option" class="category-options"></div>
+    </section>
+    <section id="matching-categories" aria-labelledby="matching-title" hidden>
+      <h3 id="matching-title" data-text="matchingCategories"></h3>
+      <div id="matching-options" class="category-options"></div>
+    </section>
+    <section id="other-categories" aria-labelledby="other-category-title">
+      <h3 id="other-category-title"></h3>
+      <div id="other-options" class="category-options"></div>
+    </section>
   </form>
+  <div id="category-footer" data-gc-dialog-footer>
+    <p id="category-selection" role="status"></p>
+    <button id="confirm-category" class="gc-dialog-button primary" type="submit" form="category-form" disabled></button>
+  </div>
 </dialog>
 
 <dialog id="settings" class="shared-settings" aria-labelledby="settings-title">
@@ -395,7 +387,7 @@
 <script src="vendor/games-chest-ui/games-chest-menu.js" data-game="dice-poker"></script>
 <script src="vendor/games-chest-ui/shared-footer.js"></script>
 <script src="vendor/games-chest-ui/shared-welcome.js"></script>
-<script type="module" src="app.mjs?v=1.2.8"></script>
+<script type="module" src="app.mjs?v=1.2.12"></script>
 <script defer src="vendor/games-chest-ui/game-install.js"></script>
 <script defer src="vendor/games-chest-ui/game-update.js" data-version-url="version.json"></script>
 </body>

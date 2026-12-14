@@ -405,7 +405,8 @@ h2 { font-size: 1.15rem; }
 .series li { padding-inline-start: .2rem; }
 .series li strong { margin-inline-start: .5em; }
 
-#category-dice { margin-block-start: .5rem; }
+#category-form h3 { margin: 0 0 .4rem; font-size: 1em; }
+#category-dice:not([hidden]) { margin-block-end: .75rem; }
 #category-picker section:not([hidden]) ~ section:not([hidden]) { margin-block-start: 1rem; }
 .category-options {
   display: grid;
@@ -430,18 +431,9 @@ h2 { font-size: 1.15rem; }
   outline-offset: -2px;
 }
 .category-options bdi { font-weight: 750; white-space: nowrap; }
-#category-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: end;
-  gap: .4rem .8rem;
-  padding: .65rem 1rem;
-  border-block-start: 1px solid var(--line);
-  background: var(--paper);
-}
+#category-footer { align-items: center; }
 #category-selection { flex: 1 1 8rem; font-weight: 700; overflow-wrap: anywhere; }
-#category-selection:empty { flex-basis: 0; }
+#category-selection:empty { display: none; }
 
 #new-game .gc-new-game-dialog__body:has(#new-game-options:not([hidden])) {
   gap: .4rem;

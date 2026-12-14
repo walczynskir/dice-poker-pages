@@ -281,7 +281,14 @@ const renderHelp = GamesChestHelpDialog.mount($('help'), {
   restoreFocus: () => GamesChestToolbar.focus($('help-button')),
 })
 bindSettingsDialog($('backup-confirm'), $('backup-import'))
-bindSettingsDialog($('category-picker'), $('choose-category'))
+const categoryPicker = GamesChestDialogWindow.mount($('category-picker'), {
+  accentHeader: true,
+  headingId: 'category-title',
+  restoreFocus: () => {
+    const opener = $('choose-category')
+    if (!opener.hidden && !opener.disabled) opener.focus({ preventScroll: true })
+  },
+})
 
 function refreshAppearance() {
   root.lang = preferences.language
@@ -318,9 +325,7 @@ function refreshAppearance() {
   accessible($('large-text'), t('large'))
   accessible($('contrast'), t('highContrast'))
   renderHelp({ heading: t('help'), closeLabel: t('close') })
-  for (const id of ['backup-confirm', 'category-picker']) {
-    accessible($(id).querySelector('.settings-close'), t('close'))
-  }
+  accessible($('backup-confirm').querySelector('.settings-close'), t('close'))
   gameSettings.render(preferences.language)
   for (const [id, label] of [['game-picker-button', 'games'], ['help-button', 'help'], ['settings-button', 'settings']]) {
     accessible($(id), t(label))
@@ -535,7 +540,7 @@ function openCategoryPicker() {
   if (choosingScore) other.sort(byRarity)
   const suggestionOptions = !matching.length && choosingScore ? other : matching
   const suggested = preferences.suggestCategories ? suggestionOptions.shift() : undefined
-  $('category-title').textContent = t(action)
+  categoryPicker.render({ heading: t(action), closeLabel: t('close') })
   $('category-dice').hidden = !dice.length
   $('category-dice').setAttribute('aria-label', dice.map(formatNumber).join(' · '))
   $('category-dice').replaceChildren(...dice.map(dieFace))
@@ -551,7 +556,7 @@ function openCategoryPicker() {
   $('confirm-category').textContent = t(action === 'declareCategory' ? 'declareCategory' : 'saveScore')
   $('confirm-category').disabled = true
   $('category-selection').textContent = ''
-  $('category-picker').showModal()
+  categoryPicker.open()
 }
 
 function chooseCategory(category) {
