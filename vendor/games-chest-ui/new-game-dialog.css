@@ -12,7 +12,6 @@
   --gc-dialog-window-width: 34rem;
   --gc-dialog-window-max-height: 42rem;
   --gc-dialog-window-inline-padding: var(--gc-new-dialog-pad);
-  --gc-dialog-window-header-padding: clamp(6px, 2.5dvh, 16px);
   --gc-dialog-window-footer-padding: 14px;
 }
 

@@ -1,5 +1,5 @@
 /* Games Chest settings dialog. The palette is supplied by shared-palettes.css. */
-dialog.shared-settings {
+dialog.shared-settings:not(.gc-dialog-window) {
   box-sizing: border-box;
   inline-size: min(560px, calc(100% - 24px));
   max-block-size: min(90dvh, 820px);
@@ -14,7 +14,7 @@ dialog.shared-settings {
   font-size: var(--palette-ui-dialog-size);
   line-height: 1.45;
 }
-dialog.shared-settings[open] { display: flex; }
+dialog.shared-settings:not(.gc-dialog-window)[open] { display: flex; }
 .shared-settings .settings-shell {
   display: flex;
   flex-direction: column;
@@ -23,7 +23,7 @@ dialog.shared-settings[open] { display: flex; }
   min-block-size: 0;
   overflow: hidden;
 }
-.shared-settings .settings-header {
+.shared-settings:not(.gc-dialog-window) .settings-header {
   box-sizing: border-box;
   display: block;
   flex: none;
@@ -56,7 +56,9 @@ dialog.shared-settings[open] { display: flex; }
 }
 .shared-settings .settings-heading button:not(.gc-dialog-close) { font-size: 24px; }
 .shared-settings .settings-summary { margin: 6px 0 0; color: var(--muted); font-size: .9em; }
-.shared-settings .settings-body { min-block-size: 0; padding: 18px 22px; overflow: auto; overscroll-behavior: contain; }
+.shared-settings .gc-dialog-window__header:has(> .settings-summary) { row-gap: 0; }
+.shared-settings .gc-dialog-window__header > .settings-summary { grid-column: 1 / -1; color: inherit; }
+.shared-settings:not(.gc-dialog-window) .settings-body { min-block-size: 0; padding: 18px 22px; overflow: auto; overscroll-behavior: contain; }
 .shared-settings .settings-section { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
 .shared-settings .settings-section + .settings-section { margin-block-start: 20px; }
 .shared-settings section.settings-section { padding-block-start: 18px; border-block-start: 1px solid var(--line); }
@@ -118,7 +120,7 @@ dialog.shared-settings[open] { display: flex; }
 .shared-settings .settings-save-error p { margin: 0 0 8px; font-weight: 600; font-size: .9em; }
 .shared-settings .settings-save-error button { min-block-size: 44px; }
 @media (max-width: 380px) {
-  .shared-settings :is(.settings-header, .settings-body) { padding-inline: 16px; }
+  .shared-settings:not(.gc-dialog-window) :is(.settings-header, .settings-body) { padding-inline: 16px; }
 }
 @media (forced-colors: active) {
   .shared-settings .settings-save-error { border: 2px solid CanvasText; }

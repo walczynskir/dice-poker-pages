@@ -21,7 +21,7 @@ import { mountDiceRenderer } from './vendor/games-chest-ui/die-renderer.mjs'
 import { withPlayerTurnIndicator } from './vendor/games-chest-ui/player-avatar.js'
 import { avatarEditingText, createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js'
 import { mountScorecard } from './vendor/games-chest-ui/scorecard.js'
-import { bindSettingsDialog, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.31.1'
+import { bindSettingsDialog, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.1'
 import { createUndoHistory, renderUndoButtons, undoRedoText } from './vendor/games-chest-ui/shared-undo-redo.js'
 
 const $ = id => document.getElementById(id)
@@ -269,6 +269,7 @@ const updateToolbar = GamesChestToolbar.mount($('toolbar'))
 $('game-picker').addEventListener('close', () => GamesChestToolbar.focus($('game-picker-button')))
 
 const gameSettings = mountSettingsDialog($('settings'), {
+  sharedWindow: true,
   opener: $('settings-button'),
   restoreFocus: () => GamesChestToolbar.focus($('settings-button')),
 });
@@ -317,7 +318,7 @@ function refreshAppearance() {
   accessible($('large-text'), t('large'))
   accessible($('contrast'), t('highContrast'))
   renderHelp({ heading: t('help'), closeLabel: t('close') })
-  for (const id of ['settings', 'backup-confirm', 'category-picker']) {
+  for (const id of ['backup-confirm', 'category-picker']) {
     accessible($(id).querySelector('.settings-close'), t('close'))
   }
   gameSettings.render(preferences.language)

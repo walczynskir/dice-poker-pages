@@ -16,7 +16,10 @@ export function bindSettingsDialog(dialog, opener, {
 } = {}) {
   dialog.querySelector('.settings-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', restoreFocus);
-  if (!bindInfo) return;
+  if (bindInfo) bindSettingsInfo(dialog);
+}
+
+function bindSettingsInfo(dialog) {
   dialog.querySelectorAll('.setting-info').forEach(button => {
     const description = dialog.ownerDocument.getElementById(button.getAttribute('aria-controls'));
     if (!description) return;
@@ -106,12 +109,14 @@ function fitSettingsSelects(dialog, body) {
   return refresh;
 }
 
-export function mountSettingsDialog(dialog, { opener, onOpen, restoreFocus, bindInfo, undoRedo, backupScope }) {
+export function mountSettingsDialog(dialog, {
+  opener, onOpen, restoreFocus = () => opener.focus({ preventScroll: true }),
+  bindInfo = true, undoRedo, backupScope, sharedWindow = false
+}) {
   const body = dialog.querySelector('.settings-body');
   const undo = body.querySelector('[data-gc-settings-undo]');
   const backupSection = body.querySelector('[data-gc-settings-backup]');
   const retry = body.querySelector('[data-gc-settings-retry]');
-  const get = selector => dialog.querySelector(selector);
   const existingError = body.querySelector('.settings-save-error');
   const saveError = existingError ?? dialog.ownerDocument.createElement(retry ? 'div' : 'p');
   let saveErrorMessage = existingError?.querySelector('[data-gc-settings-error-text]');
@@ -160,7 +165,19 @@ export function mountSettingsDialog(dialog, { opener, onOpen, restoreFocus, bind
   }
 
   const refreshSelects = fitSettingsSelects(dialog, body);
-  bindSettingsDialog(dialog, opener, { restoreFocus, bindInfo });
+  const heading = dialog.querySelector(sharedWindow ? '.settings-header > h2' : '.settings-heading h2');
+  let closeButton;
+  if (sharedWindow) {
+    closeButton = GamesChestDialogWindow.bind(dialog, {
+      header: dialog.querySelector('.settings-header'), accentHeader: true, restoreFocus
+    });
+    closeButton.autofocus = true;
+    body.classList.add('gc-dialog-window__body');
+    if (bindInfo) bindSettingsInfo(dialog);
+  } else {
+    closeButton = dialog.querySelector('.settings-close');
+    bindSettingsDialog(dialog, opener, { restoreFocus, bindInfo });
+  }
   opener.addEventListener('click', () => {
     if (dialog.open) return;
     if (!existingError) saveError.hidden = true;
@@ -173,9 +190,8 @@ export function mountSettingsDialog(dialog, { opener, onOpen, restoreFocus, bind
     backup,
     render(language) {
       const [title, close, undoLabel, timing, info, backupTitle, exportLabel, importLabel, error] = copy[language] ?? copy.en;
-      const heading = get('.settings-heading h2');
       if (heading.textContent !== title) heading.textContent = title;
-      get('.settings-close').setAttribute('aria-label', close);
+      closeButton.setAttribute('aria-label', close);
       opener.setAttribute('aria-label', title);
       if (saveErrorMessage && saveErrorMessage.textContent !== error) saveErrorMessage.textContent = error;
       if (undoInput) {
