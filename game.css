@@ -87,15 +87,7 @@ h2 { font-size: 1.15rem; }
 .table-heading { margin-block-end: .85rem; }
 #round-rule { color: var(--muted); margin-block-start: .25rem; }
 #table {
-  --avatar-size: clamp(36px, 10vw, 48px);
   --status-padding: .2rem;
-  container: dice-table / inline-size;
-  display: grid;
-  justify-items: center;
-  padding: .8rem .35rem;
-  border: 2px solid var(--line);
-  border-radius: 18px;
-  text-align: center;
 }
 #table:has(#roll:not(:disabled, [hidden])) { cursor: pointer; }
 #table.gc-theme-scene-table {
@@ -160,22 +152,6 @@ h2 { font-size: 1.15rem; }
 #table + .table-actions {
   min-block-size: 44px;
   margin-block-start: .45rem;
-}
-.table-play-area {
-  --seat-width: clamp(3.3rem, 13cqw, 5.5rem);
-  --felt-width: min(calc(100cqw - var(--seat-width)), 510px);
-  --felt-min-height: calc(192px + 2.5rem);
-  --felt-height: clamp(var(--felt-min-height), calc(var(--felt-width) / 1.4), 260px);
-  --top-seat-gap: .4rem;
-  --turn-heading-height: 2.05rem;
-  --gc-table-side: var(--seat-width);
-  --gc-table-rows:
-    [table-top] calc(var(--avatar-size) + var(--top-seat-gap))
-    [table-top-end] var(--turn-heading-height)
-    [table-play] var(--felt-height)
-    [table-bottom] calc(var(--avatar-size) + 2.2rem) [table-end];
-  gap: .35rem;
-  inline-size: 100%;
 }
 .table-players {
   --poker-seat-left: table-start / table-center-start;
@@ -244,7 +220,7 @@ h2 { font-size: 1.15rem; }
 #table-players .player-avatar-button { pointer-events: auto; }
 .table-players strong { min-inline-size: 0; max-inline-size: 100%; }
 .table-player-name-short { display: none; }
-@container dice-table (inline-size < 30rem) {
+@container gc-dice-table (inline-size < 30rem) {
   .table-players > li:not(:first-child) .table-player-name-full {
     position: absolute;
     inline-size: 1px;
@@ -260,42 +236,6 @@ h2 { font-size: 1.15rem; }
     white-space: nowrap;
   }
 }
-.table-dice.gc-theme-felt {
-  grid-area: 3 / 1 / 4 / -1;
-  justify-self: center;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto minmax(0, 1fr);
-  inline-size: var(--felt-width);
-  block-size: var(--felt-height);
-  min-inline-size: 0;
-  padding: .3rem calc(var(--seat-width) / 2 + .25rem);
-}
-.table-dice.gc-theme-felt,
-.poker-theme-preview .poker-theme-preview__felt { border-radius: 49% / 36%; }
-.table-dice .die-button {
-  --die-size: clamp(32px, calc(13cqw + 4px), 51px);
-  min-inline-size: 44px;
-  min-block-size: 44px;
-}
-.table-dice #held-dice .die-button { --die-size: 38px; }
-.table-dice .die-cube {
-  inset: 50% auto auto 50%;
-  translate: -50% -50%;
-  inline-size: calc(var(--die-size) - 7px);
-  block-size: calc(var(--die-size) - 7px);
-}
-.held-zone {
-  justify-self: center;
-  inline-size: max(188px, calc(100% + var(--seat-width)));
-  max-inline-size: 100cqw;
-  padding: .1rem .15rem .25rem;
-  border-block-end: 1px solid var(--gc-theme-panel-line);
-}
-.held-zone > p { font-size: .82em; font-weight: 650; }
-#held-dice { gap: 2px; min-block-size: 44px; }
-.roll-zone { display: grid; grid-template-rows: minmax(0, 1fr); }
-#roll, #dice { grid-area: 1 / 1; }
 #roll {
   display: grid;
   place-items: center;
@@ -316,7 +256,7 @@ h2 { font-size: 1.15rem; }
   overflow: hidden;
   white-space: nowrap;
 }
-#dice { block-size: 100%; pointer-events: none; }
+#dice { pointer-events: none; }
 #dice .die-button { pointer-events: auto; }
 :root[data-gc-palette="classic"] #table { color: var(--palette-primary-ink); }
 :root[data-gc-palette="classic"] #table button:focus-visible { outline-color: var(--palette-primary-ink); }

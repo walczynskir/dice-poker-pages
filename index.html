@@ -15,8 +15,8 @@
   <link rel="icon" href="dice.svg" type="image/svg+xml">
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-palettes.css?v=0.25.1">
   <link rel="stylesheet" href="vendor/games-chest-ui/dice.css">
-  <link rel="stylesheet" href="vendor/games-chest-ui/dice-table.css?v=0.68.0">
-  <link rel="stylesheet" href="game.css?v=1.2.24">
+  <link rel="stylesheet" href="vendor/games-chest-ui/dice-table.css?v=0.69.5">
+  <link rel="stylesheet" href="game.css?v=1.2.25">
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-game.css">
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-theme-components.css?v=0.69.4">
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-theme-gallery.css?v=0.69.4">
@@ -82,19 +82,19 @@
         <h1 id="round-name">Pojedyncza partia</h1>
         <p id="round-rule"></p>
       </div>
-      <div id="table" class="gc-theme-table">
-        <div class="table-play-area" data-gc-dice-table>
+      <div id="table" class="gc-theme-table" data-gc-table-frame>
+        <div class="table-play-area" data-gc-dice-table data-gc-table-oval>
           <ul id="table-players" class="table-players" role="list" aria-label="Gracze przy stole" data-gc-table-seats></ul>
           <div id="turn-heading" class="turn-heading">
             <p id="turn-counter" aria-live="polite" tabindex="-1"></p>
             <p id="opponent-result" role="status"></p>
           </div>
-          <div class="table-dice gc-theme-panel gc-theme-felt">
-            <div class="held-zone">
+          <div class="table-dice gc-theme-panel gc-theme-felt" data-gc-table-felt>
+            <div data-gc-table-held>
               <p id="held-dice-label" data-text="heldDice">Odłożone kości</p>
               <div id="held-dice" role="group" aria-labelledby="held-dice-label"></div>
             </div>
-            <div class="roll-zone">
+            <div class="roll-zone" data-gc-table-roll>
               <button id="roll" type="button"><span>Rzuć kości</span></button>
               <div id="dice" class="dice-rack" role="group"></div>
             </div>
@@ -135,7 +135,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.2.24</span>
+    <span id="footer-version" translate="no">v1.2.25</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
@@ -379,7 +379,7 @@
 <script src="vendor/games-chest-ui/games-chest-menu.js?v=0.63.0" data-game="dice-poker"></script>
 <script src="vendor/games-chest-ui/shared-footer.js"></script>
 <script src="vendor/games-chest-ui/shared-welcome.js?v=0.65.0"></script>
-<script type="module" src="app.mjs?v=1.2.24"></script>
+<script type="module" src="app.mjs?v=1.2.25"></script>
 <script defer src="vendor/games-chest-ui/game-install.js"></script>
 <script defer src="vendor/games-chest-ui/game-update.js" data-version-url="version.json"></script>
 </body>

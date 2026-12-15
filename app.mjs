@@ -217,6 +217,7 @@ function themePreview({ id }) {
   const scene = make('span', undefined, 'poker-theme-preview gc-theme-preview-scene')
   scene.dataset.gcPalette = id
   const felt = make('span', undefined, 'poker-theme-preview__felt gc-theme-panel gc-theme-felt')
+  felt.setAttribute('data-gc-table-felt', '')
   const rack = make('span', undefined, 'poker-theme-preview__dice')
   const dice = previewDice.map(({ value, ...pose }) => {
     const die = make('span', undefined, 'die-button')

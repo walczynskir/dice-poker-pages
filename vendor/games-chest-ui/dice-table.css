@@ -1,4 +1,4 @@
-/* The games supply their own row heights and content for each place. */
+/* Games can opt into the oval table or supply their own geometry. */
 [data-gc-dice-table] {
   display: grid;
   grid-template-columns:
@@ -63,6 +63,83 @@
 [data-gc-dice-table]:where([data-player-count="2"]) > [data-gc-table-center] {
   grid-column: table-start / table-end;
 }
+
+[data-gc-table-frame] {
+  --avatar-size: clamp(36px, 10vw, 48px);
+  container: gc-dice-table / inline-size;
+  display: grid;
+  justify-items: center;
+  padding: .8rem .35rem;
+  border: 2px solid var(--palette-line);
+  border-radius: 18px;
+  text-align: center;
+}
+
+[data-gc-table-oval] {
+  --seat-width: clamp(3.3rem, 13cqw, 5.5rem);
+  --felt-width: min(calc(100cqw - var(--seat-width)), 510px);
+  --felt-min-height: calc(192px + 2.5rem);
+  --felt-height: clamp(var(--felt-min-height), calc(var(--felt-width) / 1.4), 260px);
+  --top-seat-gap: .4rem;
+  --turn-heading-height: 2.05rem;
+  --gc-table-side: var(--seat-width);
+  --gc-table-rows:
+    [table-top] calc(var(--avatar-size) + var(--top-seat-gap))
+    [table-top-end] var(--turn-heading-height)
+    [table-play] var(--felt-height)
+    [table-bottom] calc(var(--avatar-size) + 2.2rem) [table-end];
+  gap: .35rem;
+  inline-size: 100%;
+}
+
+[data-gc-table-oval] > [data-gc-table-felt] {
+  grid-area: table-play / table-start / table-bottom / table-end;
+  justify-self: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  inline-size: var(--felt-width);
+  block-size: var(--felt-height);
+  min-inline-size: 0;
+  padding: .3rem calc(var(--seat-width) / 2 + .25rem);
+}
+
+[data-gc-table-felt].gc-theme-felt { border-radius: 49% / 36%; }
+
+[data-gc-table-roll] {
+  grid-row: 2;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+[data-gc-table-roll] > :is(button, .dice-rack) { grid-area: 1 / 1; }
+[data-gc-table-roll] > .dice-rack { block-size: 100%; }
+
+[data-gc-table-oval] [data-gc-table-felt] .die-button {
+  --die-size: clamp(32px, calc(13cqw + 4px), 51px);
+  min-inline-size: 44px;
+  min-block-size: 44px;
+}
+
+[data-gc-table-oval] [data-gc-table-held] .die-button { --die-size: 38px; }
+
+[data-gc-table-oval] [data-gc-table-felt] .die-cube {
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  inline-size: calc(var(--die-size) - 7px);
+  block-size: calc(var(--die-size) - 7px);
+}
+
+[data-gc-table-held] {
+  justify-self: center;
+  inline-size: max(188px, calc(100% + var(--seat-width)));
+  max-inline-size: 100cqw;
+  padding: .1rem .15rem .25rem;
+  border-block-end: 1px solid var(--gc-theme-panel-line);
+}
+
+[data-gc-table-held] > p { font-size: .82em; font-weight: 650; }
+[data-gc-table-held] > .dice-held-rack { gap: 2px; min-block-size: 44px; }
 
 @container gc-dice-table (width < 36rem) {
   [data-gc-dice-table][data-gc-table-responsive] {
