@@ -113,6 +113,13 @@ const formatNumber = value => new Intl.NumberFormat(preferences.language).format
 const defaultPlayerName = index => index ? t('computer', { n: formatNumber(index) }) : t('you')
 const playerName = index => preferences.names[index] || defaultPlayerName(index)
 const seatAvatars = ['artist', 'robot', 'astronaut', 'detective', 'dragon']
+// Seat indices follow the engine's turn order, starting at the bottom of the table.
+const seatsByPlayerCount = {
+  2: ['bottom', 'top'],
+  3: ['bottom', 'left', 'right'],
+  4: ['bottom', 'left', 'top', 'right'],
+  5: ['bottom', 'left', 'top-left', 'top-right', 'right'],
+}
 const avatarLabels = {
   Anuluj: 'cancel', Zamknij: 'close', Zapisz: 'save',
   'Nie udało się zapisać ustawień.': 'saveError',
@@ -766,8 +773,9 @@ function renderSeats(players, moves, active) {
   const list = $('table-players')
   if (list.childElementCount !== players.length) {
     list.parentElement.dataset.playerCount = players.length
-    list.replaceChildren(...players.map((_, index) => {
+    list.replaceChildren(...seatsByPlayerCount[players.length].map((position, index) => {
       const seat = make('li')
+      seat.dataset.seat = position
       const name = make('strong')
       const compact = make('span', undefined, 'table-player-name-short')
       compact.setAttribute('aria-hidden', 'true')
