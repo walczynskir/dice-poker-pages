@@ -21,7 +21,7 @@ import { mountDiceRenderer } from './vendor/games-chest-ui/die-renderer.mjs'
 import { withPlayerTurnIndicator } from './vendor/games-chest-ui/player-avatar.js'
 import { avatarEditingText, createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js'
 import { mountScorecard } from './vendor/games-chest-ui/scorecard.js'
-import { bindSettingsDialog, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.1'
+import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.1'
 import { createUndoHistory, renderUndoButtons, undoRedoText } from './vendor/games-chest-ui/shared-undo-redo.js'
 
 const $ = id => document.getElementById(id)
@@ -274,7 +274,10 @@ const renderHelp = GamesChestHelpDialog.mount($('help'), {
   opener: $('help-button'),
   restoreFocus: () => GamesChestToolbar.focus($('help-button')),
 })
-bindSettingsDialog($('backup-confirm'), $('backup-import'))
+const backupDialog = $('backup-confirm')
+const openBackupConfirmation = GamesChestDialogWindow.mountConfirmation(backupDialog, {
+  beforeConfirm: applyBackup,
+})
 const categoryPicker = GamesChestDialogWindow.mount($('category-picker'), {
   accentHeader: true,
   headingId: 'category-title',
@@ -319,7 +322,6 @@ function refreshAppearance() {
   accessible($('large-text'), t('large'))
   accessible($('contrast'), t('highContrast'))
   renderHelp({ heading: t('help'), closeLabel: t('close') })
-  accessible($('backup-confirm').querySelector('.settings-close'), t('close'))
   gameSettings.render(preferences.language)
   for (const [id, label] of [['game-picker-button', 'games'], ['help-button', 'help'], ['settings-button', 'settings']]) {
     accessible($(id), t(label))
@@ -973,12 +975,15 @@ async function prepareBackup(file) {
   status.textContent = ''
   try {
     if (file.size > GamesChestBackup.maxBytes) throw new RangeError()
-    pendingBackup = readBackup(await file.text())
-    if (!$('settings').open) return
-    const count = Object.keys(pendingBackup.results).length
+    const imported = readBackup(await file.text())
+    if (!$('settings').open || backupDialog.open) return
+    pendingBackup = imported
+    const count = Object.keys(imported.results).length
     $('backup-preview').textContent = t('backupPreview', { count: formatNumber(count) })
-    $('backup-error').textContent = ''
-    $('backup-confirm').showModal()
+    const error = $('backup-error')
+    error.textContent = ''
+    error.hidden = true
+    openBackupConfirmation({ opener: $('backup-import'), heading: t('backupImport'), closeLabel: t('close') })
   } catch (error) {
     status.textContent = t(({ game: 'backupGame', version: 'backupVersion' })[error.code] ?? 'backupError')
   }
@@ -986,7 +991,7 @@ async function prepareBackup(file) {
 
 function applyBackup() {
   const imported = pendingBackup
-  if (!imported) return
+  if (!imported) return false
   const nextResults = combineResults(combineResults(read(resultKey) ?? {}, results), imported.results)
   const nextUnlocked = earnedThemes(themeRewardProgress(nextResults), [
     ...unlockedThemes, ...savedUnlocks(), ...imported.unlockedThemes,
@@ -1022,16 +1027,18 @@ function applyBackup() {
         else localStorage.setItem(key, previous)
       } catch {}
     }
-    $('backup-error').textContent = t('saveError')
-    return
+    const error = $('backup-error')
+    error.hidden = false
+    error.textContent = t('saveError')
+    return false
   }
   Object.assign(preferences, nextPreferences)
   results = nextResults
   unlockedThemes = nextUnlocked
   refreshAppearance()
   render()
-  $('backup-confirm').close()
   $('backup-status').textContent = t('backupDone')
+  return true
 }
 
 function updateFullscreen() {
@@ -1149,8 +1156,9 @@ $('backup-file').addEventListener('change', event => {
   event.target.value = ''
   prepareBackup(file)
 })
-$('backup-restore').addEventListener('click', applyBackup)
-$('backup-confirm').addEventListener('close', () => { pendingBackup = undefined })
+backupDialog.addEventListener('close', () => {
+  if (!backupDialog.open) pendingBackup = undefined
+})
 document.addEventListener('gc-welcome-close', () => {
   if (!$('settings').open) focusTurnAction()
 })

@@ -135,7 +135,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.2.22</span>
+    <span id="footer-version" translate="no">v1.2.23</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
@@ -358,17 +358,12 @@
         <div id="trend-levels"></div>
       </section>
     </dialog>
-<dialog id="backup-confirm" class="shared-settings" aria-labelledby="backup-confirm-title">
-  <div class="settings-shell">
-    <div class="settings-header"><div class="settings-heading"><h2 id="backup-confirm-title" data-text="backupImport"></h2><button class="settings-close gc-dialog-button gc-dialog-close" type="button">×</button></div></div>
-    <form class="settings-body" method="dialog">
-      <p id="backup-preview"></p>
-      <p id="backup-error" role="alert"></p>
-      <div class="backup-actions">
-        <button class="gc-dialog-button" value="cancel" data-text="cancel" autofocus></button>
-        <button id="backup-restore" class="gc-dialog-button primary" type="button" data-text="backupRestore"></button>
-      </div>
-    </form>
+<dialog id="backup-confirm">
+  <p id="backup-preview" data-gc-confirmation-description></p>
+  <p id="backup-error" role="alert" hidden></p>
+  <div data-gc-dialog-footer>
+    <button class="gc-dialog-button" type="button" data-text="cancel" data-gc-confirmation-cancel></button>
+    <button id="backup-restore" class="gc-dialog-button primary" type="button" data-text="backupRestore" data-gc-confirmation-accept></button>
   </div>
 </dialog>
 <dialog id="theme-gallery"></dialog>
@@ -384,7 +379,7 @@
 <script src="vendor/games-chest-ui/games-chest-menu.js?v=0.63.0" data-game="dice-poker"></script>
 <script src="vendor/games-chest-ui/shared-footer.js"></script>
 <script src="vendor/games-chest-ui/shared-welcome.js?v=0.65.0"></script>
-<script type="module" src="app.mjs?v=1.2.20"></script>
+<script type="module" src="app.mjs?v=1.2.23"></script>
 <script defer src="vendor/games-chest-ui/game-install.js"></script>
 <script defer src="vendor/games-chest-ui/game-update.js" data-version-url="version.json"></script>
 </body>
