@@ -241,6 +241,8 @@ dialog.gc-theme-gallery .gc-gallery-grid > li > .gc-gallery-tile:focus-visible {
   border: 0;
   transform-origin: top left;
   transform: scale(tan(atan2(100cqw, 720px)));
+  /* WebKit can resolve the trigonometric expression to a negative scale. */
+  transform: scale(calc(100cqw / 720px));
 }
 .gc-gallery-preview > :is(.theme-preview, .theme-thumbnail) { width: 100%; height: 100%; min-height: 0; }
 .gc-gallery-sample {

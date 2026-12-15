@@ -448,18 +448,10 @@ h2 { font-size: 1.15rem; }
 .credits > * + * { margin-block-start: .85rem; }
 
 .poker-theme-preview {
-  --gc-theme-surface: var(--palette-wash);
-  --gc-theme-panel: var(--palette-panel);
-  --gc-theme-panel-line: color-mix(in srgb, var(--gc-theme-panel) 45%, white);
   --poker-die-paper: var(--palette-paper);
   --poker-die-ink: var(--palette-ink);
   display: grid;
   padding: 8% 13%;
-}
-.poker-theme-preview[data-gc-palette="classic"] { --gc-theme-surface: var(--palette-felt); }
-.poker-theme-preview[data-gc-palette="ukraine"] {
-  --gc-theme-panel: var(--palette-ink);
-  --gc-theme-panel-line: var(--palette-accent);
 }
 .poker-theme-preview__felt::before { inset: 4px; }
 .poker-theme-preview__dice {

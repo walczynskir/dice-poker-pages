@@ -6,12 +6,12 @@
   max-inline-size: 100%;
 }
 
-:is(:where([aria-current="true"]) > .gc-player-turn-avatar, [data-gc-player-turn-indicator]:where([aria-current="true"], [data-winner])) {
+:is(:where([aria-current="true"], [data-winner]) > .gc-player-turn-avatar, [data-gc-player-turn-indicator]:where([aria-current="true"], [data-winner])) {
   --gc-player-turn-accent: var(--palette-primary-bg, CanvasText);
   --gc-player-turn-ink: var(--palette-primary-ink, Canvas);
 }
 
-:where([aria-current="true"]) > .gc-player-turn-avatar::before {
+:where([aria-current="true"], [data-winner]) > .gc-player-turn-avatar::before {
   content: '';
   position: absolute;
   z-index: -1;
@@ -22,7 +22,7 @@
   pointer-events: none;
 }
 
-:is(:where([aria-current="true"]) > .gc-player-turn-avatar, [data-gc-player-turn-indicator]:where([aria-current="true"], [data-winner]))::after {
+:is(:where([aria-current="true"], [data-winner]) > .gc-player-turn-avatar, [data-gc-player-turn-indicator]:where([aria-current="true"], [data-winner]))::after {
   content: '';
   position: absolute;
   z-index: 9;
@@ -40,13 +40,13 @@
 }
 
 @media (forced-colors: active) {
-  :is(:where([aria-current="true"]) > .gc-player-turn-avatar, [data-gc-player-turn-indicator]:where([aria-current="true"], [data-winner])) {
+  :is(:where([aria-current="true"], [data-winner]) > .gc-player-turn-avatar, [data-gc-player-turn-indicator]:where([aria-current="true"], [data-winner])) {
     --gc-player-turn-accent: Highlight;
     --gc-player-turn-ink: HighlightText;
   }
 
-  :where([aria-current="true"]) > .gc-player-turn-avatar::before,
-  :is(:where([aria-current="true"]) > .gc-player-turn-avatar, [data-gc-player-turn-indicator]:where([aria-current="true"], [data-winner]))::after {
+  :where([aria-current="true"], [data-winner]) > .gc-player-turn-avatar::before,
+  :is(:where([aria-current="true"], [data-winner]) > .gc-player-turn-avatar, [data-gc-player-turn-indicator]:where([aria-current="true"], [data-winner]))::after {
     forced-color-adjust: none;
   }
 }
