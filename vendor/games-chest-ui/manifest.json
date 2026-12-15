@@ -1,8 +1,8 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "0.69.1",
-  "revision": "74a1d6c6083a1641584a022c8b28c02f85ecf7fe",
+  "version": "0.69.4",
+  "revision": "473e0db3c6fbc9fd06a02646983aaf5a6e9997e8",
   "game": "dice-poker",
   "modules": [
     "backup",
@@ -91,8 +91,8 @@
     "shared-settings.css": "8c3f6f7de194f489ba639e66d6da4902f8670a4f24c8d8597358d5ce421389d4",
     "shared-settings.js": "e5907a492a2f3724da1d13d315ba6a0bf25a0a19a4f4bb9a04ab1cc6b96558dc",
     "shared-theme-components.css": "4760f5af1f56c4e7b519a94e1af3c040084505bdbb4a32074f9eb661199e0dd9",
-    "shared-theme-gallery.css": "10da620a20f23b63ecade51173f4f81b9b24d68023cffd5ee53a3a169311fde6",
-    "shared-theme-gallery.js": "1cbe070bc8e7df4213668585ffc2899e90bc501065e047c63c1f069014399748",
+    "shared-theme-gallery.css": "aa5abae013eb1c9b9b0091e53553303d7868d55da4fda65dba83cd4e415aa052",
+    "shared-theme-gallery.js": "8673eb6b64408fa7c9aba179599cc5dfc57e5bf4971dcf15ac499908276f0364",
     "shared-undo-redo.css": "85961299ee3ebd6e690deb25653012ee687d9ab8846bc5d4e0d4c221becf7e1a",
     "shared-undo-redo.js": "cdb5c45db3a52c55105016ba26e92ca8507de611395fefe4b484a7e70b71d09b",
     "shared-victory.css": "374f79ff3eaac0af819afe540939c22560d75a5553671aaca34e3f03952c4934",

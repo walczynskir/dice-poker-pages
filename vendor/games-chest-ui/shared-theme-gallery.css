@@ -214,6 +214,22 @@ dialog.gc-theme-gallery .gc-gallery-grid > li > .gc-gallery-tile:focus-visible {
 .gc-gallery-tile-name { text-align: center; }
 .gc-gallery-details { display: grid; gap: 2px; min-inline-size: 0; color: var(--gc-gallery-muted); }
 .gc-gallery-details progress { width: 80%; height: .55em; margin-inline: auto; accent-color: var(--gc-gallery-selected); }
+.gc-gallery-standard-preview {
+  display: grid;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.gc-gallery-standard-preview::before {
+  content: "";
+  block-size: clamp(12px, 13cqi, 24px);
+  box-shadow: inset 0 -1px var(--palette-header-line);
+  background: var(--palette-header-bg);
+}
+.gc-gallery-standard-preview > .gc-gallery-preview {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
 .gc-gallery-preview {
   display: grid;
   position: relative;

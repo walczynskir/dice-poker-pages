@@ -177,6 +177,13 @@
       const miniature = text('span', '', 'gc-gallery-preview');
       miniature.setAttribute('aria-hidden', 'true');
       miniature.dataset.gcPalette = slot;
+      let visual = miniature;
+      if (!entry.reward && standardIds.includes(slot)) {
+        visual = text('span', '', 'gc-gallery-standard-preview');
+        visual.setAttribute('aria-hidden', 'true');
+        visual.dataset.gcPalette = slot;
+        visual.append(miniature);
+      }
       const sample = preview(entry);
       if (observer && sample instanceof HTMLIFrameElement) {
         miniature.dataset.gcPreviewPending = '';
@@ -186,7 +193,7 @@
         miniature.append(sample);
       }
       const name = (entry.reward ? fullScenic : fullStandard) ? catalogue.name(slot) : entry.label;
-      button.append(miniature, text('strong', name, 'gc-gallery-tile-name'));
+      button.append(visual, text('strong', name, 'gc-gallery-tile-name'));
       if (entry.reward && isLocked) {
         const { count, goal, description, extra } = entry.reward;
         const detail = text('small', locked, 'gc-gallery-details');
