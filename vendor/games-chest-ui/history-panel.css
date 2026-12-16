@@ -78,12 +78,39 @@
   margin-block-end: var(--gc-page-section-gap);
 }
 
-.gc-game-page:not([data-gc-page-fullscreen]) [data-gc-page-rail] >
-  [data-gc-game-panel]:has(+ [data-gc-history-joined]),
-.gc-game-page:not([data-gc-page-fullscreen]) .gc-game-page__main >
-  [data-gc-page-rail]:has(+ [data-gc-history-joined]) > [data-gc-page-part="board"],
-.gc-game-page:not([data-gc-page-fullscreen]) .gc-game-page__main >
-  [data-gc-page-part="board"]:has(+ [data-gc-history-joined]) {
+/* Reserve the measured bar once, including wrapped labels and safe-area padding.
+   A side rail is part of the toolbar, outside the bottom join. */
+.gc-game-page[data-gc-page-fullscreen] > .gc-game-page__main:has([data-gc-history-joined]:not([data-gc-history-rail])) {
+  --gc-page-fullscreen-rows: auto minmax(0, 1fr);
+  flex: none;
+  block-size: 100dvh;
+  padding-block-end: var(--gc-history-bar-size, calc(44px + env(safe-area-inset-bottom)));
+}
+
+/* The toolbar and board can also share a single grid cell, with the bar
+   immediately after the rail or nested inside it. */
+.gc-game-page[data-gc-page-fullscreen] > .gc-game-page__main:has([data-gc-page-rail]):has([data-gc-history-joined]:not([data-gc-history-rail])) {
+  --gc-page-fullscreen-rows: minmax(0, 1fr);
+}
+
+[data-gc-page-fullscreen] [data-gc-page-rail]:has(> [data-gc-history-joined]:not([data-gc-history-rail])) {
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+[data-gc-page-fullscreen] [data-gc-page-rail]:has(+ [data-gc-history-joined]) {
+  grid-template-rows: auto minmax(0, 1fr);
+  min-block-size: 0;
+}
+
+.gc-game-page [data-gc-page-rail] >
+  [data-gc-game-panel]:has(+ [data-gc-history-joined]:not([data-gc-history-rail])),
+.gc-game-page .gc-game-page__main >
+  [data-gc-page-rail]:has(+ [data-gc-history-joined]:not([data-gc-history-rail])) > [data-gc-page-part="board"],
+.gc-game-page .gc-game-page__main >
+  [data-gc-page-part="board"]:has(+ [data-gc-history-joined]:not([data-gc-history-rail])) {
+  min-block-size: 0;
+  align-self: stretch;
   border-end-start-radius: 0;
   border-end-end-radius: 0;
   border-block-end-width: 0;
