@@ -436,11 +436,6 @@ h2 { font-size: 1.15rem; }
   --die-edge-light: color-mix(in srgb, var(--poker-die-paper, var(--palette-paper)) 50%, white);
 }
 
-[data-gc-page-fullscreen] > #game {
-  padding-block-end: var(--gc-history-bar-size, 44px);
-}
-#game[data-fullscreen-layout] .play-layout { gap: .3rem; min-block-size: 0; }
-#game[data-fullscreen-layout="portrait"] .play-layout { display: grid; align-content: safe center; }
 #game[data-fullscreen-layout] .table-panel { padding-block: .25rem; }
 #game[data-fullscreen-layout] .table-heading {
   display: flex;

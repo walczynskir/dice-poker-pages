@@ -1,8 +1,8 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "0.78.0",
-  "revision": "6e5d2373f26dca9d5cfb8bbcf5447f417e5f80da",
+  "version": "0.78.1",
+  "revision": "04e3413571ae127a5333d99688f1bc5d137c41c1",
   "game": "dice-poker",
   "modules": [
     "backup",
@@ -118,7 +118,7 @@
     "dice-motion.mjs": "c8e9f671e89d3a41013e31147c4daf9f1acf6ab8a8ba3cb9a9605a813b9dd7e2",
     "die-renderer.mjs": "2d69a7840dc5d3aa3112e22ea5064dfde7f02cfb110d5034e7c7277a810f1336",
     "dice.css": "1a83ae9b00efb8fd3c19d11224faac66e36ae1c899456060326f37613750deb7",
-    "dice-table.css": "b2f74668492a2a766c623c8a2bd9d28efbdc140e3d1948e2e613793fe8341c8e",
+    "dice-table.css": "0aee1f1ef88c0601757356406a445cf004bc4c7b6b3f876dfff335cc623563e2",
     "player-avatar.js": "767d60ef0890a7ec71a7a0d0938794e69b4ae68f4b561a6c3fd4108af574811f",
     "player-avatar.css": "e4588e49d9cb9aa778751049722419402887b931f7dbbd542a92c7b8b5957d58",
     "game-page.js": "79eb451f20914194459710915536140f038aa50114772c655a3f6cb32d4447ef",
