@@ -1,8 +1,8 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "0.78.2",
-  "revision": "abf5b49489a5b54a7ed2294f334583bcfa81719e",
+  "version": "0.79.1",
+  "revision": "2cf0f0b9f89783cada9ffda19e0d1af4ffaf2c61",
   "game": "dice-poker",
   "modules": [
     "backup",
@@ -112,8 +112,8 @@
     "new-game-dialog.css": "e07f5bfa88bf746557f56aa221109e81f0ea1afba5bb8eb5606082ec014d9ff7",
     "new-game-dialog.js": "cc189adfdfcb25b05929897e2b2d15ba8529eccba04b7291591d5794738653d2",
     "dialog-buttons.css": "8c9816a41e11e803a64366bb752da2ac8ed0ab870e1deb8b17d47dbed49bc6a6",
-    "scorecard.css": "cf7a710a548144f544c6129b94f68acb0e2272903b00b348099f6ace3eaecea2",
-    "scorecard.js": "ca6dc6ad264a2d99fc62c12be50e0cb459deb05010e7d6b7f6af22f1b3030012",
+    "scorecard.css": "676d2fab10239ef3967887d931170a7811e2223d737880d0076f8284819a27d5",
+    "scorecard.js": "8eecb7b8f62172c3dc8b0b374948e3c997d7d65e5cc3d2f8f47b8d5bd300ad9a",
     "dice-view.mjs": "d4d9ebabc6a0a732c4d367179933703c98450d11c960ae7819c9aa0e97ce45e6",
     "dice-motion.mjs": "c8e9f671e89d3a41013e31147c4daf9f1acf6ab8a8ba3cb9a9605a813b9dd7e2",
     "die-renderer.mjs": "2d69a7840dc5d3aa3112e22ea5064dfde7f02cfb110d5034e7c7277a810f1336",

@@ -68,6 +68,38 @@
   text-align: start;
 }
 
+/* Use the short labels for intrinsic column sizing. Switching the visible
+   label must never change the available width or cause a resize loop. */
+.gc-scorecard[data-scorecard-adaptive] { table-layout: auto; }
+.gc-scorecard[data-scorecard-adaptive] :is(thead th, tbody td) { overflow-wrap: normal; }
+.gc-scorecard[data-scorecard-adaptive] .gc-scorecard__row-actions { contain: inline-size; }
+.gc-scorecard[data-scorecard-adaptive] thead th:not(:first-child) {
+  inline-size: calc((100% - var(--gc-scorecard-category-width, 44%)) / var(--gc-scorecard-columns));
+}
+/* Let the column and the scores set the width, even for an unbroken name. */
+.gc-scorecard[data-scorecard-adaptive] [data-scorecard-truncate] { max-inline-size: 0; }
+.gc-scorecard [data-scorecard-truncate] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gc-scorecard__heading {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.gc-scorecard__full {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: max-content;
+  min-inline-size: 100%;
+  visibility: hidden;
+}
+.gc-scorecard__heading[data-fits] > .gc-scorecard__full { visibility: visible; }
+.gc-scorecard__heading[data-fits] > .gc-scorecard__short { visibility: hidden; }
+
 .gc-scorecard [scope="row"] { font-weight: 550; }
 .gc-scorecard [data-scorecard-highlight] { background: var(--palette-wash); }
 .gc-scorecard [data-scorecard-preview] { color: var(--palette-muted); }

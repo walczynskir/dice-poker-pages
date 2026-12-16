@@ -21,7 +21,7 @@ import { mountDiceRenderer } from './vendor/games-chest-ui/die-renderer.mjs'
 import { withPlayerTurnIndicator } from './vendor/games-chest-ui/player-avatar.js'
 import { avatarEditingText, createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js'
 import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js'
-import { mountScorecard } from './vendor/games-chest-ui/scorecard.js'
+import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.79.1'
 import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.1'
 import { createUndoHistory, renderUndoButtons, undoRedoText } from './vendor/games-chest-ui/shared-undo-redo.js'
 
@@ -481,6 +481,7 @@ function setupCard() {
     columns: scorecardSeats().map(index => ({
       label: index ? formatNumber(index) : playerName(index),
       accessibleLabel: playerName(index),
+      truncateLabel: index === 0,
       highlight: index === 0,
     })),
     categories: CATEGORIES.map(id => ({ id, label: t(id) })),

@@ -5,6 +5,32 @@ export function mountScorecard(table, { onChoose } = {}) {
   const foot = table.createTFoot();
   const rows = new Map();
   let totals = [];
+  let headerObserver;
+
+  function adaptiveHeading(heading, label, shortLabel) {
+    const box = document.createElement('span');
+    box.className = 'gc-scorecard__heading';
+    const short = document.createElement('span');
+    short.className = 'gc-scorecard__short';
+    short.textContent = shortLabel;
+    const full = document.createElement('span');
+    full.className = 'gc-scorecard__full';
+    full.textContent = label;
+    box.append(short, full);
+    heading.replaceChildren(box);
+
+    if (typeof ResizeObserver === 'undefined') return;
+    // Observe both sizes: the font can change even when the column does not.
+    headerObserver ??= new ResizeObserver(entries => {
+      const boxes = new Set(entries.map(({ target }) => target.closest('.gc-scorecard__heading')));
+      for (const container of boxes) {
+        const text = container.querySelector('.gc-scorecard__full');
+        container.toggleAttribute('data-fits', text.getBoundingClientRect().width <= container.getBoundingClientRect().width);
+      }
+    });
+    headerObserver.observe(box);
+    headerObserver.observe(full);
+  }
 
   table.classList.add('gc-scorecard');
 
@@ -15,16 +41,23 @@ export function mountScorecard(table, { onChoose } = {}) {
     return heading;
   }
 
-  function configure({ categoryLabel, columns, categories, totalLabel, totalPosition = 'bottom' }) {
+  function configure({ categoryLabel, columns, categories, totalLabel, totalPosition = 'bottom', adaptiveHeaders = false }) {
+    headerObserver?.disconnect();
+    const adaptive = adaptiveHeaders || columns.some(column => column.shortLabel);
+    table.toggleAttribute('data-scorecard-adaptive', adaptive);
+    if (adaptive) table.style.setProperty('--gc-scorecard-columns', columns.length);
+    else table.style.removeProperty('--gc-scorecard-columns');
     head.replaceChildren();
     const top = head.insertRow();
     top.append(makeHeading(categoryLabel, 'col'));
-    for (const { label, accessibleLabel, highlight } of columns) {
+    for (const { label, shortLabel, truncateLabel, accessibleLabel, highlight } of columns) {
       const heading = makeHeading(label, 'col');
       heading.dir = 'auto';
-      if (accessibleLabel && accessibleLabel !== label) {
-        heading.setAttribute('aria-label', accessibleLabel);
-        heading.title = accessibleLabel;
+      if (shortLabel) adaptiveHeading(heading, label, shortLabel);
+      else if (truncateLabel) heading.setAttribute('data-scorecard-truncate', '');
+      if (shortLabel || truncateLabel || (accessibleLabel && accessibleLabel !== label)) {
+        heading.setAttribute('aria-label', accessibleLabel || label);
+        heading.title = accessibleLabel || label;
       }
       heading.toggleAttribute('data-scorecard-highlight', Boolean(highlight));
       top.append(heading);
