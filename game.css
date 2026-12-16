@@ -64,26 +64,17 @@ h2 { font-size: 1.15rem; }
 .trend-gridline { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .trend-line { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .trend-point { fill: var(--accent); }
-.play-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
-  grid-template-areas: "table scores" "series scores";
-  grid-template-rows: max-content 1fr;
-  align-items: start;
-  gap: .75rem;
-}
-.table-panel { grid-area: table; }
 #results-column { display: contents; }
 #landscape-turn:empty { display: none; }
-.scores-panel { grid-area: scores; }
-.series { grid-area: series; }
-.table-panel, .scores-panel, .series {
-  min-inline-size: 0;
-  padding: clamp(.55rem, 1.6vw, 1.2rem);
+.play-layout {
   background: var(--paper);
   border: 1px solid var(--line);
 }
-#card[data-collapsed] tbody > tr:not([data-scorecard-total]) { display: none; }
+.table-panel {
+  min-inline-size: 0;
+  padding: clamp(.55rem, 1.6vw, 1.2rem);
+}
+.series { margin-block-start: .75rem; }
 .table-heading { margin-block-end: .85rem; }
 #round-rule { color: var(--muted); margin-block-start: .25rem; }
 #table {
@@ -445,21 +436,11 @@ h2 { font-size: 1.15rem; }
   --die-edge-light: color-mix(in srgb, var(--poker-die-paper, var(--palette-paper)) 50%, white);
 }
 
-@media (max-width: 46rem) {
-  .play-layout {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "table" "scores" "series";
-    grid-template-rows: auto;
-  }
-  .table-panel, .scores-panel, .series { padding: .55rem; }
+[data-gc-page-fullscreen] > #game {
+  padding-block-end: var(--gc-history-bar-size, 44px);
 }
-
-#game[data-fullscreen-layout] .play-layout { gap: .3rem; }
-#game[data-fullscreen-layout="portrait"] .play-layout {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-}
+#game[data-fullscreen-layout] .play-layout { gap: .3rem; min-block-size: 0; }
+#game[data-fullscreen-layout="portrait"] .play-layout { display: grid; align-content: safe center; }
 #game[data-fullscreen-layout] .table-panel { padding-block: .25rem; }
 #game[data-fullscreen-layout] .table-heading {
   display: flex;
@@ -488,16 +469,6 @@ h2 { font-size: 1.15rem; }
 }
 #game[data-fullscreen-layout] .table-actions:has(button:not([hidden])) { margin-block-start: .2rem; }
 #game[data-fullscreen-layout] #table + .table-actions { margin-block-start: .2rem; }
-
-#game[data-fullscreen-layout] #results-column:has(#card[data-collapsed]) > .series { display: none; }
-#game[data-fullscreen-layout] .scores-panel { padding-block: 0 .2rem; }
-#game[data-fullscreen-layout] #card[data-collapsed] { margin-block-start: 0; }
-#game[data-fullscreen-layout] #card[data-collapsed] :is(th, td) {
-  padding-block: .1rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
 
 @media (max-height: 640px) {
   #game[data-fullscreen-layout] .table-play-area { --felt-min-height: 156px; }
@@ -530,6 +501,7 @@ h2 { font-size: 1.15rem; }
 }
 #game[data-fullscreen-layout="landscape"] #results-column > * { flex-shrink: 0; }
 #game[data-fullscreen-layout="landscape"] .table-panel {
+  min-block-size: 0;
   justify-self: center;
   inline-size: min(100%, 44rem);
   padding-inline: .25rem;
@@ -548,15 +520,29 @@ h2 { font-size: 1.15rem; }
 #game[data-fullscreen-layout="landscape"] #turn-status:empty,
 #game[data-fullscreen-layout="landscape"] .table-actions:not(:has(button:not([hidden]))) { display: none; }
 #game[data-fullscreen-layout="landscape"] .table-actions button { padding-block: .3rem; line-height: 1.2; }
-#game[data-fullscreen-layout="landscape"] .scores-panel { padding-inline: .3rem; }
-#game[data-fullscreen-layout="landscape"] #card { --gc-scorecard-category-width: 38%; }
-
+@media (max-height: 480px) {
+  #game[data-fullscreen-layout="landscape"] #table {
+    block-size: 100%;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  #game[data-fullscreen-layout="landscape"] .table-play-area {
+    --gc-table-rows:
+      [table-top] var(--opposite-seat, var(--avatar-size))
+      [table-top-end table-play] minmax(0, 1fr)
+      [table-bottom] calc(var(--avatar-size) + 2.2rem) [table-end];
+    --felt-height: 100%;
+    min-block-size: 0;
+  }
+}
 @media (max-height: 400px) {
   #game[data-fullscreen-layout="landscape"] #table { --avatar-size: 38px; }
   #game[data-fullscreen-layout="landscape"] .table-players > li { padding-block: .12em; }
   #game[data-fullscreen-layout="landscape"] :is(.table-panel, #table) { padding-block: .15rem; }
-  /* The table forwards taps outside the roll button, including these margins. */
-  #game[data-fullscreen-layout="landscape"] #roll { margin-block: 10px; }
+  #game[data-fullscreen-layout="landscape"] .table-play-area[data-player-count="3"] {
+    --opposite-seat: .25rem;
+  }
+  #game[data-fullscreen-layout="landscape"] #roll { padding-block: 0; min-block-size: 0; }
+  #game[data-fullscreen-layout="landscape"] [data-gc-table-held] { padding-block: 0; }
 }
 
 @media (max-height: 340px) {
@@ -566,7 +552,7 @@ h2 { font-size: 1.15rem; }
     --top-seat-gap: .2rem;
     row-gap: 0;
   }
-  #game[data-fullscreen-layout="landscape"] .table-dice { padding-block: .15rem; }
+  #game[data-fullscreen-layout="landscape"] .table-dice { padding-block: 0; }
 }
 
 @media (max-height: 600px) {
@@ -575,8 +561,7 @@ h2 { font-size: 1.15rem; }
     --status-padding: 0rem;
     padding-block: .1rem;
   }
-  #game[data-fullscreen-layout="portrait"] .scores-panel { padding-block-end: 0; }
-  #game[data-fullscreen-layout="portrait"] :is(#turn-status, #card[data-collapsed] th, #card[data-collapsed] td) {
+  #game[data-fullscreen-layout="portrait"] #turn-status {
     padding-block: 0;
   }
 }

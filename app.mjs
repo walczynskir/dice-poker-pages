@@ -20,6 +20,7 @@ import { dieFace, mountDiceView } from './vendor/games-chest-ui/dice-view.mjs'
 import { mountDiceRenderer } from './vendor/games-chest-ui/die-renderer.mjs'
 import { withPlayerTurnIndicator } from './vendor/games-chest-ui/player-avatar.js'
 import { avatarEditingText, createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js'
+import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js'
 import { mountScorecard } from './vendor/games-chest-ui/scorecard.js'
 import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.1'
 import { createUndoHistory, renderUndoButtons, undoRedoText } from './vendor/games-chest-ui/shared-undo-redo.js'
@@ -27,6 +28,7 @@ import { createUndoHistory, renderUndoButtons, undoRedoText } from './vendor/gam
 const $ = id => document.getElementById(id)
 const root = document.documentElement
 const page = $('game-page')
+const historyBar = $('game-history')
 const gamePage = mountGamePage(page, {
   header: $('game-header'),
   main: $('game'),
@@ -35,9 +37,10 @@ const gamePage = mountGamePage(page, {
   board: $('game').querySelector('.play-layout'),
   footer: page.querySelector('[data-gc-footer]'),
 })
+$('game').append(historyBar)
+const panels = mountHistoryPanel(historyBar, { layout: $('game') })
 let expandedPage = false
 const prefsKey = 'games-chest.dice-poker.preferences'
-const scorecardCollapsedKey = 'games-chest.dice-poker.scorecard-collapsed'
 const matchKey = 'games-chest.dice-poker.match.v1'
 const resultKey = 'games-chest.dice-poker.results'
 const unlockKey = 'games-chest.dice-poker.unlocked-themes'
@@ -104,8 +107,6 @@ let rolling = false
 let opponentReplay
 let configureNewGame = true
 let pendingBackup
-let scorecardExpanded = read(scorecardCollapsedKey) !== true
-let fullscreenScorecardExpanded = false
 const portraitFullscreen = matchMedia('(orientation: portrait)')
 
 const t = (key, values) => translate(preferences.language, key, values)
@@ -327,6 +328,7 @@ function refreshAppearance() {
   document.title = `${t('title')} – Games Chest`
   accessible($('language'), t('language'))
   updateLanguageFlag?.()
+  accessible($('scorecard-close'), t('close'))
   accessible($('large-text'), t('large'))
   accessible($('contrast'), t('highContrast'))
   renderHelp({ heading: t('help'), closeLabel: t('close') })
@@ -359,7 +361,7 @@ function refreshAppearance() {
   const swatch = $('theme').querySelector('.gc-theme-swatch')
   swatch.dataset.gcPalette = catalogue.palette(preferences.theme)
   Array.from($('table-players').children).forEach((seat, index) => seat.firstElementChild.replaceWith(seatAvatar(index)))
-  setupCard()
+  panels.update('scores-panel', setupCard)
   renderProgress()
 }
 
@@ -451,6 +453,7 @@ function startNewGame(opener) {
 }
 
 function startMatch(options) {
+  panels.reset()
   const previous = match.starter ?? (started ? 0 : null)
   const starter = chooseMatchStarter(options.starterOrder, previous, options.opponents + 1)
   const next = createMatch({ ...options, starter })
@@ -461,7 +464,7 @@ function startMatch(options) {
   matchId = createMatchId()
   started = false
   history.clear()
-  setupCard()
+  panels.update('scores-panel', setupCard)
   playOpeningTurns(next, false)
 }
 
@@ -482,16 +485,18 @@ function setupCard() {
     })),
     categories: CATEGORIES.map(id => ({ id, label: t(id) })),
   })
+  $('card').querySelectorAll('tbody tr:not([data-scorecard-total])').forEach((row, i) => {
+    row.dataset.gcHistoryAnchor = CATEGORIES[i]
+  })
 }
 
-function updateFullscreenScorecard(active) {
+function updateFullscreenLayout(active) {
   const game = $('game')
   const layout = active ? (portraitFullscreen.matches ? 'portrait' : 'landscape') : null
   const previousLayout = game.getAttribute('data-fullscreen-layout')
   if (layout !== previousLayout) {
     if (layout) game.dataset.fullscreenLayout = layout
     else game.removeAttribute('data-fullscreen-layout')
-    fullscreenScorecardExpanded = false
     if (layout === 'landscape') {
       $('landscape-turn').append($('turn-heading'), $('turn-status'))
       $('landscape-turn').after($('table-actions'))
@@ -501,9 +506,6 @@ function updateFullscreenScorecard(active) {
       $('table').after($('table-actions'))
     }
   }
-  const expanded = active ? fullscreenScorecardExpanded : scorecardExpanded
-  $('card').toggleAttribute('data-collapsed', !expanded)
-  $('scorecard-toggle').setAttribute('aria-expanded', String(expanded))
 }
 
 function categoryAction(game) {
@@ -1059,7 +1061,7 @@ function updateFullscreen() {
   accessible(fullscreen, label)
   fullscreen.querySelector('[data-gc-toolbar-label]').textContent = label
   updateToolbar()
-  updateFullscreenScorecard(active)
+  updateFullscreenLayout(active)
 }
 
 function rollingIndices(held) {
@@ -1141,17 +1143,6 @@ $('confirm-opponent-turn').addEventListener('change', event => setPreference('co
 $('score-total-on-top').addEventListener('change', event => setPreference('scoreTotalOnTop', event.target.checked))
 $('scorecard-turn-order').addEventListener('change', event => setPreference('scorecardTurnOrder', event.target.checked))
 $('suggest-categories').addEventListener('change', event => setPreference('suggestCategories', event.target.checked))
-$('scorecard-toggle').addEventListener('click', () => {
-  const layout = $('game').dataset.fullscreenLayout
-  if (layout) {
-    fullscreenScorecardExpanded = !fullscreenScorecardExpanded
-  } else {
-    scorecardExpanded = !scorecardExpanded
-    write(scorecardCollapsedKey, !scorecardExpanded)
-  }
-  updateFullscreen()
-  if (layout === 'portrait' && fullscreenScorecardExpanded) $('scores-panel').scrollIntoView({ block: 'start' })
-})
 $('avatars-locked').addEventListener('change', event => {
   if (savePlayerPreferences({ avatarsLocked: event.target.checked })) updateAppearance()
   else event.target.checked = preferences.avatarsLocked
@@ -1182,7 +1173,7 @@ $('fullscreen').addEventListener('click', async () => {
 document.addEventListener('fullscreenchange', updateFullscreen)
 portraitFullscreen.addEventListener('change', updateFullscreen)
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !document.querySelector('dialog[open]') && expandedPage) {
+  if (event.key === 'Escape' && !event.defaultPrevented && !document.querySelector('dialog[open]') && expandedPage) {
     expandedPage = false
     updateFullscreen()
   }

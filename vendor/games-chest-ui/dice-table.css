@@ -141,6 +141,33 @@
 [data-gc-table-held] > p { font-size: .82em; font-weight: 650; }
 [data-gc-table-held] > .dice-held-rack { gap: 2px; min-block-size: 44px; }
 
+/* A score bar leaves less than two dice rows on very short landscape screens. */
+@media (orientation: landscape) and (max-height: 360px) {
+  [data-gc-page-fullscreen] [data-gc-table-oval] [data-gc-table-held]:not(:has(.die-button:not([hidden]))) {
+    display: none;
+  }
+
+  [data-gc-page-fullscreen] [data-gc-table-oval] [data-gc-table-roll] {
+    container: gc-roll / size;
+  }
+
+  @container gc-roll (height < 88px) {
+    .dice-rack {
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+    }
+
+    /* Leave the stored throw coordinates intact for the return to portrait. */
+    .dice-rack > .die-button {
+      position: relative;
+      inset: auto !important;
+      translate: none;
+      flex: 0 0 44px;
+    }
+  }
+}
+
 @container gc-dice-table (width < 36rem) {
   [data-gc-dice-table][data-gc-table-responsive] {
     --gc-table-side: minmax(0, 1fr);

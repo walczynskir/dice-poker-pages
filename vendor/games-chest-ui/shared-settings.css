@@ -120,6 +120,10 @@ dialog.shared-settings:not(.gc-dialog-window)[open] { display: flex; }
 .shared-settings .setting-info { display: inline-grid; place-items: center; flex: 0 0 44px; inline-size: 44px; block-size: 44px; min-block-size: 44px; padding: 0; color: var(--accent); font-size: 20px; line-height: 1; }
 .shared-settings .setting-info[aria-expanded="true"] { background: var(--wash); border-color: var(--accent); }
 .shared-settings .setting-description { margin: 0 0 12px; padding: 10px 12px; border-radius: 6px; background: var(--wash); color: var(--ink); font-size: .9em; line-height: 1.5; }
+/* Backup descriptions follow the active dialog palette, including custom markup. */
+.shared-settings.gc-dialog-window [data-gc-settings-backup] :is(.settings-file-scope, h3 + p) {
+  color: var(--palette-muted, var(--gc-dialog-button-ink));
+}
 .shared-settings .settings-backup-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 12px; }
 .shared-settings .settings-backup-actions button { min-block-size: 44px; }
 .shared-settings .settings-save-error { margin-block: 0 16px; padding: 10px 12px; border-inline-start: 4px solid var(--ink); border-radius: 6px; background: var(--wash); color: var(--ink); }

@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-palettes.css?v=0.25.1">
   <link rel="stylesheet" href="vendor/games-chest-ui/dice.css">
   <link rel="stylesheet" href="vendor/games-chest-ui/dice-table.css?v=0.69.5">
-  <link rel="stylesheet" href="game.css?v=1.2.25">
+  <link rel="stylesheet" href="game.css?v=1.3.0">
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-game.css">
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-theme-components.css?v=0.69.4">
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-theme-gallery.css?v=0.69.4">
@@ -39,6 +39,7 @@
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-welcome.css?v=0.65.0">
   <link rel="stylesheet" href="vendor/games-chest-ui/game-update.css">
   <link rel="stylesheet" href="vendor/games-chest-ui/scorecard.css?v=0.36.1">
+  <link rel="stylesheet" href="vendor/games-chest-ui/history-panel.css">
   <link rel="stylesheet" href="vendor/games-chest-ui/player-avatar.css?v=0.68.0">
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-player-editor.css?v=0.66.2">
 <link rel="stylesheet" href="vendor/games-chest-ui/progress-overview.css?v=0.62.0">
@@ -76,8 +77,8 @@
       <button id="settings-button" class="shared-settings-button" data-gc-action="settings" type="button" aria-haspopup="dialog" aria-controls="settings"><span data-gc-toolbar-label data-text="settings">Ustawienia</span></button>
     </div>
   </nav>
-  <div class="play-layout">
-    <section class="table-panel" aria-labelledby="round-name" data-gc-game-panel>
+  <div class="play-layout" data-gc-game-panel>
+    <section class="table-panel" aria-labelledby="round-name">
       <div class="table-heading">
         <h1 id="round-name">Pojedyncza partia</h1>
         <p id="round-rule"></p>
@@ -111,15 +112,24 @@
     </section>
     <div id="results-column">
       <div id="landscape-turn" data-gc-game-panel></div>
-      <section id="scores-panel" class="scores-panel" aria-labelledby="scores-title" data-gc-game-panel>
-        <h2 id="scores-title" class="gc-scorecard-heading"><button id="scorecard-toggle" class="gc-scorecard-toggle" type="button" aria-controls="card" aria-expanded="true" data-text="scorecard">Karta wyników</button></h2>
-        <table id="card" aria-labelledby="scores-title"></table>
-      </section>
-      <aside id="series" class="series" data-gc-game-panel hidden aria-labelledby="series-title">
-        <h2 id="series-title" data-text="series">Suma cyklu</h2>
-        <ol id="standings"></ol>
-      </aside>
     </div>
+  </div>
+  <div id="game-history" class="gc-history-panel" data-gc-history-joined>
+    <div class="gc-history-panel__triggers">
+      <button id="scorecard-toggle" type="button" data-gc-history-trigger="score" aria-controls="scores-panel" aria-expanded="false" data-text="scorecard">Punktacja</button>
+    </div>
+    <section id="scores-panel" class="gc-history-panel__section" aria-labelledby="scorecard-toggle" hidden>
+      <div class="gc-history-panel__header">
+        <button id="scorecard-close" type="button" data-gc-history-close>×</button>
+      </div>
+      <div class="gc-history-panel__scroll" data-gc-history-scroll tabindex="0">
+        <table id="card" aria-labelledby="scorecard-toggle"></table>
+        <aside id="series" class="series" hidden aria-labelledby="series-title">
+          <h2 id="series-title" data-text="series">Suma cyklu</h2>
+          <ol id="standings"></ol>
+        </aside>
+      </div>
+    </section>
   </div>
 </main>
 
@@ -135,7 +145,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.2.25</span>
+    <span id="footer-version" translate="no">v1.3.0</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
@@ -379,7 +389,7 @@
 <script src="vendor/games-chest-ui/games-chest-menu.js?v=0.63.0" data-game="dice-poker"></script>
 <script src="vendor/games-chest-ui/shared-footer.js"></script>
 <script src="vendor/games-chest-ui/shared-welcome.js?v=0.65.0"></script>
-<script type="module" src="app.mjs?v=1.2.25"></script>
+<script type="module" src="app.mjs?v=1.3.0"></script>
 <script defer src="vendor/games-chest-ui/game-install.js"></script>
 <script defer src="vendor/games-chest-ui/game-update.js" data-version-url="version.json"></script>
 </body>
