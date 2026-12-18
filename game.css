@@ -77,14 +77,11 @@ h2 { font-size: 1.15rem; }
 .series { margin-block-start: .75rem; }
 .table-heading { margin-block-end: .85rem; }
 #round-rule { color: var(--muted); margin-block-start: .25rem; }
-#table {
-  --status-padding: .2rem;
-}
 #table:has(#roll:not(:disabled, [hidden])) { cursor: pointer; }
 #table.gc-theme-scene-table {
   color: #fff;
 }
-#table.gc-theme-scene-table :is(.turn-heading, #turn-status:not(:empty)) {
+#table.gc-theme-scene-table .turn-heading {
   background-color: color-mix(in srgb, var(--palette-panel) 88%, transparent);
   border-radius: 6px;
 }
@@ -124,21 +121,6 @@ h2 { font-size: 1.15rem; }
   font-size: 1.15rem;
   font-weight: 750;
   line-height: 1.2;
-}
-#turn-status {
-  min-block-size: 2.7em;
-  margin-block-start: .35rem;
-  padding: .2rem .25rem;
-  font-size: .875rem;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-}
-#table > #turn-status {
-  inline-size: 100%;
-  min-block-size: 0;
-  block-size: calc(2lh + 2 * var(--status-padding));
-  padding-block: var(--status-padding);
-  overflow: auto;
 }
 #table + .table-actions {
   min-block-size: 44px;
@@ -447,7 +429,6 @@ h2 { font-size: 1.15rem; }
 #game[data-fullscreen-layout] #round-name { font-size: 1rem; }
 #game[data-fullscreen-layout] #round-rule { margin: 0; font-size: .78rem; }
 #game[data-fullscreen-layout] #table {
-  --status-padding: .1rem;
   padding-block: .25rem;
 }
 #game[data-fullscreen-layout] .table-play-area {
@@ -456,12 +437,6 @@ h2 { font-size: 1.15rem; }
 }
 #game[data-fullscreen-layout="landscape"] #turn-counter { line-height: 1.2; }
 #game[data-fullscreen-layout="landscape"] #opponent-result { font-size: 1rem; }
-#game[data-fullscreen-layout] #turn-status {
-  min-block-size: 0;
-  margin-block-start: .15rem;
-  padding: .1rem;
-  font-size: .8rem;
-}
 #game[data-fullscreen-layout] .table-actions:has(button:not([hidden])) { margin-block-start: .2rem; }
 #game[data-fullscreen-layout] #table + .table-actions { margin-block-start: .2rem; }
 
@@ -511,30 +486,25 @@ h2 { font-size: 1.15rem; }
   background: var(--paper);
   border: 1px solid var(--line);
 }
-#game[data-fullscreen-layout="landscape"] #turn-status { padding: 0; }
-#game[data-fullscreen-layout="landscape"] #turn-status:empty,
 #game[data-fullscreen-layout="landscape"] .table-actions:not(:has(button:not([hidden]))) { display: none; }
 #game[data-fullscreen-layout="landscape"] .table-actions button { padding-block: .3rem; line-height: 1.2; }
 @media (max-height: 480px) {
   #game[data-fullscreen-layout="landscape"] #table {
     block-size: 100%;
-    grid-template-rows: minmax(0, 1fr);
   }
   #game[data-fullscreen-layout="landscape"] .table-play-area {
-    --gc-table-rows:
-      [table-top] var(--opposite-seat, var(--avatar-size))
-      [table-top-end table-play] minmax(0, 1fr)
-      [table-bottom] calc(var(--avatar-size) + 2.2rem) [table-end];
     --felt-height: 100%;
     min-block-size: 0;
   }
 }
 @media (max-height: 400px) {
+  #game[data-fullscreen-layout="landscape"] .table-players > li:first-child { grid-template-columns: repeat(4, auto); }
+  #game[data-fullscreen-layout="landscape"] .table-players > li:first-child .seat-result { grid-column: auto; }
   #game[data-fullscreen-layout="landscape"] #table { --avatar-size: 38px; }
   #game[data-fullscreen-layout="landscape"] .table-players > li { padding-block: .12em; }
   #game[data-fullscreen-layout="landscape"] :is(.table-panel, #table) { padding-block: .15rem; }
   #game[data-fullscreen-layout="landscape"] .table-play-area[data-player-count="3"] {
-    --opposite-seat: .25rem;
+    --gc-table-top-size: .25rem;
   }
   #game[data-fullscreen-layout="landscape"] #roll { padding-block: 0; min-block-size: 0; }
   #game[data-fullscreen-layout="landscape"] [data-gc-table-held] { padding-block: 0; }
@@ -553,17 +523,13 @@ h2 { font-size: 1.15rem; }
 @media (max-height: 600px) {
   #game[data-fullscreen-layout="portrait"] .table-panel { padding-block: 0; }
   #game[data-fullscreen-layout="portrait"] #table {
-    --status-padding: 0rem;
     padding-block: .1rem;
-  }
-  #game[data-fullscreen-layout="portrait"] #turn-status {
-    padding-block: 0;
   }
 }
 
 @media (max-width: 600px) {
   #game[data-fullscreen-layout="landscape"] .play-layout {
-    grid-template-columns: minmax(0, 1fr) clamp(11.25rem, 39vw, 13rem);
+    grid-template-columns: minmax(0, 1fr) clamp(10rem, 33vw, 13rem);
   }
 }
 

@@ -499,11 +499,10 @@ function updateFullscreenLayout(active) {
     if (layout) game.dataset.fullscreenLayout = layout
     else game.removeAttribute('data-fullscreen-layout')
     if (layout === 'landscape') {
-      $('landscape-turn').append($('turn-heading'), $('turn-status'))
+      $('landscape-turn').append($('turn-heading'))
       $('landscape-turn').after($('table-actions'))
     } else if (previousLayout === 'landscape') {
       $('table-players').after($('turn-heading'))
-      $('table').append($('turn-status'))
       $('table').after($('table-actions'))
     }
   }

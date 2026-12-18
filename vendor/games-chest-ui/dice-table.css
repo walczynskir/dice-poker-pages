@@ -80,7 +80,7 @@
   [data-gc-page-fullscreen] [data-gc-dice-stage] > [data-gc-table-frame] {
     flex: 1 1 0;
     min-block-size: 0;
-    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr) var(--gc-table-feedback-row, auto);
   }
 
   /* Keep the seats next to the felt even on unusually tall phones. */
@@ -178,21 +178,30 @@
   [data-gc-page-fullscreen] [data-gc-table-oval] [data-gc-table-roll] {
     container: gc-roll / size;
   }
+}
 
-  @container gc-roll (height < 88px) {
-    .dice-rack {
-      display: flex;
-      align-items: center;
-      justify-content: space-evenly;
-    }
+/* The hint can leave room for only one throw row even on a taller
+   landscape screen. Query the actual rack, not the phone's height. */
+@media (orientation: landscape) {
+  [data-gc-page-fullscreen] [data-gc-table-frame]:has(> .gc-game-prompt) [data-gc-table-roll] {
+    container: gc-roll / size;
+  }
+}
 
-    /* Leave the stored throw coordinates intact for the return to portrait. */
-    .dice-rack > .die-button {
-      position: relative;
-      inset: auto !important;
-      translate: none;
-      flex: 0 0 44px;
-    }
+@container gc-roll (height < 100px) {
+  .dice-rack {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+  }
+
+  /* Leave the stored throw coordinates intact for the return to portrait. */
+  .dice-rack > .die-button {
+    position: relative;
+    inset: auto !important;
+    translate: none;
+    flex: 0 0 44px;
+    block-size: 44px;
   }
 }
 
@@ -246,5 +255,73 @@
 
   :where([data-gc-page-fullscreen]) [data-gc-dice-table][data-gc-table-responsive] > [data-gc-table-center] {
     grid-area: 1 / 2;
+  }
+}
+
+/* A direct live region opts in. Reserve lines on the frame, so that
+   a one-line hint only paints its own background, even after a roll. */
+[data-gc-table-frame]:has(> .gc-game-prompt) {
+  --gc-dice-prompt-gap: 12px;
+  /* game-prompt uses .8rem text at 1.2 line height. */
+  --gc-dice-prompt-lines: 2;
+  --gc-dice-prompt-padding: 2px;
+  --gc-table-feedback-row: calc(var(--gc-dice-prompt-lines) * .96rem + 2 * var(--gc-dice-prompt-padding) + var(--gc-dice-prompt-gap));
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) var(--gc-table-feedback-row);
+}
+
+[data-gc-table-frame] > .gc-game-prompt {
+  grid-area: 2 / 1;
+  align-self: end;
+  margin-block-start: var(--gc-dice-prompt-gap);
+  padding-block: var(--gc-dice-prompt-padding);
+  min-block-size: calc(1lh + 2 * var(--gc-dice-prompt-padding));
+  max-block-size: calc(100% - var(--gc-dice-prompt-gap));
+  overflow: auto;
+  max-inline-size: calc(100% - 8px);
+  /* Keep longer translations accessible without resizing the table. */
+  pointer-events: auto;
+}
+
+@media (max-width: 430px) and (orientation: portrait) {
+  [data-gc-table-frame]:has(> .gc-game-prompt) { --gc-dice-prompt-lines: 3; }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  [data-gc-table-frame]:has(> .gc-game-prompt) { --gc-dice-prompt-gap: 10px; }
+}
+
+@media (orientation: landscape) and (max-height: 520px), (orientation: portrait) and (max-height: 600px) {
+  [data-gc-page-fullscreen] [data-gc-table-frame]:has(> .gc-game-prompt) [data-gc-table-held] > p {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
+/* Short landscape puts the turn summary beside the felt. A game with
+   no opposite player may reclaim the top row. */
+@media (orientation: landscape) and (max-height: 480px) {
+  [data-gc-page-fullscreen] [data-gc-table-frame]:has(> .gc-game-prompt) > [data-gc-table-oval] {
+    grid-template-rows:
+      [table-top] var(--gc-table-top-size, var(--avatar-size))
+      [table-top-end table-play] minmax(0, 1fr)
+      [table-bottom] calc(var(--avatar-size) + var(--gc-table-bottom-gap, 2.2rem)) [table-end];
+  }
+}
+
+/* Leave space for two 44px rows of dice even at 300px viewport height. */
+@media (orientation: landscape) and (max-height: 400px) {
+  [data-gc-page-fullscreen] [data-gc-table-frame]:has(> .gc-game-prompt) > [data-gc-table-oval] {
+    --seat-width: 44px;
+    --gc-table-bottom-gap: clamp(2px, 100dvh - 320px, 6px);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 320px) {
+  [data-gc-page-fullscreen] [data-gc-table-frame]:has(> .gc-game-prompt) {
+    --gc-dice-prompt-padding: 0px;
+  }
+  [data-gc-page-fullscreen] [data-gc-table-frame]:has(> .gc-game-prompt) > [data-gc-table-oval] {
+    --avatar-size: clamp(30px, 100dvh - 270px, 36px);
   }
 }
