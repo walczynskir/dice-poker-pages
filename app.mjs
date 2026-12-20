@@ -12,7 +12,7 @@ import { earnedThemes, opponentTrends, themeRewardProgress, themeRewards, TREND_
 import {
   combineResults, makeBackup, OUTCOMES, PLAYER_NAME_LIMIT, readBackup, RESULT_DIFFICULTIES, welcomePreference,
 } from './backup.mjs'
-import { languages, translate } from './strings.mjs?v=1.0.0'
+import { languages, translate } from './strings.mjs?v=1.4.0'
 import { mountGameHeader } from './vendor/games-chest-ui/game-header.js'
 import { mountGamePage } from './vendor/games-chest-ui/game-page.js?v=0.56.2'
 import { getInitialDiceLayout, placeDie, scatterDice } from './vendor/games-chest-ui/dice-motion.mjs'
@@ -110,6 +110,10 @@ let pendingBackup
 const portraitFullscreen = matchMedia('(orientation: portrait)')
 
 const t = (key, values) => translate(preferences.language, key, values)
+if (restored && !COMPUTER_DIFFICULTIES.includes(match.difficulty)) {
+  match.difficulty = preferences.options.difficulty
+  write(matchKey, saved)
+}
 const formatNumber = value => new Intl.NumberFormat(preferences.language).format(value)
 const defaultPlayerName = index => index ? t('computer', { n: formatNumber(index) }) : t('you')
 const playerName = index => preferences.names[index] || defaultPlayerName(index)
@@ -259,6 +263,7 @@ const updateLanguageFlag = mountGameHeader($('game-header'), {
   textSize: $('large-text').labels[0],
 })
 
+const difficultySlider = GamesChestLevelSlider.mount($('difficulty-field'), { id: 'computer-difficulty' })
 const newGameForm = $('new-game-form')
 const newGameFields = newGameForm.elements
 const openNewGame = GamesChestNewGameDialog.mount($('new-game'), { sharedWindow: true })
@@ -311,7 +316,6 @@ function refreshAppearance() {
   $('large-text').checked = preferences.large
   $('contrast').setAttribute('aria-pressed', String(preferences.contrast))
   $('undo-enabled').checked = preferences.undo
-  $('computer-difficulty').value = preferences.options.difficulty
   $('play-pace').value = preferences.playPace
   $('confirm-opponent-turn').checked = preferences.confirmOpponentTurn
   $('score-total-on-top').checked = preferences.scoreTotalOnTop
@@ -345,7 +349,6 @@ function refreshAppearance() {
   $('undo-help').textContent = undoRedoText('helpUndo', preferences.language)
   $('settings').querySelector('[aria-controls="undo-help"]').setAttribute('aria-label', $('undo-label').textContent)
   $('play-pace-info').setAttribute('aria-label', t('playPace'))
-  $('computer-difficulty-info').setAttribute('aria-label', t('computerDifficulty'))
   $('confirm-opponent-turn-info').setAttribute('aria-label', t('confirmOpponentTurn'))
   $('score-total-info').setAttribute('aria-label', t('scoreTotalOnTop'))
   $('scorecard-turn-order-info').setAttribute('aria-label', t('scorecardTurnOrder'))
@@ -422,13 +425,17 @@ function restoreHistory(move) {
   if (rolling) return
   const previous = history[move](match)
   if (!previous) return
-  match = previous
+  match = { ...previous, difficulty: match.difficulty }
   commit()
   render()
 }
 
 function showNewGame(opener, configure) {
   configureNewGame = configure
+  if (configure) difficultySlider.set({
+    label: t('computerDifficulty'), value: preferences.options.difficulty, help: t('difficultyHelp'),
+    levels: COMPUTER_DIFFICULTIES.map(value => ({ value, label: t(value) })),
+  })
   const { mode, declarationAt, opponents, starterOrder } = preferences.options
   newGameFields.mode.value = mode
   newGameFields.declaration.value = declarationAt === null ? 'none' : String(declarationAt)
@@ -580,14 +587,14 @@ function chooseCategory(category) {
 
 function scoreTurn(category) {
   if (rolling) return
-  const resolved = resolveHumanTurn({ ...match, difficulty: preferences.options.difficulty }, category)
+  const resolved = resolveHumanTurn(match, category)
   if (resolved.turns.length) return replayOpponentTurns(resolved, match, true)
   change(resolved.match, { action: true })
   focusAfterTurn()
 }
 
 function playOpeningTurns(next, undo) {
-  const resolved = resolveOpeningTurns({ ...next, difficulty: preferences.options.difficulty })
+  const resolved = resolveOpeningTurns(next)
   if (resolved.turns.length) return replayOpponentTurns(resolved, next, undo)
   change(resolved.match, { undo })
   if (undo) focusTurnAction()
@@ -706,7 +713,7 @@ function render() {
   $('round-name').textContent = match.mode === 'full'
     ? `${t('full')} · ${t('round', { current: formatNumber(stage + 1), total: formatNumber(match.rules.length) })}`
     : t('single')
-  const difficulty = t(preferences.options.difficulty)
+  const difficulty = t(match.difficulty)
   $('round-rule').textContent = `${t(rules.get(game.declarationAt))} · ${t('difficultySummary', { difficulty })}`
   const counter = tableTurn ? t('rolls', { current: formatNumber(tableTurn.rolls) }) : ''
   const label = replay ? [playerName(replay.player), counter].filter(Boolean).join(' · ') : counter
@@ -1095,7 +1102,7 @@ newGameForm.addEventListener('submit', event => {
     mode: newGameFields.mode.value,
     declarationAt: option === 'none' ? null : Number(option),
     opponents: Number(newGameFields.opponents.value),
-    difficulty: preferences.options.difficulty,
+    difficulty: difficultySlider.value,
     starterOrder: newGameFields.starterOrder.value,
   } : preferences.options
   $('new-game').addEventListener('close', () => startMatch(options), { once: true })
@@ -1135,9 +1142,6 @@ $('language').addEventListener('change', event => setPreference('language', even
 $('large-text').addEventListener('change', event => setPreference('large', event.target.checked))
 $('contrast').addEventListener('click', () => setPreference('contrast', !preferences.contrast))
 $('undo-enabled').addEventListener('change', event => setPreference('undo', event.target.checked))
-$('computer-difficulty').addEventListener('change', event => {
-  setPreference('options', { ...preferences.options, difficulty: event.target.value })
-})
 $('play-pace').addEventListener('change', event => setPreference('playPace', event.target.value))
 $('confirm-opponent-turn').addEventListener('change', event => setPreference('confirmOpponentTurn', event.target.checked))
 $('score-total-on-top').addEventListener('change', event => setPreference('scoreTotalOnTop', event.target.checked))

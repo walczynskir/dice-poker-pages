@@ -1,5 +1,10 @@
 /* Canonical Games Chest palettes. Apply data-gc-palette to the page and each preview. */
 :where(:root, [data-gc-palette]) {
+  /* Card faces stay light even when the surrounding UI switches to dark paper. */
+  --palette-card-red: #ae1530;
+  --palette-card-black: #172820;
+  --palette-suit-red: var(--palette-card-red);
+  --palette-suit-black: var(--palette-card-black);
   --palette-primary-bg: var(--palette-accent);
   --palette-primary-ink: #fff;
   --palette-primary-border: var(--palette-primary-bg);
@@ -189,6 +194,8 @@
 [data-gc-palette="navy"],
 [data-gc-palette="starry-sky"] {
   --palette-bg: #161c2c;
+  --palette-suit-red: #ff889a;
+  --palette-suit-black: var(--palette-ink);
   --palette-ink: #f0f2ff;
   --palette-muted: #b5bfd8;
   --palette-accent: #b4bfff;
@@ -273,6 +280,8 @@
 
 :root:not([data-gc-palette])[data-theme="contrast"],
 [data-gc-palette="contrast"] {
+  --palette-card-red: #920018;
+  --palette-card-black: #000;
   --palette-bg: #fff;
   --palette-ink: #111;
   --palette-muted: #333;
@@ -301,6 +310,8 @@
 :root:not([data-gc-palette])[data-theme="obsidian"],
 [data-gc-palette="obsidian"] {
   --palette-bg: #131d2b;
+  --palette-suit-red: #ff889a;
+  --palette-suit-black: var(--palette-ink);
   --palette-paper: #21232d;
   --palette-ink: #f0e9dc;
   --palette-muted: #b5bdc8;

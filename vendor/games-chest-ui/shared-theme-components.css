@@ -12,6 +12,12 @@
   --gc-theme-action-line: var(--palette-primary-border, var(--gc-theme-highlight));
 }
 
+[data-gc-suit] {
+  color: var(--palette-suit-black);
+  font-variant-emoji: text;
+}
+[data-gc-suit="♥"], [data-gc-suit="♦"] { color: var(--palette-suit-red); }
+
 :root, .gc-theme-preview-scene {
   --gc-theme-surface: var(--palette-wash, var(--wash, #e2ead9));
   --gc-theme-panel: var(--palette-panel);

@@ -22,8 +22,9 @@
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-theme-gallery.css?v=0.69.4">
   <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=0.26.1">
   <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=0.25.1">
-  <link rel="stylesheet" href="vendor/games-chest-ui/dialog-buttons.css?v=0.25.1">
+  <link rel="stylesheet" href="vendor/games-chest-ui/dialog-buttons.css?v=0.95.2">
   <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=0.58.1">
+  <link rel="stylesheet" href="vendor/games-chest-ui/level-slider.css?v=0.95.2">
 <link rel="stylesheet" href="vendor/games-chest-ui/dialog-window.css?v=0.64.0">
 <link rel="stylesheet" href="vendor/games-chest-ui/help-dialog.css">
   <link rel="stylesheet" href="vendor/games-chest-ui/shared-settings.css?v=0.65.0">
@@ -146,7 +147,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.3.4</span>
+    <span id="footer-version" translate="no">v1.4.0</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
@@ -210,6 +211,7 @@
             </div>
           </div>
         </fieldset>
+        <div id="difficulty-field"></div>
         <fieldset>
           <legend data-text="startingPlayer">Rozpoczynający gracz</legend>
           <div class="new-game-choices">
@@ -260,20 +262,6 @@
   <div class="settings-shell">
     <div class="settings-header"><h2 id="settings-title" data-text="settings">Ustawienia</h2></div>
     <div class="settings-body">
-      <div class="setting-item">
-        <div class="setting-row">
-          <label for="computer-difficulty"><span class="setting-caption"><span data-text="computerDifficulty">Poziom trudności komputera</span><small class="setting-timing" data-text="appliesAfterScore">Po następnym zapisie wyniku</small></span></label>
-          <button id="computer-difficulty-info" class="setting-info gc-dialog-button" type="button" aria-controls="computer-difficulty-help" aria-expanded="false">ⓘ</button>
-        </div>
-        <div class="setting-select">
-          <select id="computer-difficulty" aria-describedby="computer-difficulty-help">
-            <option value="easy" data-text="easy">Łatwy</option>
-            <option value="medium" data-text="medium" selected>Średni</option>
-            <option value="hard" data-text="hard">Trudny</option>
-          </select>
-        </div>
-        <p id="computer-difficulty-help" class="setting-description" data-text="difficultyHelp" hidden></p>
-      </div>
       <div class="setting-item">
         <div class="setting-row">
           <label for="play-pace"><span class="setting-caption"><span data-text="playPace">Tempo gry</span><small class="setting-timing" data-text="appliesNow">Działa od razu</small></span></label>
@@ -384,13 +372,14 @@
 <script src="vendor/games-chest-ui/new-game-button.js"></script>
 <script src="vendor/games-chest-ui/game-toolbar.js"></script>
 <script src="vendor/games-chest-ui/new-game-dialog.js?v=0.40.0"></script>
+<script src="vendor/games-chest-ui/level-slider.js?v=0.95.2"></script>
 <script src="vendor/games-chest-ui/dialog-window.js?v=0.63.0"></script>
 <script src="vendor/games-chest-ui/help-dialog.js"></script>
 <script src="vendor/games-chest-ui/shared-victory.js"></script>
 <script src="vendor/games-chest-ui/games-chest-menu.js?v=0.63.0" data-game="dice-poker"></script>
 <script src="vendor/games-chest-ui/shared-footer.js"></script>
 <script src="vendor/games-chest-ui/shared-welcome.js?v=0.65.0"></script>
-<script type="module" src="app.mjs?v=1.3.4"></script>
+<script type="module" src="app.mjs?v=1.4.0"></script>
 <script defer src="vendor/games-chest-ui/game-install.js"></script>
 <script defer src="vendor/games-chest-ui/game-update.js" data-version-url="version.json"></script>
 </body>

@@ -1,5 +1,5 @@
-const release = "1.3.4"
-const revision = "f3e67865b3b1b0a6"
+const release = "1.4.0"
+const revision = "f62b0a78827bed35"
 const files = [
   "app.mjs",
   "backup.mjs",
@@ -70,6 +70,8 @@ const files = [
   "vendor/games-chest-ui/history-panel.js",
   "vendor/games-chest-ui/language-flags.png",
   "vendor/games-chest-ui/language-menu.js",
+  "vendor/games-chest-ui/level-slider.css",
+  "vendor/games-chest-ui/level-slider.js",
   "vendor/games-chest-ui/manifest.json",
   "vendor/games-chest-ui/new-game-button.css",
   "vendor/games-chest-ui/new-game-button.js",
