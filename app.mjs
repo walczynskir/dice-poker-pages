@@ -12,7 +12,7 @@ import { earnedThemes, opponentTrends, themeRewardProgress, themeRewards, TREND_
 import {
   combineResults, makeBackup, OUTCOMES, PLAYER_NAME_LIMIT, readBackup, RESULT_DIFFICULTIES, welcomePreference,
 } from './backup.mjs'
-import { languages, translate } from './strings.mjs?v=1.4.0'
+import { languages, translate } from './strings.mjs?v=1.5.0'
 import { mountGameHeader } from './vendor/games-chest-ui/game-header.js'
 import { mountGamePage } from './vendor/games-chest-ui/game-page.js?v=0.56.2'
 import { getInitialDiceLayout, placeDie, scatterDice } from './vendor/games-chest-ui/dice-motion.mjs'
@@ -263,7 +263,7 @@ const updateLanguageFlag = mountGameHeader($('game-header'), {
   textSize: $('large-text').labels[0],
 })
 
-const difficultySlider = GamesChestLevelSlider.mount($('difficulty-field'), { id: 'computer-difficulty' })
+const playerSetup = GamesChestPlayerSetup.mount($('player-setup'), { maxPlayers: MAX_OPPONENTS + 1, difficultyId: 'computer-difficulty' })
 const newGameForm = $('new-game-form')
 const newGameFields = newGameForm.elements
 const openNewGame = GamesChestNewGameDialog.mount($('new-game'), { sharedWindow: true })
@@ -325,9 +325,6 @@ function refreshAppearance() {
   if (!preferences.confirmOpponentTurn) opponentReplay?.advance?.()
   for (const element of document.querySelectorAll('[data-text]')) {
     element.textContent = t(element.dataset.text)
-  }
-  for (const label of newGameForm.querySelectorAll('[data-number]')) {
-    label.textContent = formatNumber(Number(label.dataset.number))
   }
   document.title = `${t('title')} – Games Chest`
   accessible($('language'), t('language'))
@@ -432,14 +429,13 @@ function restoreHistory(move) {
 
 function showNewGame(opener, configure) {
   configureNewGame = configure
-  if (configure) difficultySlider.set({
-    label: t('computerDifficulty'), value: preferences.options.difficulty, help: t('difficultyHelp'),
+  if (configure) playerSetup.set({
+    players: preferences.options.opponents + 1, difficulty: preferences.options.difficulty, help: t('difficultyHelp'),
     levels: COMPUTER_DIFFICULTIES.map(value => ({ value, label: t(value) })),
   })
-  const { mode, declarationAt, opponents, starterOrder } = preferences.options
+  const { mode, declarationAt, starterOrder } = preferences.options
   newGameFields.mode.value = mode
   newGameFields.declaration.value = declarationAt === null ? 'none' : String(declarationAt)
-  newGameFields.opponents.value = String(opponents)
   newGameFields.starterOrder.value = starterOrder
   $('replacement').hidden = !started || isMatchOver(match)
   $('new-game-options').hidden = !configure
@@ -1101,8 +1097,8 @@ newGameForm.addEventListener('submit', event => {
   const options = configureNewGame ? {
     mode: newGameFields.mode.value,
     declarationAt: option === 'none' ? null : Number(option),
-    opponents: Number(newGameFields.opponents.value),
-    difficulty: difficultySlider.value,
+    opponents: playerSetup.players - 1,
+    difficulty: playerSetup.difficulty,
     starterOrder: newGameFields.starterOrder.value,
   } : preferences.options
   $('new-game').addEventListener('close', () => startMatch(options), { once: true })

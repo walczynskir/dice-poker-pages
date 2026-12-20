@@ -1,0 +1,15 @@
+.gc-player-setup {
+  min-inline-size: 0;
+  grid-column: 1 / -1;
+}
+.gc-player-setup:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .4rem;
+}
+.gc-player-setup__hint {
+  display: block;
+  font-size: .85em;
+  font-weight: normal;
+  line-height: 1.25;
+}

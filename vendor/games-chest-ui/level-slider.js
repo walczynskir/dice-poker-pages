@@ -69,9 +69,9 @@
         throw new RangeError('Expected distinct levels and a matching value');
       }
       levels = choices;
-      label.textContent = options.label;
+      label.replaceChildren(options.label);
       info.hidden = !help;
-      info.setAttribute('aria-label', [helpLabel, options.label].filter(Boolean).join(' · '));
+      info.setAttribute('aria-label', [helpLabel, label.textContent].filter(Boolean).join(' · '));
       note.replaceChildren(help || '');
       pinned = false;
       expand(false);
