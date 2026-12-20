@@ -14,7 +14,7 @@ import {
 } from './backup.mjs'
 import { languages, translate } from './strings.mjs?v=1.5.0'
 import { mountGameHeader } from './vendor/games-chest-ui/game-header.js'
-import { mountGamePage } from './vendor/games-chest-ui/game-page.js?v=0.56.2'
+import { bindGamePageFullscreen, mountGamePage } from './vendor/games-chest-ui/game-page.js?v=0.99.0'
 import { getInitialDiceLayout, placeDie, scatterDice } from './vendor/games-chest-ui/dice-motion.mjs'
 import { dieFace, mountDiceView } from './vendor/games-chest-ui/dice-view.mjs'
 import { mountDiceRenderer } from './vendor/games-chest-ui/die-renderer.mjs'
@@ -29,7 +29,7 @@ const $ = id => document.getElementById(id)
 const root = document.documentElement
 const page = $('game-page')
 const historyBar = $('game-history')
-const gamePage = mountGamePage(page, {
+mountGamePage(page, {
   header: $('game-header'),
   main: $('game'),
   progress: $('my-progress'),
@@ -39,7 +39,6 @@ const gamePage = mountGamePage(page, {
 })
 $('game').append(historyBar)
 const panels = mountHistoryPanel(historyBar, { layout: $('game') })
-let expandedPage = false
 const prefsKey = 'games-chest.dice-poker.preferences'
 const matchKey = 'games-chest.dice-poker.match.v1'
 const resultKey = 'games-chest.dice-poker.results'
@@ -1056,8 +1055,7 @@ function applyBackup() {
 }
 
 function updateFullscreen() {
-  const active = document.fullscreenElement === page || expandedPage
-  gamePage.setFullscreen(active)
+  const active = page.hasAttribute('data-gc-page-fullscreen')
   const fullscreen = $('fullscreen')
   const label = t(active ? 'exitFullscreen' : 'fullscreen')
   fullscreen.setAttribute('aria-pressed', String(active))
@@ -1162,20 +1160,11 @@ backupDialog.addEventListener('close', () => {
 document.addEventListener('gc-welcome-close', () => {
   if (!$('settings').open) focusTurnAction()
 })
-$('fullscreen').addEventListener('click', async () => {
-  if (document.fullscreenElement === page) await document.exitFullscreen()
-  else if (expandedPage) expandedPage = false
-  else if (document.fullscreenEnabled && !matchMedia('(display-mode: standalone)').matches) {
-    try { await page.requestFullscreen() } catch { expandedPage = true }
-  } else expandedPage = true
-  updateFullscreen()
-})
-document.addEventListener('fullscreenchange', updateFullscreen)
+bindGamePageFullscreen(page, { onChange: updateFullscreen })
 portraitFullscreen.addEventListener('change', updateFullscreen)
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !event.defaultPrevented && !document.querySelector('dialog[open]') && expandedPage) {
-    expandedPage = false
-    updateFullscreen()
+  if (event.key === 'Escape' && !event.defaultPrevented && !document.querySelector('dialog[open]') && !document.fullscreenElement && page.hasAttribute('data-gc-page-fullscreen')) {
+    $('fullscreen').click()
   }
 })
 

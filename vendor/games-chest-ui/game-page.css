@@ -199,3 +199,14 @@ body.gc-game-page[data-gc-page-fullscreen][data-gc-page-scroll="main"] { overflo
     max-inline-size: 100%;
   }
 }
+
+/* The installed window also spans the cutout when showing the full page.
+   Expanded boards already account for all four insets on main. */
+.gc-game-page[data-gc-page-launch="fullscreen"]:not([data-gc-page-fullscreen]) {
+  padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
+}
+.gc-game-page[data-gc-page-launch="fullscreen"]:not([data-gc-page-fullscreen]) > [data-gc-page-part="header"] {
+  margin-left: env(safe-area-inset-left);
+  margin-right: env(safe-area-inset-right);
+  max-inline-size: calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right));
+}

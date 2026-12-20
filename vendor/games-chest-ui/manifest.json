@@ -1,8 +1,8 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "0.96.0",
-  "revision": "df868aecc1315f6bce544977988b2f4856e6b5dc",
+  "version": "0.99.0",
+  "revision": "0ecb3e3dd8f7511f0788e1d136b0b85d65562dcf",
   "game": "dice-poker",
   "modules": [
     "backup",
@@ -94,7 +94,7 @@
     "shared-preferences.js": "b504d71c2071ccc005cf80adaabc0ab4ac3bc21f34b623a1aa6b3daf0a855550",
     "shared-progress-backup.js": "bdf791438679efd5cd305d74f8995401dcabc6db1f32fe66d0305774c1535402",
     "shared-settings.css": "ce895076c6514f9adab552000399321555c49cb54dbe2904cc00cc61f360dc74",
-    "shared-settings.js": "e5907a492a2f3724da1d13d315ba6a0bf25a0a19a4f4bb9a04ab1cc6b96558dc",
+    "shared-settings.js": "e2bd1b72ddf462bc6813812e3ff08d404f933df2ac4656d2bb34a8cda3fc3c77",
     "shared-theme-components.css": "62b4bfd8da00ea10edc7087454a7e45512be3b9190a80cdbc1bdaec1ba5b654f",
     "shared-theme-gallery.css": "aa5abae013eb1c9b9b0091e53553303d7868d55da4fda65dba83cd4e415aa052",
     "shared-theme-gallery.js": "8673eb6b64408fa7c9aba179599cc5dfc57e5bf4971dcf15ac499908276f0364",
@@ -131,8 +131,8 @@
     "player-seat.css": "56b55ec25dae9180a0072433ea62dabb1b507f466bd2aa0c4650fcb87eda388d",
     "player-avatar.js": "767d60ef0890a7ec71a7a0d0938794e69b4ae68f4b561a6c3fd4108af574811f",
     "player-avatar.css": "e4588e49d9cb9aa778751049722419402887b931f7dbbd542a92c7b8b5957d58",
-    "game-page.js": "d5a8f0eb57fa63750a7dc5c5aff4f283fae5b3dc384fb49db78357e3871a546e",
-    "game-page.css": "838e8abdf75c65f91ec18fd71468c4aa56247a0f02ad58dfee423aa50e4a4a4d",
+    "game-page.js": "3a7037830d94c5a613f1eef10706054e82fbad53ed2c9e28f80486c14e3595e6",
+    "game-page.css": "9648dc299f3f016728dc4c392671be29685640de456f7aeb8e815c6d474ae1eb",
     "credits-page.css": "40f8f1f890a5214e6a453f1dee3959021299f763a48298b0dbc4faf92abb1ff0",
     "credits-page.js": "386c801d7fd105d685ae877f070cdc79d503d2e2359d0ec8c13e585d23e2a7f4",
     "credits-notices.js": "1daba4840f5dc08c7f53eac3e27e8e38dedf3b865d6f28a63103cf7043b10545"

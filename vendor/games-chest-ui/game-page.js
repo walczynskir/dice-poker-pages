@@ -32,3 +32,85 @@ export function bindGamePageOrientation(root) {
   updateOrientation();
   return () => view.removeEventListener('resize', updateOrientation);
 }
+
+// Capture display-mode before any toolbar click. Browser fullscreen changes
+// this media query too, but the next click must still exit native fullscreen.
+export function bindGamePageFullscreen(root, {
+  button = root.querySelector('[data-gc-action="fullscreen"]'),
+  onChange = () => {},
+  useNative = () => true,
+  lockLandscape = () => false,
+} = {}) {
+  const doc = root.ownerDocument;
+  const view = doc.defaultView;
+  const mode = ['fullscreen', 'standalone', 'minimal-ui'].find(name =>
+    view.matchMedia('(display-mode: ' + name + ')').matches
+  ) || (view.navigator.standalone ? 'standalone' : 'browser');
+  const installed = mode !== 'browser';
+  const target = doc.documentElement;
+  const orientation = view.screen.orientation;
+  let active = false;
+  let ownsNative = false;
+  let locked = false;
+  let disposed = false;
+
+  root.dataset.gcPageLaunch = mode;
+  button.setAttribute('aria-pressed', 'false');
+  function unlock() {
+    if (!locked) return;
+    locked = false;
+    orientation.unlock();
+  }
+  function display(next) {
+    if (disposed || active === next) return;
+    active = next;
+    root.toggleAttribute('data-gc-page-fullscreen', active);
+    button.setAttribute('aria-pressed', String(active));
+    if (!active) unlock();
+    onChange(active);
+  }
+  function nativeChanged() {
+    if (ownsNative && !doc.fullscreenElement) {
+      ownsNative = false;
+      display(false);
+    }
+  }
+  async function toggle() {
+    if (active) {
+      display(false);
+      if (ownsNative && doc.fullscreenElement === target) {
+        try { await doc.exitFullscreen(); } catch { display(doc.fullscreenElement === target); }
+      }
+      return;
+    }
+
+    display(true);
+    if (!installed && useNative() && doc.fullscreenEnabled && !doc.fullscreenElement) {
+      ownsNative = true;
+      try {
+        await target.requestFullscreen();
+        if ((!active || disposed) && doc.fullscreenElement === target) await doc.exitFullscreen();
+      } catch {
+        // The layout remains usable even when the browser denies the request.
+        ownsNative = false;
+      }
+    }
+    if (!active || disposed || !orientation?.lock || !lockLandscape(mode, ownsNative)) return;
+    try {
+      await orientation.lock('landscape');
+      locked = true;
+      if (!active || disposed) unlock();
+    } catch { /* Rotation is optional. */ }
+  }
+  button.addEventListener('click', toggle);
+  doc.addEventListener('fullscreenchange', nativeChanged);
+  return {
+    installed, mode,
+    disconnect() {
+      disposed = true;
+      unlock();
+      button.removeEventListener('click', toggle);
+      doc.removeEventListener('fullscreenchange', nativeChanged);
+    }
+  };
+}

@@ -19,15 +19,19 @@ export function bindSettingsDialog(dialog, opener, {
   if (bindInfo) bindSettingsInfo(dialog);
 }
 
-function bindSettingsInfo(dialog) {
-  dialog.querySelectorAll('.setting-info').forEach(button => {
-    const description = dialog.ownerDocument.getElementById(button.getAttribute('aria-controls'));
+export function bindSettingsInfo(container) {
+  const collapse = [];
+  container.querySelectorAll('.setting-info').forEach(button => {
+    const description = container.ownerDocument.getElementById(button.getAttribute('aria-controls'));
     if (!description) return;
-    button.addEventListener('click', () => {
-      description.hidden = !description.hidden;
-      button.setAttribute('aria-expanded', String(!description.hidden));
-    });
+    const setExpanded = expanded => {
+      description.hidden = !expanded;
+      button.setAttribute('aria-expanded', String(expanded));
+    };
+    button.addEventListener('click', () => setExpanded(description.hidden));
+    collapse.push(() => setExpanded(false));
   });
+  return () => collapse.forEach(reset => reset());
 }
 
 function fitSettingsSelects(dialog, body) {
