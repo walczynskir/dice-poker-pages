@@ -77,10 +77,9 @@ export function mountHistoryPanel(root, { layout, onCommit } = {}) {
     return [id, { button, section, scroll, surface }];
   }));
   let active;
-  const leftSide = view.matchMedia('(orientation: landscape) and (max-height: 560px)');
-  const isLeftDrawer = () => root.dataset.gcHistorySide === 'left' && leftSide.matches &&
+  const leftSide = '(orientation: landscape) and (max-height: 560px)';
+  const isLeftDrawer = () => root.dataset.gcHistorySide === 'left' && view.matchMedia(leftSide).matches &&
     root.closest('[data-gc-page-fullscreen]');
-  const landscape = view.matchMedia('(orientation: landscape) and (max-height: 520px)');
   const reducedMotion = view.matchMedia('(prefers-reduced-motion: reduce)');
   const triggers = root.querySelector('.gc-history-panel__triggers');
   const toolbar = root.closest('.gc-game-page')?.querySelector('[data-gc-page-part="toolbar"]');
@@ -121,7 +120,16 @@ export function mountHistoryPanel(root, { layout, onCommit } = {}) {
       root.style.setProperty('--gc-history-available', Math.max(100, Math.floor(bar.top - 6)) + 'px');
     }
   }
-  const sizes = new view.ResizeObserver(measure);
+  // Rotation can resize both the toolbar and the history bar. Writing the
+  // reserved space during delivery can resize an already observed sibling.
+  let measureFrame;
+  const sizes = new view.ResizeObserver(() => {
+    if (measureFrame !== undefined) return;
+    measureFrame = view.requestAnimationFrame(() => {
+      measureFrame = undefined;
+      measure();
+    });
+  });
   sizes.observe(triggers, { box: 'border-box' });
   sizes.observe(root, { box: 'border-box' });
   if (toolbar) sizes.observe(toolbar, { box: 'border-box' });
@@ -135,14 +143,10 @@ export function mountHistoryPanel(root, { layout, onCommit } = {}) {
 
   function slideIn(panel, offset, revealed = 0) {
     if (reducedMotion.matches) return;
-    let from = 'translateY(' + offset + ')';
-    if (offset === '100%' && root.closest('[data-gc-page-fullscreen]')) {
-      if (isLeftDrawer()) {
-        from = 'translateX(calc(-100% - max(4px, env(safe-area-inset-left))))';
-      } else if (landscape.matches) {
-        from = root.matches(':dir(rtl)') ? 'translateX(100%)' : 'translateX(-100%)';
-      }
-    }
+    // Tapping and dragging use the same physical edge, even after rotation.
+    const from = isLeftDrawer()
+      ? (offset === '100%' ? 'translateX(calc(-100% - max(4px, env(safe-area-inset-left))))' : 'translateX(-' + offset + ')')
+      : 'translateY(' + offset + ')';
     const timing = { duration: 180, easing: 'ease-out' };
     panel.animation = panel.surface.animate([{ transform: from }, { transform: 'none' }], timing);
     panel.depth = root.animate([{ '--gc-history-reveal': String(revealed) }, { '--gc-history-reveal': '1' }], timing);

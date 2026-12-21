@@ -1,5 +1,5 @@
-const release = "1.6.0"
-const revision = "d3ec1fe72aaa5800"
+const release = "1.6.1"
+const revision = "3d0bece6800ffcf7"
 const files = [
   "app.mjs",
   "backup.mjs",
@@ -88,6 +88,7 @@ const files = [
   "vendor/games-chest-ui/progress-overview.css",
   "vendor/games-chest-ui/progress-overview.js",
   "vendor/games-chest-ui/progress-summary.css",
+  "vendor/games-chest-ui/pwa-manifest.js",
   "vendor/games-chest-ui/scorecard.css",
   "vendor/games-chest-ui/scorecard.js",
   "vendor/games-chest-ui/settings-gear.svg",
@@ -150,7 +151,11 @@ self.addEventListener('message', event => {
   if (event.data === 'game-update-version') event.ports[0]?.postMessage(release)
 })
 
+importScripts('./vendor/games-chest-ui/pwa-manifest.js')
+const handleManifest = self.createGameManifestHandler(cacheName, files)
+
 self.addEventListener('fetch', event => {
+  if (handleManifest(event)) return
   if (event.request.method !== 'GET' || !event.request.url.startsWith(self.registration.scope)) return
   const url = new URL(event.request.url)
   if (url.pathname === new URL('version.json', self.registration.scope).pathname && url.search) return

@@ -163,3 +163,20 @@
 #avatar-reset::after { content: ""; position: absolute; inset: -9px; }
 #avatar-reset:disabled { visibility: hidden; }
 .player-avatar-button img, #avatar-preview :is(img, canvas) { inline-size: 100%; block-size: 100%; object-fit: cover; }
+
+.gc-player-editors:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 6px;
+  padding-block: 6px;
+}
+.gc-player-editors .gc-dialog-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding-inline: 5px;
+}
+.gc-player-editors bdi { min-inline-size: 0; overflow-wrap: anywhere; white-space: normal; }

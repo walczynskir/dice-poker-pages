@@ -21,6 +21,8 @@ const avatarCopy = {
 };
 
 const editingCopy = {
+  visible: ['Pokazuj awatary przy stole', 'Show avatars at the table', 'Avatare am Tisch anzeigen', 'Mostrar avatares en la mesa', 'Afficher les avatars à la table', 'Mostra gli avatar al tavolo', 'Показувати аватари за столом', 'عرض الصور الرمزية على الطاولة', 'मेज़ पर अवतार दिखाएँ', '在牌桌上显示头像'],
+  visibleDetail: ['Po ukryciu awatarów nadal widać imiona i wyniki. Zdjęcia pozostają zapisane.', 'Names and scores stay visible. Photos are kept.', 'Namen und Punkte bleiben sichtbar. Fotos bleiben gespeichert.', 'Los nombres y puntos siguen visibles. Se conservan las fotos.', 'Les noms et les scores restent visibles. Les photos sont conservées.', 'Nomi e punteggi restano visibili. Le foto vengono conservate.', 'Імена й бали залишаються видимими. Фото зберігаються.', 'تظل الأسماء والنتائج ظاهرة وتبقى الصور محفوظة.', 'नाम और अंक दिखाई देते रहेंगे। तस्वीरें सहेजी रहेंगी।', '隐藏头像后仍显示姓名和得分，照片会保留。'],
   label: ['Zablokuj edycję awatarów i imion', 'Lock avatar and name editing', 'Bearbeitung von Avataren und Namen sperren', 'Bloquear la edición de avatares y nombres', 'Verrouiller la modification des avatars et des noms', 'Blocca la modifica di avatar e nomi', 'Заблокувати зміну аватарів та імен', 'قفل تعديل الصور الرمزية والأسماء', 'अवतार और नाम बदलने पर रोक लगाएँ', '锁定头像和姓名编辑'],
   detail: ['Ukrywa ołówki przy wszystkich graczach. Edycję przywrócisz w Ustawieniach.', 'Hides the pencils for all players. You can re-enable editing in Settings.', 'Blendet die Stifte bei allen Spielern aus. In den Einstellungen kannst du die Bearbeitung wieder zulassen.', 'Oculta los lápices de todos los jugadores. Puedes volver a activar la edición en Ajustes.', 'Masque les crayons pour tous les joueurs. Tu peux réactiver la modification dans les paramètres.', 'Nasconde le matite di tutti i giocatori. Puoi riattivare la modifica nelle impostazioni.', 'Приховує олівці біля всіх гравців. Знову дозволити редагування можна в налаштуваннях.', 'يخفي أيقونات القلم عند جميع اللاعبين. يمكنك إعادة تفعيل التعديل في الإعدادات.', 'सभी खिलाड़ियों के पेंसिल चिह्न छिप जाते हैं। सेटिंग में बदलाव फिर से चालू कर सकते हैं।', '隐藏所有玩家旁的铅笔图标。可在设置中重新启用编辑。']
 };
@@ -269,8 +271,42 @@ export function createAvatarEditor({
     windowView.open();
   }
 
+  // Computer turns can redraw the table while Settings is open. Keep the
+  // same buttons (and keyboard focus) when the player list hasn't changed.
+  const renderedPlayers = new WeakMap();
   const editor = {
     open, label,
+    renderSettings(host, players) {
+      host.hidden = isLocked();
+      host.classList.add('gc-player-editors');
+      const rows = host.hidden ? [] : players.map(player => ({
+        player, name: playerName(player), title: label(player), photo: photos[player], lang: language()
+      }));
+      const previous = renderedPlayers.get(host);
+      if (previous?.length === rows.length && rows.every((row, i) => {
+        const old = previous[i];
+        return row.player === old.player && row.name === old.name && row.title === old.title &&
+          row.photo === old.photo && row.lang === old.lang;
+      })) return;
+      host.replaceChildren(...rows.map(({ player, name: displayName, title }) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.id = buttonPrefix + 'settings-' + player;
+        button.className = 'gc-dialog-button';
+        button.setAttribute('aria-label', title);
+        button.setAttribute('aria-haspopup', 'dialog');
+        button.setAttribute('aria-controls', dialog.id);
+        const name = document.createElement('bdi');
+        name.textContent = displayName;
+        const edit = document.createElement('span');
+        edit.setAttribute('aria-hidden', 'true');
+        edit.textContent = '✎';
+        button.append(editor.thumbnail(player), name, edit);
+        button.onclick = () => open(player, '#' + button.id);
+        return button;
+      }));
+      renderedPlayers.set(host, rows);
+    },
     avatar(player) {
       if (!isLocked()) return editor.button(player);
       const avatar = editor.thumbnail(player);

@@ -113,6 +113,165 @@ function fitSettingsSelects(dialog, body) {
   return refresh;
 }
 
+// Keep the same native inputs across translations, imports and renders.
+export function mountSettingsRadio(host, { id, values, onChange }) {
+  if (values.length < 2 || new Set(values).size !== values.length) {
+    throw new RangeError('Expected distinct settings options');
+  }
+  const doc = host.ownerDocument;
+  host.classList.add('setting-item', 'gc-settings-radio');
+  host.innerHTML = `<div class="setting-caption"><span></span><small class="setting-timing"></small></div>
+    <div class="gc-settings-radio__options" role="radiogroup"></div>`;
+  const label = host.querySelector('.setting-caption > span');
+  const timing = host.querySelector('.setting-timing');
+  const group = host.querySelector('[role="radiogroup"]');
+  label.id = id + '-label';
+  timing.id = id + '-timing';
+  group.setAttribute('aria-labelledby', label.id);
+  group.setAttribute('aria-describedby', timing.id);
+  const items = values.map(value => {
+    const option = doc.createElement('label');
+    const input = doc.createElement('input');
+    const text = doc.createElement('span');
+    input.type = 'radio';
+    input.name = id;
+    input.value = value;
+    input.addEventListener('change', () => onChange(value));
+    option.append(input, text);
+    group.append(option);
+    return { input, text };
+  });
+  return {
+    render({ label: title, timing: when, labels, value }) {
+      if (!values.includes(value) || labels.length !== items.length) {
+        throw new RangeError('Expected a matching value and one label per option');
+      }
+      label.textContent = title;
+      timing.textContent = when;
+      items.forEach(({ input, text }, i) => {
+        input.checked = input.value === value;
+        text.textContent = labels[i];
+      });
+    }
+  };
+}
+
+const cardCopy = {
+  "pl": ["Układ kart w ręce", "Wachlarz", "Dwa rzędy", "Tempo gry", "Wolne", "Normalne", "Szybkie", "Ustawia czas między ruchami komputerów."],
+  "en": ["Hand layout", "Fan", "Two rows", "Game speed", "Slow", "Normal", "Fast", "Sets the delay between computer moves."],
+  "de": ["Kartenanordnung", "Fächer", "Zwei Reihen", "Spieltempo", "Langsam", "Normal", "Schnell", "Bestimmt die Pause zwischen Computerzügen."],
+  "es": ["Cartas en la mano", "Abanico", "Dos filas", "Ritmo de juego", "Lento", "Normal", "Rápido", "Ajusta la pausa entre turnos de la máquina."],
+  "fr": ["Disposition des cartes", "Éventail", "Deux rangées", "Vitesse du jeu", "Lent", "Normal", "Rapide", "Règle la pause entre les coups de l’ordinateur."],
+  "it": ["Disposizione delle carte", "Ventaglio", "Due file", "Velocità di gioco", "Lento", "Normale", "Veloce", "Regola la pausa tra le mosse del computer."],
+  "uk": ["Розклад карт у руці", "Віяло", "Два ряди", "Темп гри", "Повільно", "Звичайно", "Швидко", "Визначає паузу між ходами комп’ютера."],
+  "ar": ["ترتيب أوراق اليد", "مروحة", "صفّان", "سرعة اللعب", "بطيء", "عادي", "سريع", "يحدد الفترة بين حركات الحاسوب."],
+  "hi": ["पत्तों की व्यवस्था", "पंखा", "दो पंक्तियाँ", "खेल की गति", "धीमी", "सामान्य", "तेज़", "कंप्यूटर की चालों के बीच का अंतर तय करता है।"],
+  "zh-Hans": ["手牌布局", "扇形", "两行", "游戏速度", "慢", "正常", "快", "设置电脑出牌的间隔。"]
+};
+
+// Mount before mountSettingsDialog so that the normal info-button binding
+// handles the hand description. The game owns delays, saves and hand limits.
+export function mountCardSettings(dialog, { onLayout, onPace }) {
+  const doc = dialog.ownerDocument;
+  const hand = dialog.querySelector('[data-gc-settings-hand]');
+  const paceHost = dialog.querySelector('[data-gc-settings-pace]');
+  const radio = mountSettingsRadio(hand, {
+    id: 'hand-layout', values: ['fan', 'rows'], onChange: onLayout
+  });
+  const caption = hand.querySelector('.setting-caption');
+  const row = doc.createElement('div');
+  row.className = 'setting-row';
+  const info = doc.createElement('button');
+  info.type = 'button';
+  info.className = 'setting-info gc-dialog-button';
+  info.textContent = 'ⓘ';
+  const description = doc.createElement('p');
+  description.className = 'setting-description';
+  description.id = 'hand-layout-note';
+  description.hidden = true;
+  info.setAttribute('aria-controls', description.id);
+  info.setAttribute('aria-expanded', 'false');
+  row.append(caption, info);
+  hand.prepend(row);
+  hand.append(description);
+
+  paceHost.classList.add('setting-item');
+  const slider = GamesChestLevelSlider.mount(paceHost, { id: 'play-pace' });
+  slider.input.addEventListener('input', () => onPace(slider.value));
+  let lastLanguage, lastHelp;
+  return {
+    render({ language, handLayout, pace, handHelp, paceHelp }) {
+      const [layout, fan, rows, title, slow, normal, fast, defaultHelp] = cardCopy[language] ?? cardCopy.en;
+      const [, , , timing, helpLabel] = copy[language] ?? copy.en;
+      radio.render({ label: layout, labels: [fan, rows], value: handLayout, timing });
+      info.setAttribute('aria-label', helpLabel + ' · ' + layout);
+      info.hidden = !handHelp;
+      description.textContent = handHelp ?? '';
+      if (language === lastLanguage && lastHelp === paceHelp && slider.value === pace) return;
+      const label = doc.createElement('span');
+      label.className = 'setting-caption';
+      const when = doc.createElement('small');
+      when.className = 'setting-timing';
+      when.textContent = timing;
+      label.append(title, when);
+      slider.set({
+        label, helpLabel, help: paceHelp ?? defaultHelp, value: pace,
+        levels: [{ value: 'slow', label: slow }, { value: 'normal', label: normal }, { value: 'fast', label: fast }]
+      });
+      lastLanguage = language;
+      lastHelp = paceHelp;
+    }
+  };
+}
+
+const landscapeCopy = {
+  pl: ['Sterowanie w poziomie', 'Po lewej', 'Po prawej'],
+  en: ['Landscape controls', 'Left', 'Right'],
+  de: ['Bedienung im Querformat', 'Links', 'Rechts'],
+  es: ['Controles en horizontal', 'Izquierda', 'Derecha'],
+  fr: ['Commandes en paysage', 'À gauche', 'À droite'],
+  it: ['Comandi in orizzontale', 'A sinistra', 'A destra'],
+  uk: ['Керування в альбомній орієнтації', 'Ліворуч', 'Праворуч'],
+  ar: ['التحكم في الوضع الأفقي', 'اليسار', 'اليمين'],
+  hi: ['लैंडस्केप में नियंत्रण', 'बाईं ओर', 'दाईं ओर'],
+  'zh-Hans': ['横屏操作区', '左侧', '右侧']
+};
+
+// Preserve the previous layout for a device without a preference. Once chosen,
+// left/right mean physical sides, even if the document direction changes.
+function mountLandscapeControls(host, onError) {
+  if (!host) return;
+  const doc = host.ownerDocument;
+  const key = 'games-chest-landscape-controls';
+  const values = ['left', 'right'];
+  let side;
+  try {
+    const saved = doc.defaultView.localStorage.getItem(key);
+    if (values.includes(saved)) side = saved;
+  } catch { /* Storage can be disabled. Keep the choice in memory. */ }
+
+  function choose(value) {
+    side = value;
+    doc.documentElement.dataset.gcLandscapeControls = side;
+    try {
+      doc.defaultView.localStorage.setItem(key, side);
+    } catch { onError(); }
+  }
+  const controls = mountSettingsRadio(host, { id: 'gc-landscape-side', values, onChange: choose });
+  // A tap on the already selected side also makes the initial choice explicit.
+  host.addEventListener('click', event => {
+    if (!side && event.target.matches('input[type="radio"]') &&
+        event.target.value === doc.documentElement.dataset.gcLandscapeControls) choose(event.target.value);
+  });
+  return (language, timing) => {
+    const [label, ...labels] = landscapeCopy[language] ?? landscapeCopy.en;
+    const start = host.dataset.gcSettingsSide === 'start';
+    const value = side ?? (start !== (language === 'ar') ? 'left' : 'right');
+    doc.documentElement.dataset.gcLandscapeControls = value;
+    controls.render({ label, labels, timing, value });
+  };
+}
+
 export function mountSettingsDialog(dialog, {
   opener, onOpen, restoreFocus = () => opener.focus({ preventScroll: true }),
   bindInfo = true, undoRedo, backupScope, sharedWindow = false
@@ -168,6 +327,9 @@ export function mountSettingsDialog(dialog, {
     };
   }
 
+  const renderSide = mountLandscapeControls(body.querySelector('[data-gc-settings-side]'), () => {
+    saveError.hidden = false;
+  });
   const refreshSelects = fitSettingsSelects(dialog, body);
   const header = dialog.querySelector('.settings-header');
   const heading = sharedWindow ? header.querySelector(':scope > h2') : dialog.querySelector('.settings-heading h2');
@@ -195,6 +357,7 @@ export function mountSettingsDialog(dialog, {
     backup,
     render(language) {
       const [title, close, undoLabel, timing, info, backupTitle, exportLabel, importLabel, error] = copy[language] ?? copy.en;
+      renderSide?.(language, timing);
       if (heading.textContent !== title) heading.textContent = title;
       closeButton.setAttribute('aria-label', close);
       opener.setAttribute('aria-label', title);
@@ -223,6 +386,45 @@ export function mountSettingsDialog(dialog, {
     showSaveResult(saved, { scroll = true } = {}) {
       saveError.hidden = saved;
       if (!saved && scroll) saveError.scrollIntoView({ block: 'nearest' });
+    }
+  };
+}
+
+/** Only games that edit players on the board need a lock. */
+export function mountSeatSettings(dialog, { table, editor, avatarEditingText, onVisible, onLocked }) {
+  const host = dialog.querySelector('[data-gc-settings-seats]');
+  const fields = [['show-avatars', 'visible', 'visibleDetail', onVisible]];
+  if (onLocked) fields.push(['lock-avatar-editing', 'label', 'detail', onLocked]);
+  host.innerHTML = fields.map(([id]) => `<div class="setting-item">
+    <div class="setting-row">
+      <label for="${id}"><input type="checkbox" id="${id}"><span class="setting-caption">
+        <span id="${id}-label"></span><small class="setting-timing"></small>
+      </span></label>
+      <button type="button" class="setting-info gc-dialog-button" aria-controls="${id}-note" aria-expanded="false">ⓘ</button>
+    </div>
+    <p id="${id}-note" class="setting-description" hidden></p>
+  </div>`).join('') + '<div id="seat-editors"></div>';
+  const items = fields.map(([id, label, detail, commit]) => {
+    const input = host.querySelector('#' + id);
+    input.addEventListener('change', () => commit(input.checked));
+    const item = input.closest('.setting-item');
+    return (language, checked) => {
+      const [, , , timing, info] = copy[language] ?? copy.en;
+      input.checked = checked;
+      const title = avatarEditingText(label, language);
+      item.querySelector('#' + id + '-label').textContent = title;
+      item.querySelector('.setting-timing').textContent = timing;
+      item.querySelector('.setting-info').setAttribute('aria-label', info + ' · ' + title);
+      item.querySelector('.setting-description').textContent = avatarEditingText(detail, language);
+    };
+  });
+  const editors = host.querySelector('#seat-editors');
+  return {
+    render({ language, showAvatars = true, avatarEditingLocked = false }, players) {
+      table.dataset.gcSeatStyle = showAvatars ? 'mini' : 'names';
+      items[0](language, showAvatars);
+      items[1]?.(language, avatarEditingLocked);
+      editor.renderSettings(editors, players);
     }
   };
 }
