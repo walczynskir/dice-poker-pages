@@ -371,7 +371,6 @@ h2 { font-size: 1.15rem; }
   overflow-wrap: anywhere;
   cursor: pointer;
 }
-#full-rules { font-size: .875rem; line-height: 1.25; }
 @media (min-width: 32rem) and (max-height: 480px) {
   .new-game-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 }

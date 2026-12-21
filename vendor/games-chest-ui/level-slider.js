@@ -31,11 +31,15 @@
       pinned = !pinned;
       expand(pinned);
     });
-    info.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse') expand(true);
+    info.addEventListener('pointermove', event => {
+      if (event.pointerType === 'mouse' && !event.buttons && !pinned) expand(true);
     });
     root.addEventListener('pointerleave', event => {
       if (event.pointerType === 'mouse' && !pinned) expand(false);
+    });
+    root.closest('dialog')?.addEventListener('close', () => {
+      pinned = false;
+      expand(false);
     });
     const control = element('div', 'control');
     const track = element('div', 'track');

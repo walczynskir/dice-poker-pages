@@ -148,7 +148,7 @@
   </section>
   <div class="footer-details">
     <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
-    <span id="footer-version" translate="no">v1.6.1</span>
+    <span id="footer-version" translate="no">v1.6.2</span>
     <span id="save-note" role="status" translate="no"></span>
   </div>
 </footer>
@@ -161,14 +161,15 @@
       <p id="replacement" data-gc-dialog-warning data-text="abandon" hidden>Nowa gra zakończy bieżącą rozgrywkę i zapisze ją jako przegraną.</p>
       <div id="new-game-options" class="new-game-fields">
         <fieldset id="mode-field">
-          <legend data-text="mode">Tryb</legend>
+          <legend><span data-gc-info-for="full-rules"><span data-text="mode">Tryb</span></span></legend>
+          <p id="full-rules" class="setting-description" data-text="fullHelp" hidden></p>
           <div class="new-game-choices">
             <div>
               <input id="mode-single" type="radio" name="mode" value="single" checked>
               <label for="mode-single" class="gc-new-game-dialog__option" data-text="single">Pojedyncza partia</label>
             </div>
             <div>
-              <input id="mode-full" type="radio" name="mode" value="full" aria-describedby="full-rules">
+              <input id="mode-full" type="radio" name="mode" value="full">
               <label for="mode-full" class="gc-new-game-dialog__option" data-text="full">Pełna</label>
             </div>
           </div>
@@ -194,7 +195,6 @@
             </div>
           </div>
         </fieldset>
-        <p id="full-rules" data-text="fullHelp" hidden></p>
         <div id="player-setup"></div>
         <fieldset>
           <legend data-text="startingPlayer">Rozpoczynający gracz</legend>

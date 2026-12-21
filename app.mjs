@@ -22,7 +22,7 @@ import { withPlayerTurnIndicator } from './vendor/games-chest-ui/player-avatar.j
 import { avatarEditingText, createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js'
 import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js'
 import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.79.1'
-import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.1'
+import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.1'
 import { createUndoHistory, renderUndoButtons, undoRedoText } from './vendor/games-chest-ui/shared-undo-redo.js'
 
 const $ = id => document.getElementById(id)
@@ -275,6 +275,7 @@ const updateNewGame = GamesChestNewGame.mount($('new-game-controls'), {
 })
 const updateToolbar = GamesChestToolbar.mount($('toolbar'))
 
+bindSettingsInfo($('new-game'))
 const gameSettings = mountSettingsDialog($('settings'), {
   sharedWindow: true,
   opener: $('settings-button'),
@@ -445,7 +446,6 @@ function showNewGame(opener, configure) {
 function refreshModeForm() {
   const full = newGameFields.mode.value === 'full'
   $('declaration-field').hidden = full
-  $('full-rules').hidden = !full
 }
 
 function startNewGame(opener) {

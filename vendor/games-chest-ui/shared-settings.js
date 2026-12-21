@@ -19,18 +19,60 @@ export function bindSettingsDialog(dialog, opener, {
   if (bindInfo) bindSettingsInfo(dialog);
 }
 
-export function bindSettingsInfo(container) {
-  const collapse = [];
-  container.querySelectorAll('.setting-info').forEach(button => {
-    const description = container.ownerDocument.getElementById(button.getAttribute('aria-controls'));
-    if (!description) return;
-    const setExpanded = expanded => {
-      description.hidden = !expanded;
-      button.setAttribute('aria-expanded', String(expanded));
+const infoBindings = new WeakMap();
+
+// The caption is kept separate so translating it never removes the button.
+export function bindSettingsInfo(container, { previewOnHover = false } = {}) {
+  const doc = container.ownerDocument;
+  for (const row of container.querySelectorAll('[data-gc-info-for]')) {
+    if (row.querySelector('.setting-info')) continue;
+    const caption = row.firstElementChild;
+    if (!caption || !row.dataset.gcInfoFor) throw Error('Expected a caption and data-gc-info-for target.');
+    const button = doc.createElement('button');
+    button.type = 'button';
+    button.className = 'setting-info gc-dialog-button';
+    button.textContent = 'ⓘ';
+    button.setAttribute('aria-controls', row.dataset.gcInfoFor);
+    const updateName = () => {
+      const language = doc.documentElement.lang;
+      const name = (copy[language] ?? copy.en)[4] + ' · ' + caption.textContent.trim();
+      if (button.getAttribute('aria-label') !== name) button.setAttribute('aria-label', name);
     };
-    button.addEventListener('click', () => setExpanded(description.hidden));
-    collapse.push(() => setExpanded(false));
-  });
+    updateName();
+    new MutationObserver(updateName).observe(caption, { childList: true, subtree: true, characterData: true });
+    row.append(button);
+  }
+
+  const collapse = [];
+  for (const button of container.querySelectorAll('.setting-info')) {
+    const description = doc.getElementById(button.getAttribute('aria-controls'));
+    if (!description || description.closest('dialog') !== button.closest('dialog')) continue;
+    if (!infoBindings.has(button)) {
+      let pinned = false;
+      const expand = open => {
+        description.hidden = !open;
+        button.setAttribute('aria-expanded', String(open));
+      };
+      const reset = () => { pinned = false; expand(false); };
+      button.addEventListener('click', () => {
+        pinned = !pinned;
+        expand(pinned);
+      });
+      const item = button.closest('.setting-item');
+      if (previewOnHover && item) {
+        button.addEventListener('pointermove', event => {
+          if (event.pointerType === 'mouse' && !event.buttons && !pinned) expand(true);
+        });
+        item.addEventListener('pointerleave', event => {
+          if (event.pointerType === 'mouse' && !pinned) expand(false);
+        });
+      }
+      button.closest('dialog')?.addEventListener('close', reset);
+      infoBindings.set(button, reset);
+      reset();
+    }
+    collapse.push(infoBindings.get(button));
+  }
   return () => collapse.forEach(reset => reset());
 }
 
@@ -370,7 +412,7 @@ export function mountSettingsDialog(dialog, {
           const button = undo.querySelector('.setting-info');
           const note = dialog.ownerDocument.getElementById(button.getAttribute('aria-controls'));
           undo.querySelector('.setting-timing').textContent = timing;
-          button.setAttribute('aria-label', info);
+          button.setAttribute('aria-label', info + ' · ' + undoLabel);
           note.textContent = undoRedo.description(language);
         }
       }

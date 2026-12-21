@@ -163,9 +163,31 @@ dialog.shared-settings:not(.gc-dialog-window)[open] { display: flex; }
 }
 .shared-settings .setting-caption { display: grid; min-inline-size: 0; gap: 3px; line-height: 1.4; overflow-wrap: anywhere; }
 .shared-settings .setting-timing { color: inherit; font-size: .8em; font-weight: 400; }
-.shared-settings .setting-info { display: inline-grid; place-items: center; flex: 0 0 44px; inline-size: 44px; block-size: 44px; min-block-size: 44px; padding: 0; color: var(--accent); font-size: 20px; line-height: 1; }
-.shared-settings .setting-info[aria-expanded="true"] { background: var(--wash); border-color: var(--accent); }
-.shared-settings .setting-description { margin: 0 0 12px; padding: 10px 12px; border-radius: 6px; background: var(--wash); color: var(--ink); font-size: .9em; line-height: 1.5; }
+[data-gc-info-for] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-inline-size: 0;
+}
+legend:has(> [data-gc-info-for]) { box-sizing: border-box; inline-size: 100%; }
+[data-gc-info-for] > :first-child { min-inline-size: 0; overflow-wrap: anywhere; }
+:is(.shared-settings, .gc-new-game-dialog) .setting-info { display: inline-grid; place-items: center; flex: 0 0 44px; inline-size: 44px; block-size: 44px; min-block-size: 44px; padding: 0; color: var(--accent); font-size: 20px; line-height: 1; }
+:is(.shared-settings, .gc-new-game-dialog) .setting-info[aria-expanded="true"] { background: var(--wash); border-color: var(--accent); }
+:is(.shared-settings, .gc-new-game-dialog) :is(.setting-description, .gc-level-slider__note) {
+  flex-basis: 100%;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--gc-dialog-button-wash, var(--wash));
+  color: var(--gc-dialog-button-ink, var(--ink));
+  overflow-wrap: anywhere;
+  font-size: .9em;
+  line-height: 1.5;
+}
+:is(.setting-description, .gc-level-slider__note) > :first-child { margin-block-start: 0; }
+:is(.setting-description, .gc-level-slider__note) > :last-child { margin-block-end: 0; }
+:is(.shared-settings, .gc-new-game-dialog) :is(.setting-info, .setting-description)[hidden] { display: none; }
 /* Backup descriptions follow the active dialog palette, including custom markup. */
 .shared-settings.gc-dialog-window [data-gc-settings-backup] :is(.settings-file-scope, h3 + p) {
   color: var(--palette-muted, var(--gc-dialog-button-ink));
