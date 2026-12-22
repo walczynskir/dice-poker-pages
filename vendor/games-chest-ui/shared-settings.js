@@ -22,7 +22,7 @@ export function bindSettingsDialog(dialog, opener, {
 const infoBindings = new WeakMap();
 
 // The caption is kept separate so translating it never removes the button.
-export function bindSettingsInfo(container, { previewOnHover = false } = {}) {
+export function bindSettingsInfo(container) {
   const doc = container.ownerDocument;
   for (const row of container.querySelectorAll('[data-gc-info-for]')) {
     if (row.querySelector('.setting-info')) continue;
@@ -48,25 +48,12 @@ export function bindSettingsInfo(container, { previewOnHover = false } = {}) {
     const description = doc.getElementById(button.getAttribute('aria-controls'));
     if (!description || description.closest('dialog') !== button.closest('dialog')) continue;
     if (!infoBindings.has(button)) {
-      let pinned = false;
       const expand = open => {
         description.hidden = !open;
         button.setAttribute('aria-expanded', String(open));
       };
-      const reset = () => { pinned = false; expand(false); };
-      button.addEventListener('click', () => {
-        pinned = !pinned;
-        expand(pinned);
-      });
-      const item = button.closest('.setting-item');
-      if (previewOnHover && item) {
-        button.addEventListener('pointermove', event => {
-          if (event.pointerType === 'mouse' && !event.buttons && !pinned) expand(true);
-        });
-        item.addEventListener('pointerleave', event => {
-          if (event.pointerType === 'mouse' && !pinned) expand(false);
-        });
-      }
+      const reset = () => expand(false);
+      button.addEventListener('click', () => expand(description.hidden));
       button.closest('dialog')?.addEventListener('close', reset);
       infoBindings.set(button, reset);
       reset();

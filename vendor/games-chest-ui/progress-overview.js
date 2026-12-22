@@ -82,7 +82,11 @@
         paintMetrics = () => {
           metricsList.replaceChildren(...metrics().map(([label, count]) => {
             const row = element('div', 'stat');
-            row.append(element('dt', '', label ?? completed), element('dd', '', number.format(count)));
+            // Already formatted durations and fractions are not decimal numbers.
+            const formatted = typeof count === 'string' && Number.isNaN(Number(count));
+            const value = element('dd', '', formatted ? count : number.format(count));
+            if (formatted) value.dir = 'auto';
+            row.append(element('dt', '', label ?? completed), value);
             return row;
           }));
         };

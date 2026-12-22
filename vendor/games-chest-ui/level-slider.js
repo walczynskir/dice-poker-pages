@@ -26,21 +26,8 @@
       note.hidden = !open;
       info.setAttribute('aria-expanded', String(open));
     }
-    let pinned = false;
-    info.addEventListener('click', () => {
-      pinned = !pinned;
-      expand(pinned);
-    });
-    info.addEventListener('pointermove', event => {
-      if (event.pointerType === 'mouse' && !event.buttons && !pinned) expand(true);
-    });
-    root.addEventListener('pointerleave', event => {
-      if (event.pointerType === 'mouse' && !pinned) expand(false);
-    });
-    root.closest('dialog')?.addEventListener('close', () => {
-      pinned = false;
-      expand(false);
-    });
+    info.addEventListener('click', () => expand(note.hidden));
+    root.closest('dialog')?.addEventListener('close', () => expand(false));
     const control = element('div', 'control');
     const track = element('div', 'track');
     track.setAttribute('aria-hidden', 'true');
@@ -77,7 +64,6 @@
       info.hidden = !help;
       info.setAttribute('aria-label', [helpLabel, label.textContent].filter(Boolean).join(' · '));
       note.replaceChildren(help || '');
-      pinned = false;
       expand(false);
       // Reserve the widest translated value so a drag never moves the track.
       valueBox.replaceChildren(output, ...levels.map(level => {

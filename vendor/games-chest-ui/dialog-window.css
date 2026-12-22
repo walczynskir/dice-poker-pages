@@ -18,6 +18,9 @@
   font-size: var(--palette-ui-dialog-size, 16px);
   line-height: 1.5;
 }
+:root dialog.gc-dialog-window:has(:is(.setting-description, .gc-level-slider__note):not([hidden])) {
+  block-size: var(--gc-dialog-info-height, auto);
+}
 dialog.gc-dialog-window::backdrop {
   background: var(--palette-dialog-backdrop, rgb(15 23 32 / 56%));
 }

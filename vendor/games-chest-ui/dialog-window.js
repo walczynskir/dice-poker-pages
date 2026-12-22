@@ -9,9 +9,44 @@
     header.classList.add('gc-dialog-window__header');
     header.toggleAttribute('data-gc-dialog-accent', accentHeader);
     header.append(close);
+    const view = dialog.ownerDocument.defaultView;
+    let observer, measuredWidth;
+    const measure = () => {
+      measuredWidth = dialog.clientWidth;
+      dialog.style.setProperty('--gc-dialog-info-height', dialog.getBoundingClientRect().height + 'px');
+    };
+    // Measure the collapsed layout in the new viewport without painting the intermediate state.
+    function refit() {
+      const notes = dialog.querySelectorAll(':is(.setting-description, .gc-level-slider__note):not([hidden])');
+      if (!dialog.open || !notes.length) return;
+      const body = dialog.querySelector('.gc-dialog-window__body');
+      const scroll = body?.scrollTop;
+      for (const note of notes) note.hidden = true;
+      measure();
+      for (const note of notes) note.hidden = false;
+      if (body) body.scrollTop = scroll;
+    }
+    // Capture before the option or slider toggles its description.
+    dialog.addEventListener('click', event => {
+      if (!event.target.closest('button.setting-info, button.gc-level-slider__info')) return;
+      if (!dialog.querySelector(':is(.setting-info, .gc-level-slider__info)[aria-expanded="true"]')) {
+        measure();
+        view.addEventListener('resize', refit);
+        // A mobile viewport may settle at its final width after the resize event.
+        observer ??= new view.ResizeObserver(() => {
+          if (dialog.clientWidth !== measuredWidth) refit();
+        });
+        observer.observe(dialog);
+      }
+    }, true);
     close.addEventListener('click', () => dialog.close(closeValue));
     dialog.addEventListener('close', () => {
-      if (!dialog.open) restoreFocus?.();
+      if (!dialog.open) {
+        view.removeEventListener('resize', refit);
+        observer?.disconnect();
+        dialog.style.removeProperty('--gc-dialog-info-height');
+        restoreFocus?.();
+      }
     });
     return close;
   }
