@@ -10,6 +10,7 @@
   --palette-primary-border: var(--palette-primary-bg);
   --palette-control-line: var(--palette-line);
   --palette-ui-font-family: system-ui, sans-serif;
+  --palette-ui-text-size: max(1rem, 16px);
   --palette-ui-control-size: 14px;
   --palette-ui-dialog-size: 16px;
   --palette-dialog-backdrop: rgb(15 23 32 / 56%);
@@ -35,6 +36,7 @@
 }
 
 :root:has(:is(.gc-game-header__text-size input, #large, #large-text):checked) {
+  --palette-ui-text-size: max(1rem, 18px);
   --palette-ui-control-size: 16px;
   --palette-ui-dialog-size: 18px;
 }

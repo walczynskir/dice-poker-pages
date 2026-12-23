@@ -13,17 +13,17 @@ import {
   combineResults, makeBackup, OUTCOMES, PLAYER_NAME_LIMIT, readBackup, RESULT_DIFFICULTIES, welcomePreference,
 } from './backup.mjs'
 import { languages, translate } from './strings.mjs?v=1.5.0'
-import { mountGameHeader } from './vendor/games-chest-ui/game-header.js'
-import { bindGamePageFullscreen, mountGamePage } from './vendor/games-chest-ui/game-page.js?v=0.99.0'
-import { getInitialDiceLayout, placeDie, scatterDice } from './vendor/games-chest-ui/dice-motion.mjs'
-import { dieFace, mountDiceView } from './vendor/games-chest-ui/dice-view.mjs'
-import { mountDiceRenderer } from './vendor/games-chest-ui/die-renderer.mjs'
-import { withPlayerTurnIndicator } from './vendor/games-chest-ui/player-avatar.js'
-import { avatarEditingText, createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js'
-import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js'
-import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=0.79.1'
-import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.1'
-import { createUndoHistory, renderUndoButtons, undoRedoText } from './vendor/games-chest-ui/shared-undo-redo.js'
+import { mountGameHeader } from './vendor/games-chest-ui/game-header.js?v=1.15.0-85c30b876e3b'
+import { bindGamePageFullscreen, mountGamePage } from './vendor/games-chest-ui/game-page.js?v=1.15.0-85c30b876e3b'
+import { getInitialDiceLayout, placeDie, scatterDice } from './vendor/games-chest-ui/dice-motion.mjs?v=1.15.0-85c30b876e3b'
+import { dieFace, mountDiceView } from './vendor/games-chest-ui/dice-view.mjs?v=1.15.0-85c30b876e3b'
+import { mountDiceRenderer } from './vendor/games-chest-ui/die-renderer.mjs?v=1.15.0-85c30b876e3b'
+import { withPlayerTurnIndicator } from './vendor/games-chest-ui/player-avatar.js?v=1.15.0-85c30b876e3b'
+import { avatarEditingText, createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js?v=1.15.0-85c30b876e3b'
+import { mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=1.15.0-85c30b876e3b'
+import { mountScorecard } from './vendor/games-chest-ui/scorecard.js?v=1.15.0-85c30b876e3b'
+import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.15.0-85c30b876e3b'
+import { createUndoHistory, renderUndoButtons, undoRedoText } from './vendor/games-chest-ui/shared-undo-redo.js?v=1.15.0-85c30b876e3b'
 
 const $ = id => document.getElementById(id)
 const root = document.documentElement

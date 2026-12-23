@@ -9,6 +9,26 @@
   min-block-size: 100svh;
 }
 
+/* The page may be a wrapper or the body with legacy size and theme classes. */
+.gc-game-page,
+.gc-game-page[data-gc-page-theme] {
+  font-family: var(--palette-ui-font-family, system-ui, sans-serif);
+  font-size: var(--palette-ui-text-size, 1rem);
+  line-height: 1.45;
+}
+
+/* Native controls otherwise use browser defaults. Keep component styles in charge. */
+:where(.gc-game-page) :where(button, select, input, textarea) {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.gc-game-page :where([data-gc-page-copy]) {
+  font-family: var(--palette-ui-font-family, system-ui, sans-serif);
+  font-size: var(--palette-ui-text-size, 1rem);
+  line-height: 1.5;
+}
+
 .gc-game-page:not([data-gc-page-scroll="document"]) {
   color: var(--palette-ink);
   background: var(--palette-bg);
