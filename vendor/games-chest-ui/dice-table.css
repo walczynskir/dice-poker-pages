@@ -325,3 +325,23 @@
     --avatar-size: clamp(30px, 100dvh - 270px, 36px);
   }
 }
+
+/* The top seat occupies the middle. Keep the menu clear of dice and players. */
+[data-gc-table-frame]:has(> [data-gc-toolbar-anchor]) { position: relative; }
+[data-gc-table-frame] > [data-gc-toolbar-anchor] { display: none; }
+.gc-game-page[data-gc-toolbar-floating] [data-gc-table-frame] > [data-gc-toolbar-anchor] {
+  display: block;
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: 2px;
+  padding: 0;
+  inline-size: 44px;
+}
+
+[data-gc-turn-summary] > [data-gc-toolbar-anchor] { display: none; }
+[data-gc-toolbar-floating] [data-gc-turn-summary]:has(> [data-gc-toolbar-anchor]) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+[data-gc-toolbar-floating] [data-gc-turn-summary] > [data-gc-toolbar-anchor] { display: block; flex: none; }

@@ -109,7 +109,9 @@ export function mountHistoryPanel(root, { layout, onCommit } = {}) {
     const bar = triggers.getBoundingClientRect();
     layout?.style.setProperty('--gc-history-bar-size', bar.height + 'px');
     if (fullscreen) {
-      const tools = toolbar?.getBoundingClientRect();
+      const tools = fullscreen.hasAttribute('data-gc-toolbar-floating')
+        ? root.closest('[data-gc-history-host]')?.getBoundingClientRect()
+        : toolbar?.getBoundingClientRect();
       root.style.setProperty('--gc-history-toolbar-space', Math.ceil((tools?.bottom ?? 0) + 4) + 'px');
       if (root.hasAttribute('data-gc-history-rail')) {
         root.style.setProperty('--gc-history-rail-end', (tools?.right ?? 0) + 'px');
