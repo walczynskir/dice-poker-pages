@@ -425,3 +425,56 @@
     transform: translateX(calc(-1 * var(--gc-history-drag-offset, 0px)));
   }
 }
+
+/* A top rail stays in the game's score strip. Only the drawer and shade
+   overlay the board, starting at the physical lower-right corner of the strip. */
+@media (orientation: landscape) {
+  [data-gc-page-fullscreen] [data-gc-history-rail][data-gc-history-side="top"] {
+    position: static;
+    display: block;
+    inline-size: auto;
+    margin: 0;
+    padding: 0;
+    pointer-events: auto;
+  }
+
+  [data-gc-page-fullscreen] [data-gc-history-rail][data-gc-history-side="top"]::before {
+    position: fixed;
+    inset: var(--gc-history-top) 0 0;
+    border-radius: 0;
+  }
+
+  [data-gc-page-fullscreen] [data-gc-history-rail][data-gc-history-side="top"] .gc-history-panel__triggers {
+    padding: 0;
+  }
+
+  [data-gc-page-fullscreen] [data-gc-history-rail][data-gc-history-side="top"] .gc-history-panel__section {
+    --gc-history-edge-direction: to top;
+    --gc-history-shadow-offset: 0 5px;
+    position: fixed;
+    z-index: 20;
+    inset: var(--gc-history-top) var(--gc-history-right) auto auto;
+    inline-size: min(60vw, 26rem, calc(100vw - var(--gc-history-right) - env(safe-area-inset-left)));
+    max-block-size: calc(100dvh - var(--gc-history-top) - max(4px, env(safe-area-inset-bottom)));
+    border-radius: 0 0 var(--palette-game-panel-radius) var(--palette-game-panel-radius);
+    clip-path: inset(0 -24px -24px);
+  }
+
+  [data-gc-page-fullscreen] [data-gc-history-rail][data-gc-history-side="top"] .gc-history-panel__surface {
+    flex-direction: column-reverse;
+    border-block-start: 0;
+    border-block-end: 1px solid var(--palette-control-line);
+  }
+
+  [data-gc-page-fullscreen] [data-gc-history-rail][data-gc-history-side="top"] [data-gc-history-dragging] > .gc-history-panel__surface {
+    transform: translateY(calc(-1 * var(--gc-history-drag-offset, 0px)));
+  }
+
+  [data-gc-page-fullscreen] [data-gc-history-rail][data-gc-history-side="top"] .gc-history-panel__header {
+    transform: rotate(180deg);
+  }
+
+  [data-gc-page-fullscreen] [data-gc-history-rail][data-gc-history-side="top"] .gc-history-panel__scroll {
+    padding-block: .65em 0;
+  }
+}

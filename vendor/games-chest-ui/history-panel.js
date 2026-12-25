@@ -80,6 +80,9 @@ export function mountHistoryPanel(root, { layout, onCommit } = {}) {
   const leftSide = '(orientation: landscape) and (max-height: 560px)';
   const isLeftDrawer = () => root.dataset.gcHistorySide === 'left' && view.matchMedia(leftSide).matches &&
     root.closest('[data-gc-page-fullscreen]');
+  const isTopDrawer = () => root.dataset.gcHistorySide === 'top' &&
+    root.hasAttribute('data-gc-history-rail') && view.matchMedia('(orientation: landscape)').matches &&
+    root.closest('[data-gc-page-fullscreen]');
   const reducedMotion = view.matchMedia('(prefers-reduced-motion: reduce)');
   const triggers = root.querySelector('.gc-history-panel__triggers');
   const toolbar = root.closest('.gc-game-page')?.querySelector('[data-gc-page-part="toolbar"]');
@@ -113,7 +116,12 @@ export function mountHistoryPanel(root, { layout, onCommit } = {}) {
         ? root.closest('[data-gc-history-host]')?.getBoundingClientRect()
         : toolbar?.getBoundingClientRect();
       root.style.setProperty('--gc-history-toolbar-space', Math.ceil((tools?.bottom ?? 0) + 4) + 'px');
-      if (root.hasAttribute('data-gc-history-rail')) {
+      if (isTopDrawer()) {
+        // The trigger strip stays on the physical right even in RTL. Its height
+        // and offset can change independently of the toolbar (A+, safe areas).
+        root.style.setProperty('--gc-history-top', bar.bottom + 'px');
+        root.style.setProperty('--gc-history-right', (view.innerWidth - bar.right) + 'px');
+      } else if (root.hasAttribute('data-gc-history-rail')) {
         root.style.setProperty('--gc-history-rail-end', (tools?.right ?? 0) + 'px');
       }
     } else {
@@ -132,6 +140,7 @@ export function mountHistoryPanel(root, { layout, onCommit } = {}) {
       measure();
     });
   });
+  if (root.dataset.gcHistorySide === 'top') sizes.observe(root.ownerDocument.documentElement);
   sizes.observe(triggers, { box: 'border-box' });
   sizes.observe(root, { box: 'border-box' });
   if (toolbar) sizes.observe(toolbar, { box: 'border-box' });
@@ -148,7 +157,7 @@ export function mountHistoryPanel(root, { layout, onCommit } = {}) {
     // Tapping and dragging use the same physical edge, even after rotation.
     const from = isLeftDrawer()
       ? (offset === '100%' ? 'translateX(calc(-100% - max(4px, env(safe-area-inset-left))))' : 'translateX(-' + offset + ')')
-      : 'translateY(' + offset + ')';
+      : 'translateY(' + (isTopDrawer() ? '-' : '') + offset + ')';
     const timing = { duration: 180, easing: 'ease-out' };
     panel.animation = panel.surface.animate([{ transform: from }, { transform: 'none' }], timing);
     panel.depth = root.animate([{ '--gc-history-reveal': String(revealed) }, { '--gc-history-reveal': '1' }], timing);
@@ -201,7 +210,7 @@ export function mountHistoryPanel(root, { layout, onCommit } = {}) {
       if (reveal) next.scroll.focus({ preventScroll: true });
       restore(next);
       next.position = capture(next);
-      if (reveal && !previous) slideIn(next, '100%');
+      if (reveal && (!previous || isTopDrawer())) slideIn(next, '100%');
     }
   }
 
@@ -217,6 +226,7 @@ export function mountHistoryPanel(root, { layout, onCommit } = {}) {
     let previous;
     function direction() {
       if (isLeftDrawer()) return opening ? null : 'left';
+      if (isTopDrawer()) return opening ? 'down' : 'up';
       return opening ? 'up' : 'down';
     }
     bindSwipe(control, direction, {
@@ -305,8 +315,13 @@ export function mountHistoryPanel(root, { layout, onCommit } = {}) {
     placeIn(host) {
       if (root.parentElement === host) return;
       const panel = panels.get(active);
-      const focused = root.contains(root.ownerDocument.activeElement) ? root.ownerDocument.activeElement : null;
+      const { activeElement, body } = root.ownerDocument;
+      const topRail = root.dataset.gcHistorySide === 'top';
+      // Moving the old rail first can already have dropped focus to the body.
+      const focused = root.contains(activeElement) ? activeElement
+        : topRail && activeElement === body ? panel?.scroll : null;
       host.append(root);
+      if (topRail) measure();
       focused?.focus({ preventScroll: true });
       if (panel) {
         restore(panel);

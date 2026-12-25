@@ -1,5 +1,5 @@
-const release = "1.7.3"
-const revision = "d723cf290f6c3a57"
+const release = "1.7.4"
+const revision = "e418a52eca6ccd22"
 const files = [
   "app.mjs",
   "backup.mjs",
@@ -122,18 +122,19 @@ const entry = new URL('index.html', self.registration.scope).href
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName)
-    await Promise.all(files.map(async file => {
+    // Finish downloading before writing. A failed transfer must not leave
+    // partial entries that WebKit can reuse on a subsequent installation.
+    const entries = await Promise.all(files.map(async file => {
       const request = new Request(new URL(file, self.registration.scope), { cache: 'reload' })
       const response = await fetch(request)
       if (!response.ok) throw new Error(`Could not cache ${file}`)
-      // Sites redirects index.html to /. A cached redirect cannot be reused for navigation.
-      const asset = response.redirected
-        ? new Response(response.body, {
-          status: response.status, statusText: response.statusText, headers: response.headers,
-        })
-        : response
-      await cache.put(request, asset)
+      // A cached redirect cannot be reused for navigation.
+      const body = await response.arrayBuffer()
+      return [request, new Response(body, {
+        status: response.status, statusText: response.statusText, headers: response.headers,
+      })]
     }))
+    await Promise.all(entries.map(([request, asset]) => cache.put(request, asset)))
   })())
 })
 
