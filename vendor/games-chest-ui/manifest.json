@@ -1,8 +1,8 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "1.27.1",
-  "revision": "267c01a4ce05f4e1122a847025cbd72f7c97c5e5",
+  "version": "1.29.0",
+  "revision": "110a0cbdd4eae244d2945614868671f0a83edaba",
   "game": "dice-poker",
   "modules": [
     "backup",
@@ -55,7 +55,7 @@
     "copper-table.webp": "164b006376b500f26c30eeaca14c4e4883c5dd9a28ffb8788b930df959ebfe76",
     "pwa-manifest.js": "41dfee956e112cb4f4f285d8880963374b43308b876bf5e5b2eef0a1f9a980d0",
     "game-install.js": "f69cf236d239d4bb676529f36f11a8ceaccd6bdfed5cf19ca879cf9887f77548",
-    "game-update.js": "8ab96a81c13bfd63355d55a0cfc8aabbb549dda6d4547b2aedfb49015d5f6dde",
+    "game-update.js": "9cd961154d5b29046dd9ac28e6d52dfe5d949a5e8f06551d7b2a824d9845a8f3",
     "game-update.css": "16b880ab3c3e65e0150124f6c95d8ab7b6e8a391bd4490f92d324a652e25346c",
     "games-chest-menu.css": "d18f477659a3ea049547a5b3c6e54fb97baa9b76187f0b548b4d15bf10ed00e4",
     "games-chest-menu.js": "bbe5cede98d126cf482ff49d06b218742b5fe673d379c8c71ef2a0a800c5b238",
