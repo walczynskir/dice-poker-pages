@@ -63,6 +63,32 @@ function bindSwipe(control, getDirection, { begin, move, finish, tap }) {
   }, true);
 }
 
+// Preserve play order. The first entry leads, including in an RTL document.
+export function createTrickHistoryCards(plays, winner) {
+  const list = document.createElement('ol');
+  list.className = 'gc-history-trick';
+  list.setAttribute('role', 'list');
+  list.style.setProperty('--gc-play-count', plays.length);
+  for (const { player, name, card, bonus } of plays) {
+    const item = document.createElement('li');
+    item.dataset.player = player;
+    const label = document.createElement('bdi');
+    label.textContent = name;
+    const won = player === winner;
+    if (won) label.className = 'gc-history-trick__winner';
+    const face = GamesChestPlayingCard.face({ ...card, state: won ? 'winner' : undefined }, 'mini');
+    item.append(label, face);
+    if (bonus != null) {
+      const points = document.createElement('bdi');
+      points.dir = 'ltr';
+      points.textContent = bonus;
+      item.append(points);
+    }
+    list.append(item);
+  }
+  return list;
+}
+
 /* Pair disclosures with scrollable panels without taking ownership of their contents. */
 export function mountHistoryPanel(root, { layout, onCommit } = {}) {
   const view = root.ownerDocument.defaultView;

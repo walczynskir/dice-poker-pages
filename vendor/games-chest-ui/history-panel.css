@@ -478,3 +478,30 @@
     padding-block: .65em 0;
   }
 }
+
+/* History follows reading order, independent of physical seats at the table. */
+.gc-history-trick {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(var(--gc-play-count), minmax(0, 1fr));
+  gap: 3px 4px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: .85em;
+}
+.gc-history-trick > li {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  justify-items: center;
+  align-items: end;
+  min-inline-size: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.gc-history-trick__winner { font-weight: 750; }
+.gc-history-trick .gc-pc-mini {
+  /* Leave room for a winning ten and its check in a narrow four-player row. */
+  font-size: min(1.1em, 23cqi / var(--gc-play-count));
+}

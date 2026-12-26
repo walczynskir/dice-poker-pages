@@ -1,5 +1,5 @@
-const release = "1.7.5"
-const revision = "0104fe44b378236a"
+const release = "1.8.0"
+const revision = "77f9e302541a763e"
 const files = [
   "app.mjs",
   "backup.mjs",
@@ -23,6 +23,7 @@ const files = [
   "vendor/games-chest-ui/avatars/detective.png",
   "vendor/games-chest-ui/avatars/dragon.png",
   "vendor/games-chest-ui/avatars/ninja.png",
+  "vendor/games-chest-ui/avatars/portraits.jpg",
   "vendor/games-chest-ui/avatars/robot.png",
   "vendor/games-chest-ui/beach.webp",
   "vendor/games-chest-ui/classic-control-borders.css",
