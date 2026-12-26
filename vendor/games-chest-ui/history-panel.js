@@ -63,6 +63,58 @@ function bindSwipe(control, getDirection, { begin, move, finish, tap }) {
   }, true);
 }
 
+const orderLabels = {
+  pl: ['Kolejność ruchów', 'Od pierwszego', 'Od ostatniego'],
+  en: ['Move order', 'Oldest first', 'Newest first'],
+  de: ['Zugreihenfolge', 'Älteste zuerst', 'Neueste zuerst'],
+  es: ['Orden de jugadas', 'Desde el primero', 'Desde el último'],
+  fr: ['Ordre des coups', 'Du plus ancien', 'Du plus récent'],
+  it: ['Ordine delle mosse', 'Dalla prima', 'Dall’ultima'],
+  uk: ['Порядок ходів', 'Від першого', 'Від останнього'],
+  ar: ['ترتيب الحركات', 'من أول حركة', 'من آخر حركة'],
+  hi: ['चालों का क्रम', 'पहली चाल से', 'आखिरी चाल से'],
+  'zh-Hans': ['走法顺序', '最早的在前', '最新的在前'],
+};
+
+// Keep the controls mounted so updating the rows or translating preserves focus.
+export function mountHistoryOrder(host, { list, onChange }) {
+  host.classList.add('gc-history-order');
+  host.setAttribute('role', 'radiogroup');
+  host.hidden = true;
+  let count = 0;
+  const choices = ['first', 'last'].map(value => {
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = 'gc-history-order-' + list.id;
+    input.value = value;
+    input.checked = value === 'first';
+    input.setAttribute('aria-controls', list.id);
+    input.addEventListener('change', () => {
+      onChange(value);
+      const scroll = host.closest('[data-gc-history-scroll]');
+      if (scroll) scroll.scrollTop = 0;
+    });
+    const text = document.createElement('span');
+    label.append(input, text);
+    return { label, input, text };
+  });
+  host.replaceChildren(...choices.map(choice => choice.label));
+  const newestFirst = () => choices[1].input.checked;
+  return {
+    get value() { return newestFirst() ? 'last' : 'first'; },
+    index(offset) { return newestFirst() ? count - 1 - offset : offset; },
+    update(length, language = document.documentElement.lang) {
+      count = length;
+      host.hidden = count < 2;
+      const [group, first, last] = orderLabels[language] ?? orderLabels.en;
+      host.setAttribute('aria-label', group);
+      choices[0].text.textContent = first;
+      choices[1].text.textContent = last;
+    },
+  };
+}
+
 // Preserve play order. The first entry leads, including in an RTL document.
 export function createTrickHistoryCards(plays, winner) {
   const list = document.createElement('ol');

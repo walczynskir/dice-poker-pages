@@ -505,3 +505,54 @@
   /* Leave room for a winning ten and its check in a narrow four-player row. */
   font-size: min(1.1em, 23cqi / var(--gc-play-count));
 }
+
+/* Move order belongs to the scrollable history, including in the side drawer. */
+.gc-history-order:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  max-inline-size: 24em;
+  margin: 0 auto .5em;
+}
+.gc-history-order > label {
+  position: relative;
+  box-sizing: border-box;
+  min-block-size: 44px;
+  display: grid;
+  place-items: center;
+  padding: .3em .2em;
+  border: 1px solid var(--palette-control-line);
+  border-radius: var(--palette-control-radius);
+  background: var(--palette-paper);
+  color: var(--palette-ink);
+  font: inherit;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.gc-history-order input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.gc-history-order > label:has(:checked) {
+  border-color: var(--palette-primary-border);
+  background: var(--palette-primary-bg);
+  color: var(--palette-primary-ink);
+  font-weight: 700;
+}
+.gc-history-order > label:has(:focus-visible) {
+  outline: 2px solid var(--palette-accent);
+  outline-offset: 1px;
+}
+@media (forced-colors: active) {
+  .gc-history-order > label:has(:checked) {
+    border-color: Highlight;
+    text-decoration: underline;
+  }
+}
