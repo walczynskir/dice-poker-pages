@@ -1,5 +1,5 @@
-const release = "1.12.0"
-const revision = "950957e3d8347d33"
+const release = "1.12.1"
+const revision = "582a1a35a3896dca"
 const files = [
   "app.mjs",
   "backup.mjs",
