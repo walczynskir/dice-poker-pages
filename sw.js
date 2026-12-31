@@ -1,5 +1,5 @@
-const release = "1.15.0"
-const revision = "e0854bf60c4f8a48"
+const release = "1.16.0"
+const revision = "64385ee0ba40b5e2"
 const files = [
   "app.mjs",
   "apple-touch-icon.png",
