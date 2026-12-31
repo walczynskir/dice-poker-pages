@@ -1,5 +1,5 @@
-const release = "1.14.0"
-const revision = "8d12c4e7fbbfbdc8"
+const release = "1.15.0"
+const revision = "e0854bf60c4f8a48"
 const files = [
   "app.mjs",
   "apple-touch-icon.png",
@@ -145,6 +145,7 @@ const files = [
   "vendor/games-chest-ui/progress-summary.css",
   "vendor/games-chest-ui/pwa-identity.js",
   "vendor/games-chest-ui/pwa-manifest.js",
+  "vendor/games-chest-ui/save-transfer.html",
   "vendor/games-chest-ui/scorecard.css",
   "vendor/games-chest-ui/scorecard.js",
   "vendor/games-chest-ui/settings-gear.svg",
